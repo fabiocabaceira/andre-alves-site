@@ -1,11 +1,10 @@
-import { Foto } from '@/components/foto';
-import { IconeInstagram, IconePlay } from '@/components/icones';
+import { ReelsCarrossel } from './reels-carrossel';
 import { dicionarios, type Lang } from '@/content/i18n';
 import { pessoa, reels } from '@/content/site';
 
 /**
- * Redes: seis reels verdadeiros dele numa fila desencontrada (no telemóvel, tira que se arrasta).
- * Hoje com as capas da grelha e link para o Instagram; quando chegarem os .mp4, o do centro toca sozinho sem som.
+ * Redes, como no site do Tomás Marques: título, uma frase, o carrossel logo a seguir e o link para o Instagram.
+ * Os seis reels são dele (Instagram público), em mp4 leve em public/reels.
  */
 export function Redes({ lang }: { lang: Lang }) {
   const t = dicionarios[lang].redes;
@@ -13,31 +12,26 @@ export function Redes({ lang }: { lang: Lang }) {
     <section className="redes" id="redes" aria-labelledby="redes-t">
       <div className="contentor">
         <div className="redes__cabeca">
-          <div>
-            <h2 id="redes-t" className="t2">{t.titulo}</h2>
-            <p className="lead" style={{ marginTop: 12 }}>
-              {lang === 'pt' ? 'Mais de ' : 'Over '}
-              <strong>8 700</strong> {t.linha}
-            </p>
-          </div>
-          <a className="btn btn--linha" href={pessoa.instagram} target="_blank" rel="noopener">
-            <IconeInstagram /> {t.seguir}
-          </a>
+          <p className="rotulo">
+            <span className="riscos"><i /></span>
+            {pessoa.instagramUser}
+          </p>
+          <h2 id="redes-t" className="t2">{t.titulo}</h2>
+          <p className="lead redes__lead">{t.linha}</p>
         </div>
-        <ul className="reels">
-          {reels.map((r) => (
-            <li className="reel" key={r.id}>
-              <a href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener">
-                <span className="reel__capa">
-                  <Foto nome={r.capa} alt={lang === 'pt' ? r.pt : r.en} sizes="(min-width: 900px) 200px, 62vw" />
-                  <span className="reel__play"><IconePlay /></span>
-                </span>
-                <span className="reel__titulo">{lang === 'pt' ? r.pt : r.en}</span>
-                <span className="reel__onde">{t.ver}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      </div>
+      <div className="redes__carrossel">
+        <ReelsCarrossel
+          reels={reels.map((r) => ({ id: r.id, titulo: lang === 'pt' ? r.pt : r.en }))}
+          startIndex={0}
+          ownerName={pessoa.nome}
+          t={t.carrossel}
+        />
+      </div>
+      <div className="contentor redes__pe">
+        <a className="link" href={pessoa.instagram} target="_blank" rel="noopener">
+          {t.seguir} {pessoa.instagramUser}
+        </a>
       </div>
     </section>
   );

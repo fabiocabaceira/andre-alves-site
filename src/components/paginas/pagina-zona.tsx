@@ -60,8 +60,7 @@ export function PaginaZona({ zona: z }: { zona: Zona }) {
           <h2 id="zona-imoveis-t" className="t2">{t.imoveis(z.nome)}</h2>
           {daqui.length ? (
             <>
-              {daqui.some((i) => i.exemplo) && <p className="nota-exemplo">{d.imoveis.exemplo}</p>}
-              <ul className="montra montra--grelha">
+              <ul className="grelha-imoveis">
                 {daqui.map((i) => (
                   <CartaoMontra key={i.slug} imovel={i} lang="pt" />
                 ))}

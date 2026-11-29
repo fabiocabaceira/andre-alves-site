@@ -1,4 +1,13 @@
 {
+  "hero-estudio": {
+    "larguras": [
+      640,
+      960,
+      1440
+    ],
+    "proporcao": 1,
+    "alfa": false
+  },
   "hero-andre": {
     "larguras": [
       640,

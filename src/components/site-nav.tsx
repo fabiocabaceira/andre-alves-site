@@ -15,19 +15,14 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
   const marca = useRef<HTMLAnchorElement>(null);
   const [aberto, setAberto] = useState(false);
 
-  // a abertura corre só em CSS (o --dx vem do CSS); aqui só se salta com um toque ou uma tecla
+  // na home (abrir) a barra começa transparente sobre o hero claro e ganha papel quando se desce
+  const [topo, setTopo] = useState(abrir);
   useEffect(() => {
-    if (!abrir || !nav.current) return;
-    const el = nav.current;
-    const saltar = () => el.classList.remove('abrir');
-    const fim = window.setTimeout(saltar, 1800);
-    window.addEventListener('pointerdown', saltar, { once: true });
-    window.addEventListener('keydown', saltar, { once: true });
-    return () => {
-      window.clearTimeout(fim);
-      window.removeEventListener('pointerdown', saltar);
-      window.removeEventListener('keydown', saltar);
-    };
+    if (!abrir) return;
+    const ver = () => setTopo(window.scrollY < 24);
+    ver();
+    window.addEventListener('scroll', ver, { passive: true });
+    return () => window.removeEventListener('scroll', ver);
   }, [abrir]);
 
   useEffect(() => {
@@ -47,8 +42,8 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
 
   return (
     <>
-      <nav ref={nav} className={`nav${abrir ? ' abrir' : ''}`} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
-        <div className="nav__pilula">
+      <nav ref={nav} className="nav" data-topo={topo} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
+        <div className="contentor nav__barra">
           <a ref={marca} href={r.home} className="nav__marca">
             <Marca titulo="" />
             <span className="nav__nome">
@@ -62,19 +57,21 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
                 {l.txt}
               </a>
             ))}
+          </div>
+          <div className="nav__direita">
             {alternativa && (
               <a href={alternativa} className="nav__lingua" hrefLang={lang === 'pt' ? 'en' : 'pt-PT'} lang={lang === 'pt' ? 'en' : 'pt-PT'} aria-label={t.nav.outraLingua}>
                 {t.nav.outraLinguaCurta}
               </a>
             )}
+            <a href={`${r.vender}#avaliar`} className="btn nav__cta" data-cta="nav-avaliar">
+              {t.nav.avaliarCurto}
+            </a>
+            <button className="nav__menu" type="button" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(true)}>
+              <span />
+              <b className="so-leitor">{t.nav.menu}</b>
+            </button>
           </div>
-          <a href={`${r.vender}#avaliar`} className="btn nav__cta" data-cta="nav-avaliar">
-            {t.nav.avaliarCurto}
-          </a>
-          <button className="nav__menu" type="button" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(true)}>
-            <span />
-            <b className="so-leitor">{t.nav.menu}</b>
-          </button>
         </div>
       </nav>
 

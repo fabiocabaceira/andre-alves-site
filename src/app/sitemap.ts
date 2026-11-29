@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...par('/simuladores/mais-valias/', undefined, 0.6),
     ...zonas.flatMap((z) => par(`/zonas/${z.slug}/`, undefined, 0.7)),
     // os exemplos não entram no mapa do site: só a carteira real
-    ...imoveis.filter((i) => !i.exemplo).flatMap((i) => par(`/imoveis/${i.slug}/`, `/en/properties/${i.slug}/`, 0.8)),
+    ...imoveis.flatMap((i) => par(`/imoveis/${i.slug}/`, `/en/properties/${i.slug}/`, 0.8)),
     ...par('/privacidade/', '/en/privacy/', 0.2),
   ];
 }

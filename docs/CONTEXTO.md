@@ -20,6 +20,24 @@ Páginas: /imoveis (filtro), /imoveis/<slug> (ficha), /vender, /sobre, /simulado
 /zonas/<zona> (7 zonas, SEO local), /privacidade, 404. Em inglês: /en, /en/properties, /en/sell, /en/about,
 /en/privacy.
 
+## v2 (29/11/2026, críticas do Tomás à v1)
+
+- **Hero:** foto de estúdio (fato escuro, sofá branco, IG `Dcn2JcmiAQ5`), frase da arte tirada à mão
+  (`research/ferramentas/limpar-hero.mjs`). Computador: texto no papel, foto à direita a fundir-se. Telemóvel: título no
+  papel, foto por baixo de margem a margem; o «Avaliar» vive na barra fixa (nunca dois botões iguais no ecrã).
+- **Navbar:** barra limpa como a do Tomás Marques (transparente na home até descer), «Avaliar casa» com ar à volta.
+- **Reels:** o componente do Tomás Marques copiado (`components/home/reels-carrossel.tsx`), com os 6 reels dele em mp4
+  (yt-dlp das páginas públicas, 540 px, máx. 30 s) em `public/reels`. Som: mudo, um toque liga.
+- **Cena VENDIDO:** quadro de letras que viram com o scroll (vazio, VENDE, VENDIDO a vermelho). Substitui a casa desenhada.
+- **Imóveis REAIS:** `node scripts/importar-remax.mjs` lê as fichas públicas do remax.pt por referência (123532000-N),
+  sem tocar em /api (proibido no robots), 2 s entre pedidos. 19 à venda + 2 vendidos a 29/11. Dados em
+  `src/content/imoveis.json`, fotos em `public/imoveis/<ref>/`. Títulos limpos de traços e barras (regra da casa).
+- **Onde vendo:** mapa sem moldura (costa, serra, estradas e um ponto por imóvel real) + índice das zonas com contagens.
+- **Cor:** papel quente de base; azul profundo só no capítulo de vender (cena + avaliação) e no rodapé; vermelho só onde
+  algo se vende. Gesto: três riscos finos (vermelho, branco, azul) dos gomos do balão, como marcador.
+- **Testes:** `scripts/trava.mjs` em todos os scripts que abrem páginas; no site, com `navigator.webdriver`, mailto/tel/
+  WhatsApp nunca saem para o sistema. A `porta-conversao` do kit clica em tel: e envia formulários: não correr sem rever.
+
 ## CTA e origem das leads
 
 - Fixo no fundo do ecrã (telemóvel) ou canto (computador): WhatsApp + «Avaliar a minha casa»; na ficha, Ligar +
@@ -40,14 +58,13 @@ gerados por `npm run fotos` a partir de `research/fotos/originais`). Vídeo do h
 
 Prémios 2022 a 2026, Golden Club 2024 a 2026, 1 188 000 € em 30 dias e 9 vendidos em 31 dias (agosto de 2025),
 7 primeiros lugares do Grupo INN, 4 testemunhos do Instagram, localidades das zonas tiradas das legendas dele.
-Os imóveis são **três exemplos desenhados** (`exemplo: true`, ilustrações em código), com aviso na ficha e fora do
-mapa do site. Nada de fotos de casas reais.
+Os imóveis são a carteira real do remax.pt (ver v2).
 
 ## Por confirmar (pedir ao André) · tudo marcado no código
 
 1. AMI no rodapé: 9204 (remax.pt) ou 15460 (artes). Hoje diz «AMI a confirmar».
 2. Loja nova de Porto de Mós: nome, morada, AMI, data. Trocar `agencia` em `site.ts`.
-3. Carteira real (19 imóveis no remax.pt) e o painel de imóveis (o do Marques tem servidor; aqui é a fase 2).
+3. Painel de imóveis (fase 2). Hoje a carteira atualiza-se com `node scripts/importar-remax.mjs` e um build.
 4. Autorização dos 4 testemunhos e dos números que quer à vista.
 5. Se quer mesmo a versão inglesa (não há prova pública de clientes estrangeiros).
 6. Logótipo pessoal: o AA é provisório (feito em código).

@@ -41,7 +41,7 @@ export const agencia = {
  * (gerado por `npm run fotos` a partir de research/). Opções na página research/opcoes-fotos.html.
  */
 export const fotos = {
-  hero: { foto: 'hero-andre', focoTelemovel: '50% 28%', focoComputador: '50% 24%', alt: 'André Alves à porta da RE/MAX Inn' },
+  hero: { foto: 'hero-estudio', focoTelemovel: '52% 100%', focoComputador: '46% 100%', alt: 'André Alves, consultor RE/MAX, sentado num sofá branco em estúdio' },
   /** Quando houver vídeo do hero (horizontal, 7 a 8 s, sem texto), pôr aqui o caminho em /public. */
   heroVideo: '' as string,
   recorte: { foto: 'andre-recorte', alt: 'André Alves, consultor RE/MAX' },

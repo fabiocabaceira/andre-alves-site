@@ -219,3 +219,33 @@
 /* ---------- texto legal ---------- */
 .texto-legal { display: grid; gap: 26px; max-width: 760px; }
 .texto-legal p { margin: 10px 0 0; color: var(--tinta-2); line-height: 1.6; max-width: 66ch; }
+
+/* ---------- v2 (29/11/2026): grelha dos imóveis reais e galeria da ficha ---------- */
+.grelha-imoveis { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 40px 24px; }
+@media (min-width: 700px) { .grelha-imoveis { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .grelha-imoveis { grid-template-columns: repeat(3, 1fr); } }
+.galeria { position: relative; display: grid; gap: 8px; margin-bottom: 34px; }
+.galeria__principal { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: var(--nevoa); }
+.galeria img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.galeria__lado { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.galeria__lado::-webkit-scrollbar { display: none; }
+.galeria__lado picture { scroll-snap-align: start; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; }
+.galeria__contador { position: absolute; right: 12px; top: 12px; padding: 7px 12px; border-radius: 99px; background: rgba(11, 21, 48, 0.72); color: #fff; font-size: 0.8rem; font-weight: 600; }
+@media (min-width: 1000px) {
+  .galeria { grid-template-columns: 2fr 1fr; height: min(68vh, 620px); }
+  .galeria__principal { aspect-ratio: auto; height: 100%; }
+  .galeria__lado { grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-auto-columns: auto; grid-auto-rows: 1fr; overflow: visible; height: 100%; }
+  .galeria__lado picture { aspect-ratio: auto; height: 100%; }
+}
+.ficha__principal { min-width: 0; }
+.ficha__principal .ficha__titulo { margin-top: 8px; max-width: 24ch; }
+.ficha__descricao { margin-top: 34px; max-width: 64ch; }
+.ficha__descricao p { margin: 0 0 14px; color: var(--tinta-2); text-wrap: pretty; }
+.ficha__descricao p:first-child { color: var(--tinta); font-size: 1.08rem; }
+.ficha__item { padding-left: 18px; position: relative; margin-bottom: 6px !important; }
+.ficha__item::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 6px; height: 1.5px; background: var(--azul); }
+.galeria-toda { display: grid; gap: 8px; margin-top: 40px; }
+@media (min-width: 700px) { .galeria-toda { grid-template-columns: 1fr 1fr; } }
+.galeria-toda picture { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--nevoa); }
+.galeria-toda img { width: 100%; height: 100%; object-fit: cover; }
+.ficha__cartao .ficha__preco { margin-top: 0; }

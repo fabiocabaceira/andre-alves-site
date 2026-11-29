@@ -5,16 +5,17 @@
    Claro de propósito: o site do Diogo Silva (também RE/MAX INN) é escuro com azul.
    ========================================================================== */
 :root {
-  --papel: #ffffff;
-  --nevoa: #f2f5fa;
-  --nevoa-2: #e8eef7;
-  --linha: #d6deeb;
+  --papel: #faf8f4; /* branco quente, a parede do estúdio dele */
+  --papel-puro: #ffffff;
+  --nevoa: #f1ede6;
+  --nevoa-2: #e7e1d7;
+  --linha: #ddd6ca;
   --tinta: #0b1530;
-  --tinta-2: #46526d;
+  --tinta-2: #4b5367;
   --azul: #003da5;
-  --azul-2: #0a4fc6;
-  --noite: #071a45;
-  --noite-2: #0c2a66;
+  --azul-2: #1450b8;
+  --noite: #0a1f4d; /* o azul profundo de ambiente: o capítulo de vender e o rodapé */
+  --noite-2: #0f2b63;
   --vermelho: #dc1c2e;
   --vermelho-2: #b8111f;
   --wa: #25d366;
@@ -26,7 +27,7 @@
   --u: 1svh;
   --margem: clamp(16px, 4.2vw, 48px);
   --largura: 1240px;
-  --nav-h: 60px;
+  --nav-h: 72px;
   --fixo-h: 76px;
   color-scheme: light;
 }
@@ -107,15 +108,15 @@ a { color: inherit; }
 
 /* ---------- botões (raio 10, nada de pílula com setinha) ---------- */
 .btn {
-  --bg: var(--vermelho);
+  --bg: var(--azul);
   --fg: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 0 22px;
-  border-radius: 10px;
+  padding: 0 24px;
+  border-radius: 999px;
   border: 0;
   background: var(--bg);
   color: var(--fg);
@@ -127,7 +128,9 @@ a { color: inherit; }
   -webkit-tap-highlight-color: transparent;
   white-space: nowrap;
 }
-.btn:hover { background: var(--vermelho-2); }
+.btn:hover { background: var(--noite-2); }
+.btn--vermelho { --bg: var(--vermelho); }
+.btn--vermelho:hover { background: var(--vermelho-2); }
 .btn:active { transform: translateY(1px); }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn--branco { --bg: #fff; --fg: var(--tinta); }
@@ -150,101 +153,49 @@ a { color: inherit; }
 }
 .link:hover { text-decoration-color: currentColor; }
 
-/* ---------- navegação: pílula sempre à vista ---------- */
+/* ---------- navegação v2 (29/11/2026): barra limpa como a do Tomás Marques ----------
+   Marca à esquerda, quatro ligações ao centro, à direita a língua e «Avaliar casa» com ar à volta.
+   Na home começa transparente sobre o hero (claro) e ganha papel e uma linha fina quando se desce. */
 .nav {
-  position: fixed;
-  z-index: 60;
-  top: 12px;
-  left: 50%;
-  width: min(calc(100% - 24px), 1180px);
-  transform: translateX(-50%);
-  height: var(--nav-h);
-  /* quanto o AA anda desde o centro da pílula até ao lugar dele (14 px de margem + metade dos 42 px) */
-  --dx: calc(min(100vw - 24px, 1180px) / 2 - 35px);
+  position: fixed; z-index: 60; inset: 0 0 auto 0; height: var(--nav-h);
+  transition: background-color 0.3s var(--curva), box-shadow 0.3s var(--curva);
+  background: rgba(250, 248, 244, 0.96);
+  box-shadow: 0 1px 0 var(--linha);
 }
-.nav__pilula {
-  position: relative;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 8px 0 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 30px -14px rgba(7, 26, 69, 0.45);
-  color: var(--tinta);
+.nav[data-topo="true"] { background: transparent; box-shadow: none; }
+.nav__barra {
+  height: 100%; display: grid; align-items: center; gap: 16px;
+  grid-template-columns: 1fr auto;
 }
-.nav__marca {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  margin-right: auto;
-  min-height: 44px;
-  position: relative;
-  z-index: 2;
-}
-.nav__marca svg { width: 42px; height: 28px; }
-.nav__nome { font: 600 0.98rem/1 var(--f-texto), sans-serif; letter-spacing: 0.01em; white-space: nowrap; }
-.nav__nome span { display: block; font-weight: 500; font-size: 0.74rem; color: var(--tinta-2); margin-top: 3px; letter-spacing: 0.02em; }
-.nav__links { display: none; align-items: center; gap: 2px; }
+@media (min-width: 1000px) { .nav__barra { grid-template-columns: 1fr auto 1fr; gap: 32px; } }
+.nav__marca { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; justify-self: start; }
+.nav__marca svg { width: 40px; height: 27px; }
+.nav__nome { font: 600 0.96rem/1 var(--f-texto), sans-serif; letter-spacing: 0.01em; white-space: nowrap; }
+.nav__nome span { display: block; font-weight: 500; font-size: 0.72rem; color: var(--tinta-2); margin-top: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav__links { display: none; align-items: center; gap: 34px; }
 .nav__links a {
-  padding: 10px 13px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  color: var(--tinta);
-  transition: background-color 0.2s var(--curva);
+  position: relative; padding: 10px 0; text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--tinta);
 }
-.nav__links a:hover, .nav__links a[aria-current="page"] { background: var(--nevoa); }
-.nav__lingua { font-weight: 600 !important; color: var(--azul) !important; }
-.nav__cta { min-height: 44px; padding: 0 16px; font-size: 0.93rem; display: none; }
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s var(--curva-saida);
+}
+.nav__links a:hover::after, .nav__links a[aria-current="page"]::after { transform: none; }
+.nav__direita { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
+.nav__lingua { font-weight: 600; font-size: 0.86rem; letter-spacing: 0.08em; color: var(--tinta-2); text-decoration: none; padding: 10px 2px; }
+.nav__lingua:hover { color: var(--azul); }
+.nav__cta { display: none; min-height: 44px; padding: 0 22px; font-size: 0.92rem; }
 .nav__menu {
-  width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--nevoa);
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--linha); background: transparent;
   display: grid; place-items: center; color: var(--tinta); cursor: pointer;
 }
-.nav__menu span { display: block; width: 18px; height: 1.8px; background: currentColor; border-radius: 2px; box-shadow: 0 6px 0 currentColor; transform: translateY(-3px); }
+.nav__menu span { display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; box-shadow: 0 5px 0 currentColor; transform: translateY(-2.5px); }
 @media (min-width: 1000px) {
   .nav__links { display: flex; }
-  .nav__cta { display: inline-flex; margin-left: 6px; }
+  .nav__cta { display: inline-flex; }
   .nav__menu { display: none; }
 }
-
-/* abertura da marca: a pílula «respira». Nasce um círculo com o AA a desenhar-se, inspira e abre-se até à
-   barra inteira, e o monograma desliza para o lugar dele. Só na home, em cada carregamento. Não cobre o hero. */
-html.js .nav.abrir .nav__pilula { animation: pilula-abre 0.62s var(--curva-saida) 0.98s both; }
-html.js .nav.abrir .nav__marca { animation: marca-pousa 0.62s var(--curva-saida) 0.98s both; }
-html.js .nav.abrir .nav__nome { visibility: hidden; animation: aparece-vis 0s linear 1.2s forwards; }
-html.js .nav.abrir .aa-traco { stroke-dasharray: 100; animation: aa-traca 0.62s var(--curva) 0.08s both; }
-html.js .nav.abrir .aa-traco--2 { animation-delay: 0.22s; }
-html.js .nav.abrir .aa-traco--3 { animation-delay: 0.32s; }
-html.js .nav.abrir .aa-traco--4 { animation-delay: 0.42s; }
-html.js .nav.abrir .aa-barra { transform-box: fill-box; transform-origin: 0 50%; animation: aa-barra 0.32s var(--curva-saida) 0.66s both; }
-@keyframes pilula-abre {
-  from { clip-path: inset(0 calc(50% - var(--nav-h) / 2) round 999px); }
-  to { clip-path: inset(0 0 round 999px); }
-}
-@keyframes marca-pousa {
-  0% { transform: translateX(var(--dx, 0px)) scale(1.18); }
-  100% { transform: none; }
-}
-@keyframes aa-traca { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes aa-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes aparece-vis { to { visibility: visible; } }
-html.js .nav.abrir .nav__pilula { clip-path: inset(0 calc(50% - var(--nav-h) / 2) round 999px); }
-html.js .nav.abrir .nav__marca { transform: translateX(var(--dx, 0px)) scale(1.18); }
-@media (prefers-reduced-motion: reduce) {
-  html.js .nav.abrir .nav__pilula, html.js .nav.abrir .nav__marca, html.js .nav.abrir .aa-traco, html.js .nav.abrir .aa-barra, html.js .nav.abrir .nav__nome {
-    animation: none; clip-path: none; transform: none; visibility: visible; stroke-dasharray: none;
-  }
-}
-html.sem-movimento .nav.abrir .nav__pilula, html.sem-movimento .nav.abrir .nav__marca, html.sem-movimento .nav.abrir .aa-traco,
-html.sem-movimento .nav.abrir .aa-barra, html.sem-movimento .nav.abrir .nav__nome {
-  animation: none !important; clip-path: none !important; transform: none !important; visibility: visible !important; stroke-dasharray: none !important;
-}
+@media (max-width: 999px) { .nav__direita .nav__lingua { display: none; } }
 
 /* menu do telemóvel */
 .menu {
@@ -254,7 +205,7 @@ html.sem-movimento .nav.abrir .aa-barra, html.sem-movimento .nav.abrir .nav__nom
 }
 .menu[data-aberto="true"] { transform: none; visibility: visible; }
 .menu__topo { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
-.menu__fechar { width: 48px; height: 48px; border: 0; background: var(--nevoa); border-radius: 12px; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--tinta); }
+.menu__fechar { width: 48px; height: 48px; border: 1px solid var(--linha); background: transparent; border-radius: 999px; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--tinta); }
 .menu__links { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 4px; }
 .menu__links a {
   display: block; padding: 10px 0; text-decoration: none;
@@ -340,3 +291,22 @@ html.sem-movimento .nav.abrir .aa-barra, html.sem-movimento .nav.abrir .nav__nom
 .erro { color: var(--vermelho-2); font-size: 0.88rem; font-weight: 500; min-height: 1.2em; margin: 0; }
 .visto { display: flex; gap: 12px; align-items: flex-start; font-size: 0.94rem; color: var(--tinta-2); }
 .visto input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--azul); flex: none; }
+
+/* ---------- o gesto do balão: três riscos finos (vermelho, branco, azul) como os gomos do balão RE/MAX,
+   sem o desenhar. Usa-se como marcador de rótulo e no mapa. ---------- */
+.riscos { display: inline-grid; grid-template-rows: repeat(3, 2px); gap: 2px; width: 18px; vertical-align: middle; }
+.riscos::before, .riscos::after, .riscos i { content: ""; display: block; border-radius: 2px; }
+.riscos::before { background: var(--vermelho); }
+.riscos i { background: var(--linha); }
+.riscos::after { background: var(--azul); }
+.rotulo {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px;
+  font: 600 0.76rem/1 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2);
+}
+.carimbo {
+  position: absolute; left: 14px; top: 14px; z-index: 2; padding: 8px 12px 7px; border-radius: 4px;
+  background: var(--vermelho); color: #fff; font: 700 0.74rem/1 var(--f-texto), sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
+  transform: rotate(-4deg); box-shadow: 0 6px 18px -8px rgba(160, 10, 25, 0.6);
+}
+.carimbo--grande { font-size: 1rem; padding: 12px 18px 11px; left: 22px; top: 22px; }
+[hidden] { display: none !important; }

@@ -9,8 +9,9 @@ import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
+import { travar } from './trava.mjs';
 
-const req = createRequire(join(homedir(), '.claude/agentmaybach/kit/'));
+const req = createRequire(join(homedir(), 'AgentMaybach/kit/'));
 const { chromium } = req('playwright');
 const args = process.argv.slice(2);
 const saida = args[0];
@@ -25,6 +26,7 @@ const relatorio = [];
 try {
   for (const [nome, vp, mobile] of [['390', { width: 390, height: 844 }, true], ['1440', { width: 1440, height: 900 }, false]]) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile });
+    await travar(ctx); // nunca deixar mailto/tel/WhatsApp chegar ao macOS
     const page = await ctx.newPage();
     const erros = [];
     page.on('pageerror', (e) => erros.push(String(e)));

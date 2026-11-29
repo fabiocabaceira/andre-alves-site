@@ -1,33 +1,55 @@
-import { CasaIlustrada } from './casa-ilustrada';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
-import type { Imovel } from '@/content/imoveis';
+import { fotoImovel, type Imovel } from '@/content/imoveis';
 
 export const euros = (v: number, lang: Lang) =>
   new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
 
-/** O cartão da montra: como as fichas penduradas na montra da agência (faixa VENDE no topo, moldura azul). */
+/** Foto de um imóvel (real, do anúncio dele no remax.pt). A capa leva AVIF; as outras só WebP. */
+export function FotoImovel({ imovel: i, n = 0, sizes, prioridade, className }: { imovel: Imovel; n?: number; sizes: string; prioridade?: boolean; className?: string }) {
+  const p = i.proporcoes[n] || 1.5;
+  const set = (ext: 'webp' | 'avif') => `${fotoImovel(i, n, 640, ext)} 640w, ${fotoImovel(i, n, 1280, ext)} 1280w`;
+  return (
+    <picture>
+      {n === 0 && <source type="image/avif" srcSet={set('avif')} sizes={sizes} />}
+      <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
+      <img
+        src={fotoImovel(i, n, 640)}
+        alt={`${i.titulo.pt}, fotografia ${n + 1}`}
+        width={1280}
+        height={Math.round(1280 / p)}
+        loading={prioridade ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={prioridade ? 'high' : 'auto'}
+        className={className}
+      />
+    </picture>
+  );
+}
+
+/**
+ * Cartão da montra v2: a fotografia manda, o texto é pouco e arrumado (como no site do Tomás Marques).
+ * O vermelho só aparece num sítio: o carimbo VENDIDO.
+ */
 export function CartaoMontra({ imovel: i, lang, nivel = 'h3' }: { imovel: Imovel; lang: Lang; nivel?: 'h2' | 'h3' }) {
   const H = nivel;
   const t = dicionarios[lang].imoveis;
-  const faixa = i.estado === 'reservado' ? t.reservado : i.estado === 'vendido' ? t.vendido : lang === 'pt' ? 'VENDE' : 'FOR SALE';
-  const titulo = i.titulo[lang];
+  const vendido = i.estado === 'vendido';
+  const linha = [i.tipologia ? `${i.tipoNome[lang]} ${i.tipologia}` : i.tipoNome[lang], i.area ? `${i.area} m²` : i.terreno ? `${new Intl.NumberFormat('pt-PT').format(i.terreno)} m²` : null]
+    .filter(Boolean)
+    .join(' · ');
   return (
-    <li className="ficha-montra" data-estado={i.estado}>
+    <li className="cartao" data-estado={i.estado}>
       <a href={rotas[lang].imovel(i.slug)}>
-        <span className="ficha-montra__faixa">
-          {faixa.toUpperCase()}
-          <small>{i.exemplo ? t.exemploSelo : `Ref. ${i.ref}`}</small>
+        <span className="cartao__img">
+          <FotoImovel imovel={i} sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 88vw" />
+          {vendido && <span className="carimbo">{t.vendido}</span>}
         </span>
-        <span className="ficha-montra__img">
-          <CasaIlustrada tipo={i.ilustracao} titulo={titulo} />
-        </span>
-        <span className="ficha-montra__corpo">
-          <H className="ficha-montra__titulo">{titulo}</H>
-          <span className="ficha-montra__local">{i.local}</span>
-          <span className="ficha-montra__preco">{i.preco ? euros(i.preco, lang) : t.sobConsulta}</span>
-          <span className="ficha-montra__meta">
-            {i.quartos ? <span>{i.quartos} {t.quartos}</span> : null}
-            {i.area ? <span>{i.area} m²</span> : i.terreno ? <span>{i.terreno} m²</span> : null}
+        <span className="cartao__corpo">
+          <span className="cartao__local">{i.local}</span>
+          <H className="cartao__titulo">{i.titulo[lang]}</H>
+          <span className="cartao__base">
+            <span className="cartao__preco">{vendido ? t.vendido : i.preco ? euros(i.preco, lang) : t.sobConsulta}</span>
+            <span className="cartao__meta">{linha}</span>
           </span>
         </span>
       </a>

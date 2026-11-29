@@ -1,38 +1,39 @@
 import { Foto } from '@/components/foto';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { fotos } from '@/content/site';
+import { aVenda } from '@/content/imoveis';
 
 /**
- * Hero (regra realtor-landing): ecrã inteiro, texto em baixo, fica no sítio e funde-se no azul-noite do «quem sou».
- * Hoje com a fotografia dele à porta da RE/MAX Inn. Quando houver vídeo, `fotos.heroVideo` liga-o sem mexer aqui.
- * O título pinta logo no primeiro fotograma: é o LCP, nunca entra por máscara nem por opacidade.
+ * Hero v2 (29/11/2026). A foto mais premium dele: estúdio, fato escuro, sofá branco (IG Dcn2JcmiAQ5).
+ * Computador: papel quente à esquerda com o texto, a foto à direita a fundir-se no papel (sem moldura).
+ * Telemóvel (estrutura própria, não encolhida): a foto em cima, de margem a margem, com o título na parede
+ * clara por cima da cabeça dele; os botões logo por baixo, ainda no primeiro ecrã.
+ * O título pinta no primeiro fotograma (é o LCP): nada de máscaras nem opacidade a entrar.
  */
 export function Hero({ lang, ancora = '#avaliar' }: { lang: Lang; ancora?: string }) {
   const t = dicionarios[lang].hero;
   const r = rotas[lang];
-  const estilo = { '--foco-tel': fotos.hero.focoTelemovel, '--foco-pc': fotos.hero.focoComputador } as React.CSSProperties;
   return (
-    <section className="hero" style={estilo} aria-labelledby="hero-t">
-      <div className="hero__media">
-        {fotos.heroVideo ? (
-          <video src={fotos.heroVideo} muted loop playsInline autoPlay preload="metadata" poster={`/fotos/${fotos.hero.foto}-960.jpg`} aria-hidden="true" />
-        ) : (
-          <Foto nome={fotos.hero.foto} alt={fotos.hero.alt} sizes="100vw" prioridade />
-        )}
+    <section className="hero" aria-labelledby="hero-t">
+      <div className="hero__foto">
+        <Foto nome={fotos.hero.foto} alt={fotos.hero.alt} sizes="(min-width: 900px) 60vw, 100vw" prioridade />
       </div>
-      <div className="hero__veu" />
-      <div className="hero__texto">
-        <div className="contentor">
-          <h1 id="hero-t" className="t1">
-            <span>{t.l1}</span> <span className="l2">{t.l2}</span>
+      <div className="contentor hero__grelha">
+        <div className="hero__texto">
+          <p className="rotulo">
+            <span className="riscos"><i /></span>
+            {t.rotulo}
+          </p>
+          <h1 id="hero-t" className="t1 hero__titulo">
+            {t.l1} <em>{t.l2}</em>
           </h1>
           <p className="hero__linha">{t.linha}</p>
           <div className="hero__acoes">
-            <a className="btn btn--hero" href={ancora} data-cta="hero-avaliar">
+            <a className="btn" href={ancora} data-cta="hero-avaliar">
               {t.cta}
             </a>
             <a className="link hero__ver" href={r.imoveis}>
-              {t.ver}
+              {t.ver(aVenda.length)}
             </a>
           </div>
         </div>

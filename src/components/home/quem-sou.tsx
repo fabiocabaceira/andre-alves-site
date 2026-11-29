@@ -40,7 +40,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
             ))}
           </ul>
           <div className="quem__acoes">
-            <a className="btn btn--branco" href={waHref(t.wa.geral)} target="_blank" rel="noopener" data-cta="sobre-whatsapp">
+            <a className="btn btn--linha" href={waHref(t.wa.geral)} target="_blank" rel="noopener" data-cta="sobre-whatsapp">
               <IconeWhatsApp className="wa-ico" /> {t.sobre.cta}
             </a>
             <a className="link" href={r.sobre}>

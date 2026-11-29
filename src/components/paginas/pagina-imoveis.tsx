@@ -30,7 +30,6 @@ export function PaginaImoveis({ lang }: { lang: Lang }) {
       />
       <section className="pagina-bloco">
         <div className="contentor">
-          {imoveis.some((i) => i.exemplo) && <p className="nota-exemplo">{d.imoveis.exemplo}</p>}
           <FiltroImoveis imoveis={imoveis} lang={lang} />
         </div>
       </section>
