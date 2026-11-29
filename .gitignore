@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+# molde do Tomás Marques (só leitura, tem o histórico dele)
+_molde-tomas-marques/
+# pesquisa: as fotos originais e os recortes pesam; ficam fora do git
+research/fotos/originais/
+research/fotos/recortes/
+research/fotos/miniaturas/
+research/dados/folhas-grelha/
+# grelha do Instagram em base64 (22 MB) e o binário compilado do recorte: refazem-se com as ferramentas
+research/dados/andre_alves_ig_grid.json
+research/ferramentas/recortar

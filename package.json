@@ -1,0 +1,27 @@
+{
+  "name": "andre-alves-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4440",
+    "build": "next build",
+    "servir": "node scripts/servir.mjs out 4440",
+    "fotos": "node scripts/preparar-fotos.mjs",
+    "og": "node scripts/gerar-og.mjs",
+    "testar": "node scripts/testar-calculadoras.mjs"
+  },
+  "dependencies": {
+    "next": "16.3.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "sharp": "0.34.5",
+    "tailwindcss": "4.1.17",
+    "typescript": "^5"
+  }
+}

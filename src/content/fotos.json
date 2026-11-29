@@ -1,0 +1,131 @@
+{
+  "hero-andre": {
+    "larguras": [
+      640,
+      960,
+      1440
+    ],
+    "proporcao": 0.8,
+    "alfa": false
+  },
+  "andre-recorte": {
+    "larguras": [
+      400,
+      600,
+      803
+    ],
+    "proporcao": 0.5314,
+    "alfa": true
+  },
+  "andre-estudio": {
+    "larguras": [
+      640,
+      960,
+      1440
+    ],
+    "proporcao": 0.9524,
+    "alfa": false
+  },
+  "andre-trofeu": {
+    "larguras": [
+      640,
+      960,
+      1440
+    ],
+    "proporcao": 1,
+    "alfa": false
+  },
+  "andre-montra": {
+    "larguras": [
+      640,
+      960,
+      1152
+    ],
+    "proporcao": 1.1429,
+    "alfa": false
+  },
+  "andre-remax-letras": {
+    "larguras": [
+      640,
+      960,
+      1440
+    ],
+    "proporcao": 0.8,
+    "alfa": false
+  },
+  "golden-club-2026": {
+    "larguras": [
+      640,
+      960,
+      1440
+    ],
+    "proporcao": 1,
+    "alfa": false
+  },
+  "outdoor-turquel": {
+    "larguras": [
+      640,
+      960
+    ],
+    "proporcao": 1,
+    "alfa": false
+  },
+  "outdoor-proprietarios": {
+    "larguras": [
+      640,
+      960
+    ],
+    "proporcao": 1,
+    "alfa": false
+  },
+  "certificados-2026": {
+    "larguras": [
+      640,
+      960
+    ],
+    "proporcao": 1,
+    "alfa": false
+  },
+  "reel-vendido-turquel": {
+    "larguras": [
+      360
+    ],
+    "proporcao": 0.5625,
+    "alfa": false
+  },
+  "reel-remax-pessoas": {
+    "larguras": [
+      360
+    ],
+    "proporcao": 0.5634,
+    "alfa": false
+  },
+  "reel-comprador-ideal": {
+    "larguras": [
+      360
+    ],
+    "proporcao": 0.5634,
+    "alfa": false
+  },
+  "reel-moradia-vendida": {
+    "larguras": [
+      360
+    ],
+    "proporcao": 0.5625,
+    "alfa": false
+  },
+  "reel-visibilidade": {
+    "larguras": [
+      360
+    ],
+    "proporcao": 0.5634,
+    "alfa": false
+  },
+  "reel-sinais": {
+    "larguras": [
+      360
+    ],
+    "proporcao": 0.5634,
+    "alfa": false
+  }
+}

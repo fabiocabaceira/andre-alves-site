@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>André Alves · Fotos para o site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:#003DA5; --azul-noite:#0A1A3A; --vermelho:#DC1C2E; --papel:#F6F7FB; --tinta:#0B1B33; --cinza:#5B6782;
+  --linha:#DDE3EF; --cartao:#FFFFFF; --fundo-recorte:#E6ECF7;
+  --raio:14px;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--papel); color:var(--tinta); font:16px/1.5 Inter, system-ui, sans-serif; overflow-x:clip; }
+a { color:var(--azul); }
+.wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+.top { background:var(--azul-noite); color:#fff; padding:28px 0 32px; }
+.top .kick { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#AFC3EA; }
+.top h1 { font:700 clamp(28px,7vw,46px)/1.05 Fraunces, Georgia, serif; margin:8px 0 10px; }
+.top p { margin:0; color:#D6E0F5; max-width:62ch; }
+.bar { position:sticky; top:0; z-index:5; background:rgba(246,247,251,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--linha); }
+.bar .wrap { display:flex; gap:8px; align-items:center; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+.bar span { font-size:13px; color:var(--cinza); margin-right:4px; }
+.bg { border:1px solid var(--linha); background:#fff; border-radius:999px; padding:6px 12px; font:500 13px Inter, sans-serif; cursor:pointer; color:var(--tinta); }
+.bg[aria-pressed=true] { background:var(--azul); color:#fff; border-color:var(--azul); }
+.rec { margin:24px 0 8px; display:grid; gap:16px; grid-template-columns:1fr; }
+.hero { position:relative; overflow:hidden; border-radius:20px; background:linear-gradient(160deg,#FFFFFF 0%,#E9EFFA 55%,#D3DFF5 100%); display:flex; flex-direction:column; }
+.hero img { display:block; height:340px; width:auto; max-width:100%; margin:18px auto 0; object-fit:contain; filter:drop-shadow(0 18px 30px rgba(10,26,58,.18)); }
+.hero .txt { border-top:1px solid rgba(0,61,165,.12); background:rgba(255,255,255,.7); }
+.hero .txt { position:relative; padding:20px 22px 22px; }
+.hero .txt small { display:block; color:var(--vermelho); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:11px; }
+.hero .txt b { display:block; font:700 clamp(26px,6.4vw,40px)/1.02 Fraunces, Georgia, serif; color:var(--azul-noite); margin:6px 0 8px; }
+.hero .txt span { display:block; font-size:14px; color:var(--cinza); }
+.hero .cta { display:inline-block; margin-top:14px; background:var(--vermelho); color:#fff; text-decoration:none; padding:10px 16px; border-radius:999px; font-weight:600; font-size:14px; }
+.why { background:var(--cartao); border:1px solid var(--linha); border-radius:20px; padding:20px; }
+.why h2 { font:700 22px/1.15 Fraunces, Georgia, serif; margin:0 0 10px; }
+.why ol { margin:0; padding-left:20px; } .why li { margin:6px 0; }
+.why .ask { margin-top:14px; padding:12px 14px; border-radius:12px; background:#FFF4F5; border:1px solid #F6C9CF; font-size:14px; }
+h2.sec { font:700 clamp(22px,5vw,30px)/1.1 Fraunces, Georgia, serif; margin:36px 0 6px; }
+p.sub { margin:0 0 16px; color:var(--cinza); }
+.op { background:var(--cartao); border:1px solid var(--linha); border-radius:var(--raio); padding:14px; margin:0 0 16px; }
+.op header { display:flex; gap:12px; align-items:flex-start; }
+.op header > div { flex:1; min-width:0; }
+.num { flex:none; width:42px; height:42px; border-radius:12px; background:var(--azul); color:#fff; font:700 18px/42px Fraunces, serif; text-align:center; }
+.op h3 { margin:0; font:600 16px/1.3 Inter, sans-serif; }
+.tag { display:inline-block; font:600 11px/1 Inter, sans-serif; letter-spacing:.04em; padding:5px 8px; border-radius:999px; background:#E8EEFA; color:var(--azul); vertical-align:2px; margin-left:4px; }
+.tag.rec { background:var(--vermelho); color:#fff; }
+.meta { margin:4px 0 0; font-size:13px; color:var(--cinza); }
+.nota { margin:10px 0 12px; font-size:14px; }
+.pick { flex:none; border:1.5px solid var(--azul); background:#fff; color:var(--azul); border-radius:999px; padding:8px 14px; font:600 13px Inter, sans-serif; cursor:pointer; }
+.pick.on { background:var(--azul); color:#fff; }
+.panes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (min-width:720px) { .panes { grid-template-columns:repeat(4,minmax(0,1fr)); } .rec { grid-template-columns:1.25fr 1fr; align-items:stretch; } .hero { min-height:540px; justify-content:flex-end; } .hero img { position:absolute; right:-2%; bottom:0; height:94%; margin:0; } .hero .txt { max-width:58%; background:none; border:0; } }
+.pane { margin:0; }
+.pane a { display:flex; align-items:flex-end; justify-content:center; aspect-ratio:4/5; border-radius:10px; overflow:hidden; background:#EEF1F7; }
+.cut a { background:var(--fundo-recorte); }
+.pane img { width:100%; height:100%; object-fit:contain; display:block; }
+.pane:first-child img { object-fit:cover; }
+figcaption { font-size:12px; margin-top:6px; line-height:1.35; }
+figcaption b { display:block; font-size:13px; }
+figcaption span { color:var(--cinza); display:block; }
+.gal { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+@media (min-width:720px) { .gal { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+.mini { margin:0; }
+.mini a { display:flex; align-items:flex-end; justify-content:center; aspect-ratio:3/4; border-radius:10px; overflow:hidden; background:var(--fundo-recorte); }
+.mini img { width:100%; height:100%; object-fit:contain; }
+.mini figcaption { font-size:11px; text-transform:capitalize; }
+.fim { margin:36px 0 48px; background:var(--azul-noite); color:#fff; border-radius:20px; padding:22px; }
+.fim h2 { font:700 24px/1.1 Fraunces, Georgia, serif; margin:0 0 8px; }
+.fim p { margin:0 0 12px; color:#D6E0F5; }
+.fim .esc { font:600 15px Inter, sans-serif; background:#fff; color:var(--azul-noite); border-radius:12px; padding:12px 14px; }
+.toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%) translateY(120%); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:999px; font-size:14px; transition:transform .25s; z-index:9; }
+.toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<section class="top"><div class="wrap">
+<div class="kick">Site do André Alves · RE/MAX INN · pesquisa de 29 nov 2026</div>
+<h1>Fotos para o site</h1>
+<p>20 opções numeradas, todas tiradas do Instagram público dele. Para cada uma: o original, o recorte sem fundo (feito no Mac, sem custos) e, nas três melhores, uma versão em vetor. Carrega em qualquer imagem para abrir o ficheiro inteiro.</p>
+</div></section>
+<div class="bar"><div class="wrap"><span>Fundo dos recortes:</span>
+<button class="bg" data-bg="#E6ECF7" aria-pressed="true">Azul claro</button>
+<button class="bg" data-bg="#FFFFFF" aria-pressed="false">Branco</button>
+<button class="bg" data-bg="#003DA5" aria-pressed="false">Azul RE/MAX</button>
+<button class="bg" data-bg="#0A1A3A" aria-pressed="false">Noite</button>
+</div></div>
+<main class="wrap">
+<section class="rec">
+<div class="hero" aria-label="Simulação do topo do site com a opção 01">
+<img src="fotos/previas/recortes-220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-1100.webp" alt="André Alves recortado, opção 01">
+<div class="txt"><small>Consultor premiado RE/MAX</small><b>Respiro imobiliário.</b><span>Benedita, Alcobaça, Batalha, Porto de Mós e Nazaré.</span><a class="cta" href="#fim">Falar com o André</a></div>
+</div>
+<div class="why">
+<h2>A minha recomendação: opção 01</h2>
+<ol>
+<li><b>Hero:</b> opção 01, fato preto e sorriso no escritório RE/MAX INN. É o recorte mais limpo (803 x 1511 px, mais do que o do Tomás Marques, que tem 627 x 947), sem texto por cima e a olhar para a câmara. O fato escuro dá contraste num site claro, o que nos afasta do site escuro do Diogo Silva.</li>
+<li><b>Prémios:</b> opção 02 (troféu na mão) e opção 08 (Golden Club 2026).</li>
+<li><b>Sobre mim:</b> opção 05, corpo inteiro no estúdio, sessão de out 2026.</li>
+<li><b>Detalhe de marca:</b> o vetor azul RE/MAX da opção 01 serve para o cartão de partilha, o rodapé ou o favicon grande.</li>
+</ol>
+<div class="ask"><b>Pedir ao André (sobe tudo de nível):</b> os ficheiros originais das duas sessões de estúdio. A do fato azul com o pin RE/MAX (usada no remax.pt e nas artes de feedback) e a de out 2026 com o fato claro. No Instagram só temos versões comprimidas ou com arte por cima.</div>
+</div>
+</section>
+
+<h2 class="sec">As 20 opções</h2>
+<p class="sub">Ordenadas da mais forte para a mais fraca. Carrega em «Escolher» e o número fica copiado para mandares no grupo.</p>
+<article class="op" id="op01">
+<header><span class="num">01</span><div><h3>Fato preto, sorriso, escritório RE/MAX INN <span class="tag rec">Recomendada para o hero</span></h3>
+<p class="meta">Post #220 · 8 fev 2025 · <a href="https://www.instagram.com/p/DF1Mk7vCmV1/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="01" data-post="DF1Mk7vCmV1">Escolher</button></header>
+<p class="nota">Recorte mais limpo de todos: sem texto por cima, olhar direto, cintura para cima como o do Tomás Marques. Fato escuro destaca em fundo claro.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-760.webp" alt="Original 1"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 96 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-760.webp" alt="Recorte 1"></a>
+<figcaption><b>Recorte</b><span>803 x 1511 px · PNG transparente · 414 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/vetores/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-ilustrado.svg" target="_blank"><img loading="lazy" src="fotos/vetores/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-ilustrado.svg" alt="Vetor ilustrado 1"></a>
+<figcaption><b>Vetor ilustrado</b><span>SVG · 165 formas · 175 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/vetores/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-azul-remax.svg" target="_blank"><img loading="lazy" src="fotos/vetores/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1-azul-remax.svg" alt="Vetor azul RE/MAX 1"></a>
+<figcaption><b>Vetor azul RE/MAX</b><span>SVG · 96 formas · 106 KB</span></figcaption></figure></div></article>
+<article class="op" id="op02">
+<header><span class="num">02</span><div><h3>Com troféu num evento RE/MAX <span class="tag">Prémios</span></h3>
+<p class="meta">Post #068 · 25 mar 2026 · <a href="https://www.instagram.com/p/DWU2mTjjOeJ/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="02" data-post="DWU2mTjjOeJ">Escolher</button></header>
+<p class="nota">Prova na mão: «consultor premiado». Fato cinza claro. Ideal para a secção de prémios. Limpei o verde da relva nas arestas.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/068_premio-trofeu-evento-remax_DWU2mTjjOeJ.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-068_premio-trofeu-evento-remax_DWU2mTjjOeJ-760.webp" alt="Original 2"></a>
+<figcaption><b>Original</b><span>1440 x 1440 px · JPG · 143 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/068_premio-trofeu-evento-remax_DWU2mTjjOeJ.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-068_premio-trofeu-evento-remax_DWU2mTjjOeJ-760.webp" alt="Recorte 2"></a>
+<figcaption><b>Recorte</b><span>865 x 1424 px · PNG transparente · 775 KB</span></figcaption></figure></div></article>
+<article class="op" id="op03">
+<header><span class="num">03</span><div><h3>Fato azul com pin RE/MAX, mãos juntas <span class="tag">Paleta RE/MAX</span></h3>
+<p class="meta">Post #088 · 31 dez 2025 · <a href="https://www.instagram.com/p/DS79myFgtPO/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="03" data-post="DS79myFgtPO">Escolher</button></header>
+<p class="nota">Mesma sessão da foto oficial do remax.pt. Azul certo para a paleta RE/MAX, mas vem de uma arte: tem brilho dourado junto às mãos. Pedir o original.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/088_arte-2026-corpo-inteiro_DS79myFgtPO.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-088_arte-2026-corpo-inteiro_DS79myFgtPO-760.webp" alt="Original 3"></a>
+<figcaption><b>Original</b><span>1152 x 1440 px · JPG · 94 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/088_arte-2026-corpo-inteiro_DS79myFgtPO.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-088_arte-2026-corpo-inteiro_DS79myFgtPO-760.webp" alt="Recorte 3"></a>
+<figcaption><b>Recorte</b><span>650 x 1075 px · PNG transparente · 490 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/vetores/088_arte-2026-corpo-inteiro_DS79myFgtPO-ilustrado.svg" target="_blank"><img loading="lazy" src="fotos/vetores/088_arte-2026-corpo-inteiro_DS79myFgtPO-ilustrado.svg" alt="Vetor ilustrado 3"></a>
+<figcaption><b>Vetor ilustrado</b><span>SVG · 191 formas · 200 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/vetores/088_arte-2026-corpo-inteiro_DS79myFgtPO-azul-remax.svg" target="_blank"><img loading="lazy" src="fotos/vetores/088_arte-2026-corpo-inteiro_DS79myFgtPO-azul-remax.svg" alt="Vetor azul RE/MAX 3"></a>
+<figcaption><b>Vetor azul RE/MAX</b><span>SVG · 151 formas · 232 KB</span></figcaption></figure></div></article>
+<article class="op" id="op04">
+<header><span class="num">04</span><div><h3>Estúdio, fato claro, sentado <span class="tag">Mais recente</span></h3>
+<p class="meta">Post #007 · 25 out 2026 · <a href="https://www.instagram.com/p//" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="04" data-post="">Escolher</button></header>
+<p class="nota">Sessão de estúdio mais recente (out 2026), a maior resolução de recorte. Pose descontraída, pernas cortadas pela própria foto.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/007_estudio-sentado-fato-claro_De73nuZCB8_.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-007_estudio-sentado-fato-claro_De73nuZCB8_-760.webp" alt="Original 4"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 90 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/007_estudio-sentado-fato-claro_De73nuZCB8_.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-007_estudio-sentado-fato-claro_De73nuZCB8_-760.webp" alt="Recorte 4"></a>
+<figcaption><b>Recorte</b><span>1241 x 1349 px · PNG transparente · 780 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/vetores/007_estudio-sentado-fato-claro_De73nuZCB8_-ilustrado.svg" target="_blank"><img loading="lazy" src="fotos/vetores/007_estudio-sentado-fato-claro_De73nuZCB8_-ilustrado.svg" alt="Vetor ilustrado 4"></a>
+<figcaption><b>Vetor ilustrado</b><span>SVG · 254 formas · 330 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/vetores/007_estudio-sentado-fato-claro_De73nuZCB8_-azul-remax.svg" target="_blank"><img loading="lazy" src="fotos/vetores/007_estudio-sentado-fato-claro_De73nuZCB8_-azul-remax.svg" alt="Vetor azul RE/MAX 4"></a>
+<figcaption><b>Vetor azul RE/MAX</b><span>SVG · 174 formas · 321 KB</span></figcaption></figure></div></article>
+<article class="op" id="op05">
+<header><span class="num">05</span><div><h3>Estúdio, corpo inteiro no banco <span class="tag">Sobre mim</span></h3>
+<p class="meta">Post #017 · 1 out 2026 · <a href="https://www.instagram.com/p/Dd9iXOsiVqh/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="05" data-post="Dd9iXOsiVqh">Escolher</button></header>
+<p class="nota">Mesma sessão de out 2026. Corpo inteiro com banco: bom para a página Sobre.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/017_estudio-banco-fato-claro_Dd9iXOsiVqh.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-017_estudio-banco-fato-claro_Dd9iXOsiVqh-760.webp" alt="Original 5"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 84 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/017_estudio-banco-fato-claro_Dd9iXOsiVqh.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-017_estudio-banco-fato-claro_Dd9iXOsiVqh-760.webp" alt="Recorte 5"></a>
+<figcaption><b>Recorte</b><span>702 x 1365 px · PNG transparente · 555 KB</span></figcaption></figure></div></article>
+<article class="op" id="op06">
+<header><span class="num">06</span><div><h3>Estúdio, casaco escuro no sofá branco </h3>
+<p class="meta">Post #025 · 29 ago 2026 · <a href="https://www.instagram.com/p/Dcn2JcmiAQ5/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="06" data-post="Dcn2JcmiAQ5">Escolher</button></header>
+<p class="nota">Sessão de ago 2026. Sentado, sofá sai no recorte.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/025_estudio-sofa-branco_Dcn2JcmiAQ5.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-025_estudio-sofa-branco_Dcn2JcmiAQ5-760.webp" alt="Original 6"></a>
+<figcaption><b>Original</b><span>1440 x 1440 px · JPG · 74 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/025_estudio-sofa-branco_Dcn2JcmiAQ5.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-025_estudio-sofa-branco_Dcn2JcmiAQ5-760.webp" alt="Recorte 6"></a>
+<figcaption><b>Recorte</b><span>783 x 898 px · PNG transparente · 377 KB</span></figcaption></figure></div></article>
+<article class="op" id="op07">
+<header><span class="num">07</span><div><h3>Estúdio a preto e branco, casaco xadrez </h3>
+<p class="meta">Post #001 · 19 nov 2026 · <a href="https://www.instagram.com/p/7ZiZFD/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="07" data-post="7ZiZFD">Escolher</button></header>
+<p class="nota">A publicação mais recente (19 nov 2026). Original já vem a P&amp;B.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/001_estudio-pb-casaco-xadrez_Df6x_7ZiZFD.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-001_estudio-pb-casaco-xadrez_Df6x_7ZiZFD-760.webp" alt="Original 7"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 102 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/001_estudio-pb-casaco-xadrez_Df6x_7ZiZFD.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-001_estudio-pb-casaco-xadrez_Df6x_7ZiZFD-760.webp" alt="Recorte 7"></a>
+<figcaption><b>Recorte</b><span>479 x 1226 px · PNG transparente · 451 KB</span></figcaption></figure></div></article>
+<article class="op" id="op08">
+<header><span class="num">08</span><div><h3>Golden Club 2026, Casino do Estoril <span class="tag">Prémios</span></h3>
+<p class="meta">Post #019 · 23 set 2026 · <a href="https://www.instagram.com/p/Ddn6diYiHCV/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="08" data-post="Ddn6diYiHCV">Escolher</button></header>
+<p class="nota">Foto real do evento, troféu na mão. Recorte com 652 px de largura: bom para cartão de prémio, curto para o hero.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/019_premio-golden-club-2026-estoril_Ddn6diYiHCV.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-019_premio-golden-club-2026-estoril_Ddn6diYiHCV-760.webp" alt="Original 8"></a>
+<figcaption><b>Original</b><span>1440 x 1440 px · JPG · 228 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/019_premio-golden-club-2026-estoril_Ddn6diYiHCV.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-019_premio-golden-club-2026-estoril_Ddn6diYiHCV-760.webp" alt="Recorte 8"></a>
+<figcaption><b>Recorte</b><span>652 x 974 px · PNG transparente · 307 KB</span></figcaption></figure></div></article>
+<article class="op" id="op09">
+<header><span class="num">09</span><div><h3>Letras RE/MAX, corpo inteiro </h3>
+<p class="meta">Post #177 · 25 abr 2025 · <a href="https://www.instagram.com/p/DI3IL38Co66/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="09" data-post="DI3IL38Co66">Escolher</button></header>
+<p class="nota">Braços cruzados, corpo inteiro. Recorte estreito.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/177_retrato-letras-remax-bracos-cruzados_DI3IL38Co66.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-177_retrato-letras-remax-bracos-cruzados_DI3IL38Co66-760.webp" alt="Original 9"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 565 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/177_retrato-letras-remax-bracos-cruzados_DI3IL38Co66.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-177_retrato-letras-remax-bracos-cruzados_DI3IL38Co66-760.webp" alt="Recorte 9"></a>
+<figcaption><b>Recorte</b><span>437 x 1379 px · PNG transparente · 344 KB</span></figcaption></figure></div></article>
+<article class="op" id="op10">
+<header><span class="num">10</span><div><h3>Fato azul e gravata vermelha <span class="tag">Cores RE/MAX</span></h3>
+<p class="meta">Post #514 · 13 dez 2022 · <a href="https://www.instagram.com/p/CmH3g8otTyZ/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="10" data-post="CmH3g8otTyZ">Escolher</button></header>
+<p class="nota">As cores exatas da RE/MAX, mas é de dez 2022: ele está mais novo.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/514_retrato-fato-azul-gravata-vermelha-parede-inn_CmH3g8otTyZ.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-514_retrato-fato-azul-gravata-vermelha-parede-inn_CmH3g8otTyZ-760.webp" alt="Original 10"></a>
+<figcaption><b>Original</b><span>1066 x 1332 px · JPG · 206 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/514_retrato-fato-azul-gravata-vermelha-parede-inn_CmH3g8otTyZ.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-514_retrato-fato-azul-gravata-vermelha-parede-inn_CmH3g8otTyZ-760.webp" alt="Recorte 10"></a>
+<figcaption><b>Recorte</b><span>733 x 1260 px · PNG transparente · 1.1 MB</span></figcaption></figure></div></article>
+<article class="op" id="op11">
+<header><span class="num">11</span><div><h3>Fato azul e gravata vermelha (arte 2024) </h3>
+<p class="meta">Post #319 · 4 set 2024 · <a href="https://www.instagram.com/p/gRipYsqv9/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="11" data-post="gRipYsqv9">Escolher</button></header>
+<p class="nota">Recorte que ele usava nas artes de 2024.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/319_template-2024-gravata-vermelha_C_gRipYsqv9.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-319_template-2024-gravata-vermelha_C_gRipYsqv9-760.webp" alt="Original 11"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 474 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/319_template-2024-gravata-vermelha_C_gRipYsqv9.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-319_template-2024-gravata-vermelha_C_gRipYsqv9-760.webp" alt="Recorte 11"></a>
+<figcaption><b>Recorte</b><span>631 x 1335 px · PNG transparente · 992 KB</span></figcaption></figure></div></article>
+<article class="op" id="op12">
+<header><span class="num">12</span><div><h3>Fato preto, olhar para cima </h3>
+<p class="meta">Post #241 · 31 dez 2024 · <a href="https://www.instagram.com/p/DEQfDLIugiL/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="12" data-post="DEQfDLIugiL">Escolher</button></header>
+<p class="nota">Pose editorial, sem contacto visual.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/241_retrato-fato-preto-olhar-acima_DEQfDLIugiL.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-241_retrato-fato-preto-olhar-acima_DEQfDLIugiL-760.webp" alt="Original 12"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 88 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/241_retrato-fato-preto-olhar-acima_DEQfDLIugiL.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-241_retrato-fato-preto-olhar-acima_DEQfDLIugiL-760.webp" alt="Recorte 12"></a>
+<figcaption><b>Recorte</b><span>1207 x 1542 px · PNG transparente · 443 KB</span></figcaption></figure></div></article>
+<article class="op" id="op13">
+<header><span class="num">13</span><div><h3>Braços cruzados frente à montra RE/MAX </h3>
+<p class="meta">Post #053 · 11 mai 2026 · <a href="https://www.instagram.com/p/DYM64DHCNVe/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="13" data-post="DYM64DHCNVe">Escolher</button></header>
+<p class="nota">A arte tem uma frase por cima do peito: o recorte leva parte do texto.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/053_retrato-bracos-cruzados-montra-remax_DYM64DHCNVe.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-053_retrato-bracos-cruzados-montra-remax_DYM64DHCNVe-760.webp" alt="Original 13"></a>
+<figcaption><b>Original</b><span>1152 x 1440 px · JPG · 114 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/053_retrato-bracos-cruzados-montra-remax_DYM64DHCNVe.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-053_retrato-bracos-cruzados-montra-remax_DYM64DHCNVe-760.webp" alt="Recorte 13"></a>
+<figcaption><b>Recorte</b><span>639 x 1303 px · PNG transparente · 317 KB</span></figcaption></figure></div></article>
+<article class="op" id="op14">
+<header><span class="num">14</span><div><h3>Sorriso aberto dentro da loja RE/MAX </h3>
+<p class="meta">Post #059 · 27 abr 2026 · <a href="https://www.instagram.com/p/DXpbyi2Al6-/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="14" data-post="DXpbyi2Al6-">Escolher</button></header>
+<p class="nota">Muito expressivo, mas a frase da arte entra no recorte.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/059_retrato-sorriso-loja-remax_DXpbyi2Al6-.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-059_retrato-sorriso-loja-remax_DXpbyi2Al6--760.webp" alt="Original 14"></a>
+<figcaption><b>Original</b><span>1152 x 1440 px · JPG · 99 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/059_retrato-sorriso-loja-remax_DXpbyi2Al6-.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-059_retrato-sorriso-loja-remax_DXpbyi2Al6--760.webp" alt="Recorte 14"></a>
+<figcaption><b>Recorte</b><span>836 x 1297 px · PNG transparente · 403 KB</span></figcaption></figure></div></article>
+<article class="op" id="op15">
+<header><span class="num">15</span><div><h3>Placa «RE/MAX INN, obrigado pelo melhor ano de sempre» </h3>
+<p class="meta">Post #091 · 27 dez 2025 · <a href="https://www.instagram.com/p/DSxKjGbAiC4/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="15" data-post="DSxKjGbAiC4">Escolher</button></header>
+<p class="nota">Boa para a linha do tempo ou prémios.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/091_placa-remax-inn-melhor-ano_DSxKjGbAiC4.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-091_placa-remax-inn-melhor-ano_DSxKjGbAiC4-760.webp" alt="Original 15"></a>
+<figcaption><b>Original</b><span>1440 x 1440 px · JPG · 112 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/091_placa-remax-inn-melhor-ano_DSxKjGbAiC4.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-091_placa-remax-inn-melhor-ano_DSxKjGbAiC4-760.webp" alt="Recorte 15"></a>
+<figcaption><b>Recorte</b><span>1326 x 1435 px · PNG transparente · 707 KB</span></figcaption></figure></div></article>
+<article class="op" id="op16">
+<header><span class="num">16</span><div><h3>Estúdio, fato cinza, sentado num cubo branco </h3>
+<p class="meta">Post #237 · 5 jan 2025 · <a href="https://www.instagram.com/p/DEc0GGyCpBu/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="16" data-post="DEc0GGyCpBu">Escolher</button></header>
+<p class="nota">O cubo branco desaparece no recorte e ele fica a flutuar: só serve cortado à cintura.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/237_retrato-estudio-sentado-fato-cinza_DEc0GGyCpBu.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-237_retrato-estudio-sentado-fato-cinza_DEc0GGyCpBu-760.webp" alt="Original 16"></a>
+<figcaption><b>Original</b><span>1440 x 1439 px · JPG · 51 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/237_retrato-estudio-sentado-fato-cinza_DEc0GGyCpBu.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-237_retrato-estudio-sentado-fato-cinza_DEc0GGyCpBu-760.webp" alt="Recorte 16"></a>
+<figcaption><b>Recorte</b><span>812 x 1355 px · PNG transparente · 762 KB</span></figcaption></figure></div></article>
+<article class="op" id="op17">
+<header><span class="num">17</span><div><h3>Arte de feedback, fato azul </h3>
+<p class="meta">Post #101 · 7 nov 2025 · <a href="https://www.instagram.com/p/DQwRY4Bgujt/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="17" data-post="DQwRY4Bgujt">Escolher</button></header>
+<p class="nota">Rosto muito nítido, mas a arte corta o braço direito e tem o nome por cima.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/101_arte-feedback-fato-azul-sorriso_DQwRY4Bgujt.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-101_arte-feedback-fato-azul-sorriso_DQwRY4Bgujt-760.webp" alt="Original 17"></a>
+<figcaption><b>Original</b><span>1152 x 1440 px · JPG · 102 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/101_arte-feedback-fato-azul-sorriso_DQwRY4Bgujt.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-101_arte-feedback-fato-azul-sorriso_DQwRY4Bgujt-760.webp" alt="Recorte 17"></a>
+<figcaption><b>Recorte</b><span>614 x 1294 px · PNG transparente · 390 KB</span></figcaption></figure></div></article>
+<article class="op" id="op18">
+<header><span class="num">18</span><div><h3>Fato azul e gravata vermelha, grande sorriso </h3>
+<p class="meta">Post #331 · 3 ago 2024 · <a href="https://www.instagram.com/p/C-M8ve7MtQJ/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="18" data-post="C-M8ve7MtQJ">Escolher</button></header>
+<p class="nota">Arte de 2024; o painel de texto corta-lhe o lado direito.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/331_arte-recrutamento-fato-azul-gravata-vermelha_C-M8ve7MtQJ.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-331_arte-recrutamento-fato-azul-gravata-vermelha_C-M8ve7MtQJ-760.webp" alt="Original 18"></a>
+<figcaption><b>Original</b><span>1440 x 1800 px · JPG · 455 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/331_arte-recrutamento-fato-azul-gravata-vermelha_C-M8ve7MtQJ.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-331_arte-recrutamento-fato-azul-gravata-vermelha_C-M8ve7MtQJ-760.webp" alt="Recorte 18"></a>
+<figcaption><b>Recorte</b><span>572 x 1665 px · PNG transparente · 1.2 MB</span></figcaption></figure></div></article>
+<article class="op" id="op19">
+<header><span class="num">19</span><div><h3>Exterior, camisa clara, a rir </h3>
+<p class="meta">Post #508 · 16 fev 2023 · <a href="https://www.instagram.com/p/CovXUdGt8CF/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="19" data-post="CovXUdGt8CF">Escolher</button></header>
+<p class="nota">Foto pessoal de 2023, luz natural.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/508_retrato-exterior-sorriso_CovXUdGt8CF.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-508_retrato-exterior-sorriso_CovXUdGt8CF-760.webp" alt="Original 19"></a>
+<figcaption><b>Original</b><span>1078 x 1078 px · JPG · 76 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/508_retrato-exterior-sorriso_CovXUdGt8CF.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-508_retrato-exterior-sorriso_CovXUdGt8CF-760.webp" alt="Recorte 19"></a>
+<figcaption><b>Recorte</b><span>729 x 977 px · PNG transparente · 804 KB</span></figcaption></figure></div></article>
+<article class="op" id="op20">
+<header><span class="num">20</span><div><h3>Fato azul, gravata vermelha, plantas </h3>
+<p class="meta">Post #513 · 20 dez 2022 · <a href="https://www.instagram.com/p/CmZ7oPaNGn5/" target="_blank" rel="noopener">Instagram @andre_alves_remax</a></p></div>
+<button class="pick" data-op="20" data-post="CmZ7oPaNGn5">Escolher</button></header>
+<p class="nota">2022.</p>
+<div class="panes"><figure class="pane"><a href="fotos/originais/513_retrato-fato-azul-plantas_CmZ7oPaNGn5.jpg" target="_blank"><img loading="lazy" src="fotos/previas/originais-513_retrato-fato-azul-plantas_CmZ7oPaNGn5-760.webp" alt="Original 20"></a>
+<figcaption><b>Original</b><span>1066 x 1066 px · JPG · 172 KB</span></figcaption></figure><figure class="pane cut"><a href="fotos/recortes/513_retrato-fato-azul-plantas_CmZ7oPaNGn5.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-513_retrato-fato-azul-plantas_CmZ7oPaNGn5-760.webp" alt="Recorte 20"></a>
+<figcaption><b>Recorte</b><span>689 x 960 px · PNG transparente · 596 KB</span></figcaption></figure></div></article>
+
+<h2 class="sec">Outros recortes</h2>
+<p class="sub">Artes dele com texto ou fundo desenhado. Servem de referência, não de foto principal.</p>
+<div class="gal"><figure class="mini cut"><a href="fotos/recortes/012_template-reservado-2026_DemnIJbCbyl.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-012_template-reservado-2026_DemnIJbCbyl-520.webp" alt="template reservado 2026"></a>
+<figcaption>#012 · template reservado 2026<span>634 x 839 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/034_premio-golden-club-2026-arte_DbJYDnzikoO.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-034_premio-golden-club-2026-arte_DbJYDnzikoO-520.webp" alt="premio golden club 2026 arte"></a>
+<figcaption>#034 · premio golden club 2026 arte<span>834 x 1370 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/036_premio-100mil-comissoes-arte_Da54cYLi3zP.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-036_premio-100mil-comissoes-arte_Da54cYLi3zP-520.webp" alt="premio 100mil comissoes arte"></a>
+<figcaption>#036 · premio 100mil comissoes arte<span>837 x 1440 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/045_premio-executive-75mil-arte_DZVKlZuiXjg.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-045_premio-executive-75mil-arte_DZVKlZuiXjg-520.webp" alt="premio executive 75mil arte"></a>
+<figcaption>#045 · premio executive 75mil arte<span>281 x 831 px · original 1152 x 1440</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/078_arte-janeiro-melhor-mes_DVBURS7gu2N.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-078_arte-janeiro-melhor-mes_DVBURS7gu2N-520.webp" alt="arte janeiro melhor mes"></a>
+<figcaption>#078 · arte janeiro melhor mes<span>765 x 837 px · original 1080 x 1440</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/096_exterior-hoje-estou_DR2kisrAiQ3.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-096_exterior-hoje-estou_DR2kisrAiQ3-520.webp" alt="exterior hoje estou"></a>
+<figcaption>#096 · exterior hoje estou<span>130 x 282 px · original 640 x 1136</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/111_retrato-certificado-montra_DO1sWKTglV-.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-111_retrato-certificado-montra_DO1sWKTglV--520.webp" alt="retrato certificado montra"></a>
+<figcaption>#111 · retrato certificado montra<span>373 x 1056 px · original 1152 x 1440</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/141_premio-golden-club-2025-arte_DMSVKq1CAXG.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-141_premio-golden-club-2025-arte_DMSVKq1CAXG-520.webp" alt="premio golden club 2025 arte"></a>
+<figcaption>#141 · premio golden club 2025 arte<span>943 x 1354 px · original 1152 x 1440</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/263_retrato-sorriso-cartao_DDYDsGFCCIL.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-263_retrato-sorriso-cartao_DDYDsGFCCIL-520.webp" alt="retrato sorriso cartao"></a>
+<figcaption>#263 · retrato sorriso cartao<span>1440 x 1539 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/265_retrato-sorriso-fundo-quente_DDNm4h-i5WJ.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-265_retrato-sorriso-fundo-quente_DDNm4h-i5WJ-520.webp" alt="retrato sorriso fundo quente"></a>
+<figcaption>#265 · retrato sorriso fundo quente<span>1235 x 1676 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/298_retrato-sorriso-fato-preto_DA4O-R7Mo2f.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-298_retrato-sorriso-fato-preto_DA4O-R7Mo2f-520.webp" alt="retrato sorriso fato preto"></a>
+<figcaption>#298 · retrato sorriso fato preto<span>992 x 1620 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/300_retrato-portatil-fato-cinza_DAqx52JscrU.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-300_retrato-portatil-fato-cinza_DAqx52JscrU-520.webp" alt="retrato portatil fato cinza"></a>
+<figcaption>#300 · retrato portatil fato cinza<span>1286 x 1108 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/304_retrato-grupo-inn-fato-claro_DAYakRQsW0S.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-304_retrato-grupo-inn-fato-claro_DAYakRQsW0S-520.webp" alt="retrato grupo inn fato claro"></a>
+<figcaption>#304 · retrato grupo inn fato claro<span>977 x 1548 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/320_retrato-grupo-inn-sorriso_C_czWCusrdW.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-320_retrato-grupo-inn-sorriso_C_czWCusrdW-520.webp" alt="retrato grupo inn sorriso_C"></a>
+<figcaption>#320 · retrato grupo inn sorriso_C<span>820 x 1584 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/325_retrato-sofa-cartao_C-3qPOJN6Sj.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-325_retrato-sofa-cartao_C-3qPOJN6Sj-520.webp" alt="retrato sofa cartao"></a>
+<figcaption>#325 · retrato sofa cartao<span>1000 x 1191 px · original 1000 x 1250</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/326_retrato-grupo-inn-telefone_C-01w4HMZ08.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-326_retrato-grupo-inn-telefone_C-01w4HMZ08-520.webp" alt="retrato grupo inn telefone"></a>
+<figcaption>#326 · retrato grupo inn telefone<span>738 x 1577 px · original 1440 x 1800</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/412_retrato-montra-papel_C2UnYUPNVzn.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-412_retrato-montra-papel_C2UnYUPNVzn-520.webp" alt="retrato montra papel"></a>
+<figcaption>#412 · retrato montra papel<span>1112 x 1264 px · original 1440 x 1440</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/423_retrato-escritorio-fato-cinza_C1Rq_QxNgnd.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-423_retrato-escritorio-fato-cinza_C1Rq_QxNgnd-520.webp" alt="retrato escritorio fato cinza_C1Rq"></a>
+<figcaption>#423 · retrato escritorio fato cinza_C1Rq<span>868 x 1037 px · original 1066 x 1066</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/434_retrato-camisa-azul_Cx9CsCMNXvL.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-434_retrato-camisa-azul_Cx9CsCMNXvL-520.webp" alt="retrato camisa azul"></a>
+<figcaption>#434 · retrato camisa azul<span>540 x 781 px · original 540 x 960</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/469_retrato-montra-remax-corpo-inteiro_CrZF3_9NkHb.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-469_retrato-montra-remax-corpo-inteiro_CrZF3_9NkHb-520.webp" alt="retrato montra remax corpo inteiro_CrZF3"></a>
+<figcaption>#469 · retrato montra remax corpo inteiro_CrZF3<span>337 x 611 px · original 1048 x 1048</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/470_convencao-remax-portugal_CrL69l6N4_F.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-470_convencao-remax-portugal_CrL69l6N4_F-520.webp" alt="convencao remax portugal_CrL69l6N4"></a>
+<figcaption>#470 · convencao remax portugal_CrL69l6N4<span>647 x 847 px · original 1067 x 1067</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/506_palco-remax_CqLG7RqtJtl.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-506_palco-remax_CqLG7RqtJtl-520.webp" alt="palco remax"></a>
+<figcaption>#506 · palco remax<span>311 x 536 px · original 1440 x 1440</span></figcaption></figure><figure class="mini cut"><a href="fotos/recortes/900_remaxpt-perfil-oficial-fato-azul_590.png" target="_blank"><img loading="lazy" src="fotos/previas/recortes-900_remaxpt-perfil-oficial-fato-azul_590-520.webp" alt="remaxpt perfil oficial fato azul"></a>
+<figcaption>#900 · remaxpt perfil oficial fato azul<span>356 x 413 px · original 590 x 590</span></figcaption></figure></div>
+
+<section class="fim" id="fim">
+<h2>Escolhe e manda o número</h2>
+<p>Responde no grupo «SITE ANDRÉ ALVES» com o número do hero e, se quiseres, o dos prémios. A escolha copiada aparece aqui:</p>
+<div class="esc" id="escolha">Ainda nada escolhido. Sugestão: hero 01, prémios 02.</div>
+</section>
+</main>
+<div class="toast" id="toast">Copiado</div>
+<script>
+(function(){
+  var root=document.documentElement, toast=document.getElementById('toast'), esc=document.getElementById('escolha');
+  function salvar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function ler(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  document.querySelectorAll('.bg').forEach(function(b){
+    b.addEventListener('click',function(){
+      root.style.setProperty('--fundo-recorte',b.dataset.bg);
+      document.querySelectorAll('.bg').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      salvar('aa-fundo',b.dataset.bg);
+    });
+  });
+  var f=ler('aa-fundo'); if(f){ var bt=document.querySelector('.bg[data-bg="'+f+'"]'); if(bt) bt.click(); }
+  document.querySelectorAll('.pick').forEach(function(p){
+    p.addEventListener('click',function(){
+      document.querySelectorAll('.pick').forEach(function(x){ x.classList.remove('on'); x.textContent='Escolher'; });
+      p.classList.add('on'); p.textContent='Escolhida';
+      var t='Site André Alves: foto do hero = opção '+p.dataset.op+' (instagram.com/p/'+p.dataset.post+')';
+      esc.textContent=t; salvar('aa-escolha',p.dataset.op);
+      if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); },1600); },function(){}); }
+    });
+  });
+  var e=ler('aa-escolha'); if(e){ var b2=document.querySelector('.pick[data-op="'+e+'"]'); if(b2){ b2.classList.add('on'); b2.textContent='Escolhida'; } }
+})();
+</script>
+</body>
+</html>

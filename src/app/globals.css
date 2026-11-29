@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../styles/base.css";
+@import "../styles/home.css";
+@import "../styles/paginas.css";
+
+@theme {
+  --color-papel: #ffffff;
+  --color-nevoa: #f2f5fa;
+  --color-tinta: #0b1530;
+  --color-azul: #003da5;
+  --color-noite: #071a45;
+  --color-vermelho: #dc1c2e;
+  --font-display: var(--f-display), "Bodoni 72", Didot, serif;
+  --font-texto: var(--f-texto), system-ui, sans-serif;
+}
