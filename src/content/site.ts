@@ -47,7 +47,7 @@ export const fotos = {
   // v3: o retrato do fato azul (post DMSVKq1CAXG), recorte limpo sem auréola. O antigo (andre-recorte) fica de reserva.
   recorte: { foto: 'andre-premiado', alt: 'André Alves, consultor RE/MAX, de fato azul com o pin do balão RE/MAX' },
   // andre-estudio ainda traz a frase da arte no topo: não usar até chegar o original da sessão
-  sobre: { foto: 'andre-remax-letras', alt: 'André Alves junto às letras RE/MAX' },
+  sobre: { foto: 'andre-letras-recorte', alt: 'André Alves de braços cruzados à frente das letras RE/MAX' },
   montra: { foto: 'andre-montra', alt: 'André Alves à montra da agência' },
   trofeu: { foto: 'andre-trofeu', alt: 'André Alves com um troféu da RE/MAX Portugal' },
   goldenClub: { foto: 'golden-club-2026', alt: 'André Alves na gala Golden Club RE/MAX 2026' },

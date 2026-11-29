@@ -6,7 +6,7 @@ import { Mapa } from '@/components/imoveis/mapa';
 import { IconeWhatsApp } from '@/components/icones';
 import { JsonLd, jsonLdMigalhas } from '@/lib/seo';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
-import { imoveis } from '@/content/imoveis';
+import { aVenda, imoveis } from '@/content/imoveis';
 import { tp } from '@/content/paginas';
 import { zonas } from '@/content/site';
 import { waHref } from '@/lib/origem';
@@ -15,6 +15,7 @@ export function PaginaImoveis({ lang }: { lang: Lang }) {
   const t = tp(lang).imoveis;
   const d = dicionarios[lang];
   const r = rotas[lang];
+  const porZona = zonas.map((z) => ({ ...z, n: aVenda.filter((i) => i.zona === z.slug).length }));
   return (
     <Moldura lang={lang} atual={r.imoveis} alternativa={lang === 'pt' ? rotas.en.imoveis : rotas.pt.imoveis}>
       <JsonLd dados={jsonLdMigalhas([{ nome: d.nav.inicio, caminho: r.home }, { nome: d.nav.imoveis, caminho: r.imoveis }])} />
@@ -34,19 +35,27 @@ export function PaginaImoveis({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className="pagina-bloco pagina-bloco--nevoa" aria-labelledby="procura-t">
-        <div className="contentor zonas">
-          <Mapa lang={lang} />
-          <div>
+        <div className="contentor zonas zonas--procura">
+          <div className="zonas__mapa">
+            <Mapa lang={lang} />
+          </div>
+          <div className="procura">
             <h2 id="procura-t" className="t2">{t.naoEncontrou}</h2>
             <p className="lead" style={{ marginTop: 12 }}>{t.naoEncontrouTexto}</p>
-            <div className="topo__acoes">
+            <div className="procura__acoes">
               <a className="btn btn--azul" href={waHref(d.wa.procura)} target="_blank" rel="noopener" data-cta="imoveis-procura-whatsapp">
                 <IconeWhatsApp className="wa-ico" /> {d.imoveis.procura}
               </a>
             </div>
-            <ul className="lista-zonas">
-              {zonas.map((z) => (
-                <li key={z.slug}><a href={r.zona(z.slug)}>{z.nome}</a></li>
+            <p className="procura__rotulo">{t.zonasRotulo}</p>
+            <ul className="regua-zonas">
+              {porZona.map((z) => (
+                <li key={z.slug} data-zona={z.slug}>
+                  <a href={r.zona(z.slug)}>
+                    <span className="regua-zonas__nome">{z.nome}</span>
+                    <span className="regua-zonas__n">{z.n > 0 ? d.imoveis.nZona(z.n) : d.imoveis.semAgora}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </div>

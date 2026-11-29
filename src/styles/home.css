@@ -91,7 +91,7 @@
 @media (min-width: 900px) {
   .hero { min-height: max(680px, calc(var(--u) * 100)); display: grid; }
   .hero__foto {
-    position: absolute; top: 0; right: 0; bottom: 0; width: min(64%, calc(var(--u) * 100 * 1.06));
+    position: absolute; top: calc(var(--u) * -17); right: 0; bottom: calc(var(--u) * 17); width: min(64%, calc(var(--u) * 100 * 1.06));
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36%), linear-gradient(to bottom, #000 58%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent 0%, #000 36%), linear-gradient(to bottom, #000 58%, transparent 100%);
@@ -99,13 +99,17 @@
   }
   .hero__foto picture { display: block; width: 100%; height: 100%; }
   .hero__foto img { object-position: 46% 100%; }
-  .hero__grelha { position: relative; display: flex; align-items: center; padding-top: var(--nav-total); }
-  .hero__texto { max-width: 34rem; padding-block: 40px 90px; }
-  .hero__titulo { font-size: clamp(3rem, 1.6rem + 2.9vw, 4.6rem); line-height: 1; }
+  /* v4: o bloco do título encosta ao fundo do hero com uma margem pequena; a foto sobe (a cabeça perto do topo) */
+  .hero__grelha { position: relative; display: flex; align-items: flex-end; padding-top: var(--nav-total); }
+  .hero__texto { max-width: 46rem; padding-block: 40px clamp(44px, 7svh, 72px); }
+  .hero__titulo { font-size: clamp(2.6rem, 3.5vw, 3.3rem); line-height: 1.04; }
+  .hero__titulo em { white-space: nowrap; }
 }
 
 /* ---------- 2. quem sou ---------- */
-.quem { padding: clamp(30px, 5vw, 70px) 0 clamp(52px, 10vw, 140px); }
+/* v4: mais ar entre o hero e o «quem sou» (+56 px no telemóvel, +110 px no computador) */
+.quem { padding: 86px 0 clamp(52px, 10vw, 140px); }
+@media (min-width: 900px) { .quem { padding-top: clamp(150px, 7vw + 80px, 190px); } }
 .quem__grelha { display: flex; flex-direction: column; }
 .quem__titulo {
   margin: 0; font-family: var(--f-display), Didot, serif; font-weight: 500;
@@ -270,6 +274,9 @@
 .cena [data-mg] { --p: 1; }
 .cena__luz {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* v4: a luz morre antes das bordas; o azul da cena e o da avaliação encostam sem faixa nem aresta */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 80%, transparent);
   background:
     radial-gradient(44% 40% at 84% 34%, rgba(220, 28, 46, 0.24), rgba(220, 28, 46, 0) 70%),
     radial-gradient(56% 50% at 4% 64%, rgba(20, 80, 184, 0.42), rgba(20, 80, 184, 0) 72%),
@@ -360,8 +367,8 @@
 
 /* ---------- 4b. avaliação: continua o azul da cena (o mesmo capítulo), cartão branco por cima, compacto ---------- */
 .avaliar { position: relative; padding-bottom: clamp(60px, 8vw, 110px); scroll-margin-top: 0; }
-.avaliar__faixa { position: relative; background: var(--noite); color: #fff; padding: 10px 0 140px; overflow: clip; isolation: isolate; }
-.avaliar__faixa::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(40% 70% at 92% 30%, rgba(220, 28, 46, 0.16), rgba(220, 28, 46, 0) 70%), radial-gradient(40% 80% at 0% 100%, rgba(20, 80, 184, 0.38), rgba(20, 80, 184, 0) 72%); }
+.avaliar__faixa { position: relative; /* v4: o azul dissolve-se no papel por baixo do cartão, sem aresta seca */ background: linear-gradient(to bottom, var(--noite) calc(100% - 150px), color-mix(in oklab, var(--noite) 55%, var(--papel)) calc(100% - 70px), var(--papel)); color: #fff; padding: 10px 0 140px; overflow: clip; isolation: isolate; }
+.avaliar__faixa::before { content: ""; position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 62%, transparent 92%); mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 62%, transparent 92%); background: radial-gradient(24% 40% at 84% 36%, rgba(220, 28, 46, 0.16), rgba(220, 28, 46, 0) 70%), radial-gradient(34% 60% at 6% 62%, rgba(20, 80, 184, 0.3), rgba(20, 80, 184, 0) 72%); }
 .avaliar__cabeca { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
 @media (min-width: 900px) { .avaliar__cabeca { gap: 36px; } }
 .avaliar__cabeca .lead { color: var(--branco-2); margin-top: 10px; }
@@ -468,62 +475,66 @@ html.sem-movimento .selo__anel { animation: none; }
 @media (min-width: 1000px) { .zonas { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
 .zonas__mapa { margin-inline: calc(var(--margem) * -1); }
 @media (min-width: 1000px) { .zonas__mapa { margin-inline: -24px 0; } }
-.mapa { width: 100%; height: auto; overflow: visible; }
-.costa { fill: none; stroke: var(--tinta); stroke-width: 1.2; opacity: 0.55; stroke-linecap: round; stroke-linejoin: round; }
-.costa--eco { opacity: 0.16; stroke-dasharray: 2 6; }
-.rotulo-mar { fill: var(--tinta-2); font: italic 500 15px/1 var(--f-display), serif; letter-spacing: 0.06em; opacity: 0.8; }
-.rotulo-mar--serra { font-size: 11px; font-style: normal; font-family: var(--f-texto), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
-.serra { fill: none; stroke: var(--tinta-2); stroke-width: 1.6; stroke-dasharray: 0.1 7; stroke-linecap: round; opacity: 0.55; }
-.estrada { fill: none; stroke: var(--azul); stroke-width: 1.2; opacity: 0.5; stroke-linecap: round; transition: opacity 0.3s, stroke-width 0.3s; }
-.casinha { fill: var(--azul); opacity: 0.75; transition: transform 0.3s, opacity 0.3s; transform-box: fill-box; transform-origin: center; }
-.casinha--vendida { fill: var(--papel); stroke: var(--vermelho); stroke-width: 2; opacity: 1; }
-.ponto { fill: var(--papel); stroke: var(--azul); stroke-width: 2; }
-.ponto--casa { fill: var(--azul); stroke: none; }
-.ponto-anel { fill: none; stroke: var(--vermelho); stroke-width: 1.4; }
-.mapa__zona text { fill: var(--tinta); font: 600 14px/1 var(--f-texto), sans-serif; letter-spacing: 0.01em; paint-order: stroke; stroke: var(--papel); stroke-width: 5px; stroke-linejoin: round; }
-.mapa__zona:hover text, .mapa__zona[data-destaque] text { fill: var(--azul); }
-/* telemóvel (29/11, verificação): o mapa de 560 de largura cabe em ~390 px; sem isto os nomes ficavam a 9 px.
-   Escala própria: nomes a ~13 px reais, pontos maiores, rótulos do mar mais legíveis. */
+/* ---------- mapa v3: Portugal inteiro + pormenor do Oeste e Leiria, sem moldura ---------- */
+.mapa2 { position: relative; display: grid; grid-template-columns: 0.42fr 1fr; gap: clamp(16px, 3vw, 40px); align-items: center; }
+.mapa2 svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mapa2 .mapa2__regiao { overflow: hidden; }
+.mapa2__terra { fill: rgba(11, 21, 48, 0.045); stroke: var(--tinta); stroke-width: 1; stroke-opacity: 0.4; stroke-linejoin: round; }
+.mapa2__terra--regiao { stroke: none; }
+/* o pormenor não tem caixa: a terra dissolve-se no papel antes das bordas (máscara SVG no mapa.tsx) */
+.mapa2__cidade text, .mapa2__caixa-nome, .mapa2__zona text { paint-order: stroke; stroke: var(--fundo-mapa, var(--papel)); stroke-width: 5px; stroke-linejoin: round; }
+.pagina-bloco--nevoa .mapa2 { --fundo-mapa: var(--nevoa); }
+.mapa2__costa { fill: none; stroke: var(--tinta); stroke-width: 1.3; opacity: 0.5; stroke-linejoin: round; stroke-linecap: round; }
+.mapa2__cidade circle { fill: var(--tinta-2); opacity: 0.55; }
+.mapa2__cidade text, .mapa2__caixa-nome { fill: var(--tinta-2); font: 500 15px/1 var(--f-texto), sans-serif; letter-spacing: 0.02em; }
+.mapa2__caixa { fill: rgba(220, 28, 46, 0.12); stroke: var(--vermelho); stroke-width: 1.6; }
+.mapa2__caixa-nome { fill: var(--vermelho); font-weight: 600; }
+.mapa2__mar { fill: var(--tinta-2); font: italic 500 17px/1 var(--f-display), serif; letter-spacing: 0.08em; opacity: 0.7; }
+.mapa2__ponto { fill: var(--azul); stroke: var(--papel); stroke-width: 2; }
+.mapa2__zona[data-casa] .mapa2__ponto { fill: var(--vermelho); }
+.mapa2__pulso { fill: var(--azul); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mapa2__zona[data-casa] .mapa2__pulso { fill: var(--vermelho); }
+.mapa2__guia { stroke: var(--tinta); stroke-width: 1; opacity: 0.35; }
+.mapa2__zona text { fill: var(--tinta); font: 600 15px/1 var(--f-texto), sans-serif; letter-spacing: 0.01em; transition: fill 0.25s; }
+.mapa2__zona { transition: opacity 0.25s; }
+.mapa2--destaque .mapa2__zona:not([data-destaque]) { opacity: 0.42; }
+.mapa2__zona[data-destaque] .mapa2__ponto { fill: var(--vermelho); }
+.mapa2__zona[data-destaque] text { fill: var(--vermelho); }
+/* passar numa zona da lista acende-a no mapa e apaga as outras */
+.zonas:has(li[data-zona]:hover) .mapa2__zona { opacity: 0.35; }
+.zonas:has(li[data-zona="turquel"]:hover) .mapa2__zona[data-zona="turquel"],
+.zonas:has(li[data-zona="benedita"]:hover) .mapa2__zona[data-zona="benedita"],
+.zonas:has(li[data-zona="alcobaca"]:hover) .mapa2__zona[data-zona="alcobaca"],
+.zonas:has(li[data-zona="porto-de-mos"]:hover) .mapa2__zona[data-zona="porto-de-mos"],
+.zonas:has(li[data-zona="batalha"]:hover) .mapa2__zona[data-zona="batalha"],
+.zonas:has(li[data-zona="nazare"]:hover) .mapa2__zona[data-zona="nazare"],
+.zonas:has(li[data-zona="leiria"]:hover) .mapa2__zona[data-zona="leiria"] { opacity: 1; }
+.zonas:has(li[data-zona="turquel"]:hover) .mapa2__zona[data-zona="turquel"] text,
+.zonas:has(li[data-zona="benedita"]:hover) .mapa2__zona[data-zona="benedita"] text,
+.zonas:has(li[data-zona="alcobaca"]:hover) .mapa2__zona[data-zona="alcobaca"] text,
+.zonas:has(li[data-zona="porto-de-mos"]:hover) .mapa2__zona[data-zona="porto-de-mos"] text,
+.zonas:has(li[data-zona="batalha"]:hover) .mapa2__zona[data-zona="batalha"] text,
+.zonas:has(li[data-zona="nazare"]:hover) .mapa2__zona[data-zona="nazare"] text,
+.zonas:has(li[data-zona="leiria"]:hover) .mapa2__zona[data-zona="leiria"] text { fill: var(--azul); }
+/* telemóvel: o pormenor ocupa a largura toda e o país fica pequeno no mar, em cima à esquerda */
 @media (max-width: 999px) {
-  .mapa__zona text { font-size: 19px; stroke-width: 6px; }
-  .rotulo-mar { font-size: 19px; }
-  .rotulo-mar--serra { font-size: 13px; }
-  .ponto { r: 7.5px; }
-  .ponto--casa { r: 9px; }
-  .casinha { r: 4.4px; }
-  .casinha--vendida { r: 5.6px; }
+  .mapa2 { display: block; }
+  .mapa2__pais { position: absolute; left: 0; top: 0; width: 16% !important; z-index: 1; }
+  .mapa2__pais .mapa2__cidade text, .mapa2__pais .mapa2__caixa-nome { display: none; }
+  .mapa2__pais .mapa2__terra { stroke-width: 2; }
+  .mapa2__regiao .mapa2__mar { display: none; }
+  .mapa2__zona text { font-size: 19px; }
+  .mapa2__ponto { r: 6.5px; }
+  .mapa2__pulso { r: 7.5px; }
 }
-/* passar numa zona do índice acende-a no mapa */
-.zonas:has(.indice-zonas li:hover) .estrada, .zonas:has(.indice-zonas li:hover) .casinha:not(.casinha--vendida) { opacity: 0.18; }
-.zonas:has(li[data-zona="turquel"]:hover) [data-zona="turquel"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="turquel"]:hover) [data-zona="turquel"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="turquel"]:hover) .mapa__zona[data-zona="turquel"] text { fill: var(--azul); }
-.zonas:has(li[data-zona="benedita"]:hover) [data-zona="benedita"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="benedita"]:hover) [data-zona="benedita"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="benedita"]:hover) .mapa__zona[data-zona="benedita"] text { fill: var(--azul); }
-.zonas:has(li[data-zona="alcobaca"]:hover) [data-zona="alcobaca"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="alcobaca"]:hover) [data-zona="alcobaca"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="alcobaca"]:hover) .mapa__zona[data-zona="alcobaca"] text { fill: var(--azul); }
-.zonas:has(li[data-zona="porto-de-mos"]:hover) [data-zona="porto-de-mos"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="porto-de-mos"]:hover) [data-zona="porto-de-mos"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="porto-de-mos"]:hover) .mapa__zona[data-zona="porto-de-mos"] text { fill: var(--azul); }
-.zonas:has(li[data-zona="batalha"]:hover) [data-zona="batalha"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="batalha"]:hover) [data-zona="batalha"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="batalha"]:hover) .mapa__zona[data-zona="batalha"] text { fill: var(--azul); }
-.zonas:has(li[data-zona="nazare"]:hover) [data-zona="nazare"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="nazare"]:hover) [data-zona="nazare"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="nazare"]:hover) .mapa__zona[data-zona="nazare"] text { fill: var(--azul); }
-.zonas:has(li[data-zona="leiria"]:hover) [data-zona="leiria"].estrada { opacity: 1; stroke-width: 2; }
-.zonas:has(li[data-zona="leiria"]:hover) [data-zona="leiria"].casinha { opacity: 1; transform: scale(1.5); }
-.zonas:has(li[data-zona="leiria"]:hover) .mapa__zona[data-zona="leiria"] text { fill: var(--azul); }
+@keyframes pulso { 0% { opacity: 0.45; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3); } }
+@keyframes zona-entra { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: no-preference) {
+  html:not(.sem-movimento) .mapa2__pulso { animation: pulso 3.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; animation-delay: calc(var(--i) * 0.45s); }
   @supports (animation-timeline: view()) {
-    html.js:not(.sem-movimento) .estrada { stroke-dasharray: 1; animation: estrada-desenha linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
-    html.js:not(.sem-movimento) .casinha { animation: casinha-entra linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+    html.js:not(.sem-movimento) .mapa2__zona { animation: zona-entra linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 4%) cover calc(22% + var(--i) * 4%); }
   }
 }
-@keyframes estrada-desenha { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes casinha-entra { from { opacity: 0; transform: scale(0.2); } }
 .zonas__indice .t2 { margin-top: 2px; }
 .indice-zonas { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--linha); }
 .indice-zonas li { border-bottom: 1px solid var(--linha); }
@@ -542,4 +553,29 @@ html.sem-movimento .selo__anel { animation: none; }
   .zonas__mapa { order: 1; margin-top: 10px; }
   .indice-zonas, .zonas__indice > .pequeno { order: 2; }
   .indice-zonas { margin-top: 6px; }
+}
+
+/* ---------- /imoveis: «Não encontrou a casa certa?» com as zonas em etiquetas finas (v4, 29/11/2026) ----------
+   Computador: etiquetas em linha, com o número de casas; passar numa acende a zona no mapa.
+   Telemóvel: régua de duas colunas, nome por cima e número por baixo, com espaço próprio depois do botão. */
+.zonas--procura { align-items: center; }
+.procura__acoes { margin-top: 26px; }
+.procura__rotulo { margin: 46px 0 14px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tinta-2); }
+.regua-zonas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 8px; }
+.regua-zonas a {
+  display: inline-flex; align-items: baseline; gap: 9px; padding: 8px 14px 9px; border-radius: 999px;
+  border: 1px solid var(--linha); background: rgba(255, 255, 255, 0.55); color: var(--tinta); text-decoration: none;
+  font-size: 0.95rem; font-weight: 600; transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.regua-zonas__n { font-size: 0.78rem; font-weight: 600; color: var(--azul); white-space: nowrap; }
+.regua-zonas a:hover, .regua-zonas a:focus-visible { border-color: var(--azul); background: #fff; }
+@media (max-width: 999px) {
+  .zonas--procura .zonas__mapa { order: 1; margin-top: 30px; }
+  .procura { display: contents; }
+  .procura > .t2, .procura > .lead, .procura__acoes { order: 0; }
+  .procura__rotulo, .regua-zonas { order: 2; }
+  .procura__rotulo { margin: 28px 0 4px; }
+  .regua-zonas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .regua-zonas a { display: grid; gap: 3px; padding: 13px 0; border: 0; border-top: 1px solid var(--linha); border-radius: 0; background: none; }
+  .regua-zonas__nome { font-family: var(--f-display), serif; font-size: 1.2rem; font-weight: 500; line-height: 1.1; }
 }

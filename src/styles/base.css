@@ -257,6 +257,7 @@ a { color: inherit; }
 .rodape { position: relative; background: var(--noite); color: #fff; padding: 34px 0 calc(26px + var(--sa-b)); font-size: 0.88rem; overflow: clip; }
 .rodape::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%); mask-image: linear-gradient(to bottom, transparent, #000 30%);
   background: radial-gradient(60% 120% at 0% 100%, rgba(220, 28, 46, 0.2), transparent 70%), radial-gradient(50% 120% at 100% 0%, rgba(20, 80, 184, 0.35), transparent 70%);
 }
 .rodape .contentor { position: relative; }

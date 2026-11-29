@@ -33,6 +33,10 @@ const LISTA = {
   'andre-estudio': { src: 'fotos/originais/007_estudio-sentado-fato-claro_De73nuZCB8_.jpg', larguras: [640, 960, 1440], corte: { top: 0.16, height: 0.84 } },
   'andre-trofeu': { src: 'fotos/originais/068_premio-trofeu-evento-remax_DWU2mTjjOeJ.jpg', larguras: [640, 960, 1440] },
   'andre-montra': { src: 'fotos/originais/053_retrato-bracos-cruzados-montra-remax_DYM64DHCNVe.jpg', larguras: [640, 960, 1152], corte: { top: 0, height: 0.7 } },
+  // sobre v4 (29/11/2026): o André e as letras RE/MAX juntos, sem chão nem edifício. Máscara do André pelo Apple Vision
+  // (VNGenerateForegroundInstanceMaskRequest, research/ferramentas/instancias-vision.swift) + letras traçadas à mão
+  // (research/ferramentas/recorte-letras-remax.py), limpa com refinar-recorte.py e cortada a direito em baixo.
+  'andre-letras-recorte': { src: 'fotos/recortes/177_letras-remax-recorte-limpo.png', larguras: [640, 960, 1205], alfa: true },
   'andre-remax-letras': { src: 'fotos/originais/177_retrato-letras-remax-bracos-cruzados_DI3IL38Co66.jpg', larguras: [640, 960, 1440] },
   'golden-club-2026': { src: 'fotos/originais/019_premio-golden-club-2026-estoril_Ddn6diYiHCV.jpg', larguras: [640, 960, 1440] },
   'outdoor-turquel': { src: 'dados/imagens-texto/093_outdoor-1_DSpaNFXgpII.jpg', larguras: [640, 960] },

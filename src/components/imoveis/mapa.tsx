@@ -1,82 +1,94 @@
-import { rotas, type Lang } from '@/content/i18n';
+import { type Lang } from '@/content/i18n';
 import { zonas } from '@/content/site';
-import { aVenda, vendidos } from '@/content/imoveis';
+import { PAIS, REGIAO, contornoPais, costaRegiao, terraRegiao } from '@/content/mapa-portugal';
 
 /**
- * Mapa v2 (29/11/2026): já não é um quadro. Não há mar pintado nem moldura; a linha da costa, a Serra dos
- * Candeeiros a pontilhado e as estradas que saem de Turquel (onde ele nasceu) vivem em cima do papel da página.
- * Cada ponto pequeno é um imóvel REAL à venda (coordenadas do anúncio no remax.pt); os vendidos têm o anel vermelho.
- * As estradas desenham-se com o scroll (CSS view(), sem JavaScript).
+ * Mapa v3 (29/11/2026). O Tomás chumbou o v2 (leque de linhas a sair de Turquel, pontos sem nome, nomes encavalitados).
+ * Agora são dois desenhos sem moldura, a viver no fundo da página:
+ *   1. Portugal continental inteiro, com o contorno real do Natural Earth 1:10M (domínio público, gerado offline por
+ *      research/ferramentas/gerar-mapa-portugal.mjs), Porto e Lisboa para orientar e a caixa da região dele;
+ *   2. o pormenor ampliado dessa caixa (Oeste e Leiria): costa real, as sete zonas como pontos a pulsar devagar,
+ *      cada uma com o nome numa linha guia, arrumadas à mão para nada se tocar.
+ * A entrada dos pontos acompanha o scroll (CSS view(), sem prender a página); com movimento reduzido fica tudo parado.
  */
-const OESTE = -9.17;
-const LESTE = -8.7;
-const NORTE = 39.82;
-const SUL = 39.38;
-const W = 560;
-const H = 520;
-const x = (lon: number) => ((lon - OESTE) / (LESTE - OESTE)) * W;
-const y = (lat: number) => ((NORTE - lat) / (NORTE - SUL)) * H;
+const px = (lon: number) => ((lon - PAIS.oeste) * PAIS.k) / (PAIS.norte - PAIS.sul) * PAIS.h;
+const py = (lat: number) => ((PAIS.norte - lat) / (PAIS.norte - PAIS.sul)) * PAIS.h;
+const rx = (lon: number) => ((lon - REGIAO.oeste) * REGIAO.k) / (REGIAO.norte - REGIAO.sul) * REGIAO.h;
+const ry = (lat: number) => ((REGIAO.norte - lat) / (REGIAO.norte - REGIAO.sul)) * REGIAO.h;
 
-// costa aproximada (norte para sul): S. Pedro de Moel, Pataias, Nazaré, S. Martinho do Porto, Foz do Arelho
-const COSTA: [number, number][] = [
-  [39.84, -8.995], [39.8, -9.0], [39.758, -9.026], [39.69, -9.045], [39.64, -9.06], [39.601, -9.078], [39.565, -9.1],
-  [39.513, -9.142], [39.47, -9.19], [39.425, -9.226],
+/** Lado da legenda de cada zona. Nazaré fica para o mar (esquerda); as outras para terra, à direita. */
+const LADO: Record<string, 'e' | 'd'> = { nazare: 'e' };
+
+const CIDADES = [
+  { nome: 'Porto', lat: 41.1579, lon: -8.6291 },
+  { nome: 'Lisboa', lat: 38.7223, lon: -9.1393 },
 ];
-const SERRA: [number, number][] = [[39.6, -8.84], [39.52, -8.87], [39.44, -8.9], [39.37, -8.93]];
-
-const ROTULO: Record<string, { dx: number; dy: number; ancora: 'start' | 'end' }> = {
-  turquel: { dx: -16, dy: 5, ancora: 'end' },
-  benedita: { dx: 16, dy: 5, ancora: 'start' },
-  alcobaca: { dx: -16, dy: -2, ancora: 'end' },
-  'porto-de-mos': { dx: 16, dy: 5, ancora: 'start' },
-  batalha: { dx: 16, dy: 5, ancora: 'start' },
-  nazare: { dx: 16, dy: -8, ancora: 'start' },
-  leiria: { dx: -16, dy: 5, ancora: 'end' },
-};
 
 export function Mapa({ lang, destaque }: { lang: Lang; destaque?: string }) {
-  const casa = zonas.find((z) => z.slug === 'turquel')!;
-  const cx = x(casa.lon);
-  const cy = y(casa.lat);
-  const linha = (pts: [number, number][]) => 'M' + pts.map(([la, lo]) => `${x(lo).toFixed(1)} ${y(la).toFixed(1)}`).join(' L');
+  const cx0 = px(REGIAO.oeste);
+  const cx1 = px(REGIAO.leste);
+  const cy0 = py(REGIAO.norte);
+  const cy1 = py(REGIAO.sul);
+  const nomeRegiao = lang === 'pt' ? 'Oeste e Leiria' : 'West and Leiria';
   return (
-    <svg className="mapa" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={lang === 'pt' ? `Mapa das zonas onde o André vende, com ${aVenda.length} imóveis à venda` : `Map of the areas André covers, with ${aVenda.length} homes for sale`}>
-      <path className="costa" d={linha(COSTA)} />
-      <path className="costa costa--eco" d={linha(COSTA)} transform="translate(-9 3)" />
-      <text className="rotulo-mar" x={x(-9.13)} y={y(39.66)}>{lang === 'pt' ? 'Atlântico' : 'Atlantic'}</text>
-      <path className="serra" d={linha(SERRA)} />
-      <text className="rotulo-mar rotulo-mar--serra" x={x(-8.885) + 8} y={y(39.455)}>Serra dos Candeeiros</text>
-      {zonas
-        .filter((z) => z.slug !== 'turquel')
-        .map((z) => {
-          const zx = x(z.lon);
-          const zy = y(z.lat);
-          const mx = (cx + zx) / 2 + (zy - cy) * 0.12;
-          const my = (cy + zy) / 2 - (zx - cx) * 0.12;
-          return <path key={z.slug} className="estrada" data-zona={z.slug} pathLength={1} d={`M${cx.toFixed(1)} ${cy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${zx.toFixed(1)} ${zy.toFixed(1)}`} />;
+    <div className={`mapa2${destaque ? ' mapa2--destaque' : ''}`}>
+      <svg className="mapa2__pais" viewBox={`0 0 ${PAIS.w} ${PAIS.h}`} aria-hidden="true">
+        <path className="mapa2__terra" d={contornoPais} />
+        {CIDADES.map((c) => (
+          <g key={c.nome} className="mapa2__cidade">
+            <circle cx={px(c.lon)} cy={py(c.lat)} r="3.2" />
+            <text x={px(c.lon) + 9} y={py(c.lat) + 4.5}>{c.nome}</text>
+          </g>
+        ))}
+        <rect className="mapa2__caixa" x={cx0} y={cy0} width={cx1 - cx0} height={cy1 - cy0} rx="3" />
+        <text className="mapa2__caixa-nome" x={cx1 + 10} y={(cy0 + cy1) / 2 + 4.5}>{nomeRegiao}</text>
+      </svg>
+
+      <svg
+        className="mapa2__regiao"
+        viewBox={`0 0 ${REGIAO.w} ${REGIAO.h}`}
+        role="img"
+        aria-label={lang === 'pt' ? `Mapa das zonas onde o André vende: ${zonas.map((z) => z.nome).join(', ')}` : `Map of the areas André covers: ${zonas.map((z) => z.nome).join(', ')}`}
+      >
+        <defs>
+          <radialGradient id="mapa2-esbate" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.45" stopColor="#fff" />
+            <stop offset="1" stopColor="#000" />
+          </radialGradient>
+          <mask id="mapa2-mascara">
+            <rect x="0" y="0" width={REGIAO.w} height={REGIAO.h} fill="url(#mapa2-esbate)" />
+          </mask>
+        </defs>
+        {/* só a terra e a costa se dissolvem no papel antes das bordas; os nomes ficam sempre nítidos */}
+        <g mask="url(#mapa2-mascara)">
+          <path className="mapa2__terra mapa2__terra--regiao" d={terraRegiao} />
+          <path className="mapa2__costa" d={costaRegiao} />
+        </g>
+        <text className="mapa2__mar" x="40" y="112">{lang === 'pt' ? 'Atlântico' : 'Atlantic'}</text>
+        {zonas.map((z, i) => {
+          const x = rx(z.lon);
+          const y = ry(z.lat);
+          const esq = LADO[z.slug] === 'e';
+          const l0 = esq ? x - 8 : x + 8;
+          const l1 = esq ? x - 26 : x + 26;
+          const tx = esq ? x - 31 : x + 31;
+          return (
+            <g
+              key={z.slug}
+              className="mapa2__zona"
+              data-zona={z.slug}
+              data-destaque={destaque === z.slug ? '' : undefined}
+              data-casa={z.slug === 'turquel' ? '' : undefined}
+              style={{ '--i': i } as React.CSSProperties}
+            >
+              <circle className="mapa2__pulso" cx={x} cy={y} r="6" />
+              <circle className="mapa2__ponto" cx={x} cy={y} r="5" />
+              <line className="mapa2__guia" x1={l0} y1={y} x2={l1} y2={y} />
+              <text x={tx} y={y + 5} textAnchor={esq ? 'end' : 'start'}>{z.nome}</text>
+            </g>
+          );
         })}
-      {aVenda.map((i) => (
-        <circle key={i.ref} className="casinha" data-zona={i.zona} cx={x(i.lon).toFixed(1)} cy={y(i.lat).toFixed(1)} r="3.2" />
-      ))}
-      {vendidos.map((i) => (
-        <circle key={i.ref} className="casinha casinha--vendida" data-zona={i.zona} cx={x(i.lon).toFixed(1)} cy={y(i.lat).toFixed(1)} r="4.4" />
-      ))}
-      {zonas.map((z) => {
-        const zx = x(z.lon);
-        const zy = y(z.lat);
-        const r = ROTULO[z.slug];
-        const eCasa = z.slug === 'turquel';
-        return (
-          <a key={z.slug} href={rotas[lang].zona(z.slug)} aria-label={z.nome} className="mapa__zona" data-zona={z.slug} data-destaque={destaque === z.slug || undefined}>
-            <circle cx={zx} cy={zy} r="22" fill="transparent" />
-            <circle className={`ponto${eCasa ? ' ponto--casa' : ''}`} cx={zx} cy={zy} r={eCasa ? 7 : 5.5} />
-            {eCasa && <circle className="ponto-anel" cx={zx} cy={zy} r="13" />}
-            <text x={zx + r.dx} y={zy + r.dy} textAnchor={r.ancora}>
-              {z.nome}
-            </text>
-          </a>
-        );
-      })}
-    </svg>
+      </svg>
+    </div>
   );
 }

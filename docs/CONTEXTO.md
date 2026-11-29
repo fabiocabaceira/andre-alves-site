@@ -90,3 +90,10 @@ copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, 
 - Landing sem lista de imóveis: só o número grande e os botões para /imoveis/. Os cartões novos estão na página de imóveis.
 - Rodapé curto e botão fixo discreto em pílula, escondido no hero, no formulário e no rodapé.
 - Capturas: `node scripts/capturas-v3.mjs <pasta> / /imoveis/ [--ecras]`, com área segura simulada.
+
+## v4 (29/11/2026)
+- Sobre mim: três blocos e o fecho. Topo com o André e as letras RE/MAX recortados juntos (Apple Vision para o André, letras traçadas à mão em `research/ferramentas/recorte-letras-remax.py`, limpo com `refinar-recorte.py`), base cortada no limite de baixo da secção. Prémios e primeiros lugares do Grupo INN juntos num bloco. Terra e Instagram. Faixa de CTA.
+- Manchas: todas as camadas morrem antes das bordas (cena, avaliação, rodapé incluídos); o azul da avaliação dissolve-se no papel por baixo do cartão.
+- Mapa v3: Portugal continental real (Natural Earth 1:10M, `research/ferramentas/gerar-mapa-portugal.mjs` gera `src/content/mapa-portugal.ts`) com a caixa Oeste e Leiria e o pormenor com as sete zonas legendadas. Sem leque de linhas nem pontos sem nome.
+- /imoveis: as zonas são etiquetas finas com o número de casas (régua de duas colunas no telemóvel).
+- Home: título do hero em duas linhas e mais abaixo; mais espaço até ao «quem sou».

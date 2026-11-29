@@ -165,6 +165,44 @@
   .comunidade__grelha { grid-template-columns: 1fr 0.9fr; gap: 64px; }
 }
 
+/* ---------- sobre v4: topo com o André e as letras RE/MAX a sair do fundo ----------
+   O recorte não tem cartão nem moldura: a base é cortada a direito na foto e encosta ao limite de baixo da secção.
+   As manchas morrem antes das bordas (máscara vertical), por isso não há linha seca para a secção seguinte. */
+.sobre-topo { position: relative; isolation: isolate; background: var(--noite); color: #fff; overflow: clip; padding-top: calc(var(--nav-total) + 40px); }
+.sobre-topo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46% 50% at 78% 62%, rgba(220, 28, 46, 0.2), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(50% 60% at 6% 40%, rgba(20, 80, 184, 0.36), rgba(20, 80, 184, 0) 72%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+}
+.sobre-topo .t1 { max-width: 12ch; }
+.sobre-topo .t1 em { color: #fff; }
+.sobre-topo .lead { color: var(--branco-2); margin-top: 14px; max-width: 30ch; }
+.sobre-topo__texto { position: relative; z-index: 1; }
+.sobre-topo__recorte { position: relative; margin-top: 34px; height: calc(172vw * 502 / 1205); overflow: hidden; }
+.sobre-topo__recorte picture { display: block; }
+.sobre-topo__recorte img { position: absolute; right: -4vw; bottom: 0; width: 172vw; max-width: none; height: auto; display: block; }
+@media (min-width: 900px) {
+  .sobre-topo { padding-top: calc(var(--nav-total) + 56px); }
+  .sobre-topo .lead { max-width: 34ch; }
+  .sobre-topo__recorte { margin-top: 8px; height: auto; overflow: visible; display: flex; justify-content: flex-end; padding-right: max(0px, calc((100vw - var(--largura)) / 2 - 40px)); }
+  .sobre-topo__recorte img { position: static; width: min(1060px, 72vw); }
+}
+
+.provas .t2 { max-width: 18ch; }
+.provas__lead { margin-top: 12px; max-width: 46ch; }
+.provas__grelha { display: grid; gap: 40px; margin-top: 34px; }
+.provas .premios__lista { margin-top: 0; }
+.provas__sub { margin: 0; font: 500 1.35rem/1.2 var(--f-display), serif; color: var(--tinta); }
+.provas__foto { margin: 0; }
+.provas__foto img { display: block; width: 100%; height: auto; border-radius: 14px; }
+@media (max-width: 899px) { .provas__foto { order: -1; max-width: 340px; } }
+@media (min-width: 900px) {
+  .provas__grelha { grid-template-columns: 1fr 1.15fr 0.8fr; gap: 56px; align-items: start; }
+}
+
 /* ---------- zonas ---------- */
 .locais { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .locais li { padding: 8px 14px; border-radius: 999px; background: var(--nevoa); font-size: 0.92rem; font-weight: 600; }

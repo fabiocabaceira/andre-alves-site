@@ -1,5 +1,4 @@
 import { Moldura } from '@/components/moldura';
-import { Topo } from './topo';
 import { FaixaCta } from './faixa-cta';
 import { Foto } from '@/components/foto';
 import { IconeInstagram, IconeWhatsApp } from '@/components/icones';
@@ -9,6 +8,13 @@ import { tp } from '@/content/paginas';
 import { certificados, fotos, pessoa, premios } from '@/content/site';
 import { waHref } from '@/lib/origem';
 
+/**
+ * Sobre mim v4 (29/11/2026). Três blocos e o fecho, por esta ordem:
+ *   1. topo: quem é, numa frase, com o André e as letras RE/MAX recortados a sair do fundo da secção;
+ *   2. provas: prémios RE/MAX ano a ano e os primeiros lugares no Grupo INN, lado a lado, com uma foto;
+ *   3. a terra: Turquel, os patrocínios e o Instagram.
+ * Só factos do research/DOSSIER.md. CTA: WhatsApp e avaliação no topo, faixa completa no fim.
+ */
 export function PaginaSobre({ lang }: { lang: Lang }) {
   const t = tp(lang).sobre;
   const d = dicionarios[lang];
@@ -16,31 +22,42 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
   return (
     <Moldura lang={lang} atual={r.sobre} alternativa={lang === 'pt' ? rotas.en.sobre : rotas.pt.sobre}>
       <JsonLd dados={jsonLdMigalhas([{ nome: d.nav.inicio, caminho: r.home }, { nome: t.migalha, caminho: r.sobre }])} />
-      <Topo
-        migalhas={[{ nome: d.nav.inicio, href: r.home }, { nome: t.migalha }]}
-        titulo={t.titulo}
-        tituloEm={t.tituloEm}
-        lead={t.lead}
-        foto={{ nome: fotos.sobre.foto, alt: fotos.sobre.alt }}
-        acoes={
-          <a className="btn btn--branco" href={waHref(d.wa.geral)} target="_blank" rel="noopener" data-cta="sobre-topo-whatsapp">
-            <IconeWhatsApp className="wa-ico" /> {d.sobre.cta}
-          </a>
-        }
-      />
 
-      <section className="pagina-bloco citacao" aria-label={lang === 'pt' ? 'Objetivo' : 'Goal'}>
-        <div className="contentor">
-          <p className="citacao__texto">{t.objetivo}</p>
-          <p className="citacao__quem">{pessoa.nome} · {pessoa.assinatura}</p>
+      <header className="sobre-topo">
+        <div className="contentor sobre-topo__texto">
+          <nav className="topo__migalhas" aria-label="Migalhas">
+            <a href={r.home}>{d.nav.inicio}</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{t.migalha}</span>
+          </nav>
+          <h1 className="t1">
+            {t.titulo} <em>{t.tituloEm}</em>
+          </h1>
+          <p className="lead">{t.lead}</p>
+          <div className="topo__acoes">
+            <a className="btn btn--branco" href={waHref(d.wa.geral)} target="_blank" rel="noopener" data-cta="sobre-topo-whatsapp">
+              <IconeWhatsApp className="wa-ico" /> {d.sobre.cta}
+            </a>
+            <a className="btn btn--linha-clara" href={`${r.vender}#avaliar`} data-cta="sobre-topo-avaliar">
+              {d.nav.avaliar}
+            </a>
+          </div>
         </div>
-      </section>
+        <div className="sobre-topo__recorte">
+          <Foto
+            nome={fotos.sobre.foto}
+            alt={fotos.sobre.alt}
+            sizes="(min-width: 900px) min(1100px, 74vw), 172vw"
+            prioridade
+          />
+        </div>
+      </header>
 
-      <section className="pagina-bloco pagina-bloco--nevoa premios" aria-labelledby="premios-t">
-        <div className="contentor premios__grelha">
-          <div>
-            <h2 id="premios-t" className="t2">{t.premiosTitulo}</h2>
-            <p className="lead" style={{ marginTop: 12 }}>{t.premiosLead}</p>
+      <section className="pagina-bloco provas" aria-labelledby="provas-t">
+        <div className="contentor">
+          <h2 id="provas-t" className="t2">{t.premiosTitulo}</h2>
+          <p className="lead provas__lead">{t.premiosLead}</p>
+          <div className="provas__grelha">
             <ol className="premios__lista">
               {premios.slice().reverse().map((p) => (
                 <li key={p.ano}>
@@ -49,26 +66,17 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
-          </div>
-          <div className="premios__fotos">
-            <Foto nome={fotos.goldenClub.foto} alt={fotos.goldenClub.alt} sizes="(min-width: 900px) 300px, 46vw" />
-            <Foto nome={fotos.trofeu.foto} alt={fotos.trofeu.alt} sizes="(min-width: 900px) 300px, 46vw" />
-          </div>
-        </div>
-      </section>
-
-      <section className="pagina-bloco certificados" aria-labelledby="cert-t">
-        <div className="contentor certificados__grelha">
-          <figure className="certificados__foto">
-            <Foto nome={fotos.certificados.foto} alt={fotos.certificados.alt} sizes="(min-width: 900px) 460px, 92vw" />
-          </figure>
-          <div>
-            <h2 id="cert-t" className="t2">{t.certificadosTitulo}</h2>
-            <ul className="certificados__lista">
-              {certificados.map((c) => (
-                <li key={c.pt}>{lang === 'pt' ? c.pt : c.en}</li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="provas__sub">{t.certificadosTitulo}</h3>
+              <ul className="certificados__lista">
+                {certificados.map((c) => (
+                  <li key={c.pt}>{lang === 'pt' ? c.pt : c.en}</li>
+                ))}
+              </ul>
+            </div>
+            <figure className="provas__foto">
+              <Foto nome={fotos.goldenClub.foto} alt={fotos.goldenClub.alt} sizes="(min-width: 900px) 300px, 92vw" />
+            </figure>
           </div>
         </div>
       </section>

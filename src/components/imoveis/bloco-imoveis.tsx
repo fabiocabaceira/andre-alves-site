@@ -65,15 +65,7 @@ export function BlocoImoveis({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
-            <p className="pequeno" style={{ marginTop: 18 }}>
-              <span className="legenda-ponto" /> {t.imoveis.legenda}
-              {vendidos.length > 0 && (
-                <>
-                  {'  '}
-                  <span className="legenda-ponto legenda-ponto--vendido" /> {t.imoveis.legendaVendido}
-                </>
-              )}
-            </p>
+
           </div>
         </div>
       </div>

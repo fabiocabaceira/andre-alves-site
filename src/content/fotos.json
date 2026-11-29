@@ -62,6 +62,15 @@
     "proporcao": 1.1429,
     "alfa": false
   },
+  "andre-letras-recorte": {
+    "larguras": [
+      640,
+      960,
+      1205
+    ],
+    "proporcao": 2.4004,
+    "alfa": true
+  },
   "andre-remax-letras": {
     "larguras": [
       640,
