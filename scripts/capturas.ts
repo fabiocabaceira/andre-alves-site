@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Capturas de prova a 390x844 e 1440x900 num Chrome headless próprio (nunca o Chrome do Tomás).
- *   node scripts/capturas.mjs <pasta-saida> [rota ...] [--ecras] [--rolar N]
+ *   node scripts/capturas.ts <pasta-saida> [rota ...] [--ecras] [--rolar N]
  * --ecras: além da página inteira, um ficheiro por ecrã (scroll real, para as cenas presas ao scroll).
  * Fecha sempre o browser no fim (regra: pgrep -f headless=new tem de dar vazio).
  */
@@ -9,10 +9,11 @@ import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import { travar } from './trava.mjs';
+import type { ViewportSize } from 'playwright-core';
+import { travar } from './trava.ts';
 
 const req = createRequire(join(homedir(), 'AgentMaybach/kit/'));
-const { chromium } = req('playwright');
+const { chromium } = req('playwright') as typeof import('playwright-core');
 const args = process.argv.slice(2);
 const saida = args[0];
 const ecras = args.includes('--ecras');
@@ -22,13 +23,15 @@ const BASE = process.env.BASE || 'http://localhost:4440';
 mkdirSync(saida, { recursive: true });
 
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
-const relatorio = [];
+type Linha = { rota: string; vista: string; altura: number; ecras: number; transborda: boolean; erros: string[] };
+const relatorio: Linha[] = [];
 try {
-  for (const [nome, vp, mobile] of [['390', { width: 390, height: 844 }, true], ['1440', { width: 1440, height: 900 }, false]]) {
+  const vistas: [nome: string, vp: ViewportSize, mobile: boolean][] = [['390', { width: 390, height: 844 }, true], ['1440', { width: 1440, height: 900 }, false]];
+  for (const [nome, vp, mobile] of vistas) {
     const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile });
     await travar(ctx); // nunca deixar mailto/tel/WhatsApp chegar ao macOS
     const page = await ctx.newPage();
-    const erros = [];
+    const erros: string[] = [];
     page.on('pageerror', (e) => erros.push(String(e)));
     page.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
     for (const rota of rotas) {

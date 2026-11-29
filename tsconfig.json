@@ -39,6 +39,6 @@
   "exclude": [
     "node_modules",
     ".parked",
-    "_molde-tomas-marques", "research", "out"
+    "_molde-tomas-marques", "research", "out", "scripts"
   ]
 }

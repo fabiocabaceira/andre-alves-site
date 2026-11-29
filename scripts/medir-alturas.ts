@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/** Mede a altura total da home e de cada secção: node scripts/medir-alturas.mjs [larguras] [rota]. Headless próprio com trava. */
+/** Mede a altura total da home e de cada secção: node scripts/medir-alturas.ts [larguras] [rota]. Headless próprio com trava. */
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import { travar } from './trava.mjs';
+import { travar } from './trava.ts';
 const req = createRequire(join(homedir(), 'AgentMaybach/kit/'));
-const { chromium } = req('playwright');
+const { chromium } = req('playwright') as typeof import('playwright-core');
 const [lista = '390', rota = '/'] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
 try {

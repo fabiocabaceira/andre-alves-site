@@ -1,7 +1,7 @@
 /**
- * Carteira REAL do André, lida das páginas públicas do remax.pt (scripts/importar-remax.mjs, 29/11/2026).
+ * Carteira REAL do André, lida das páginas públicas do remax.pt (scripts/importar-remax.ts, 29/11/2026).
  * Os dados vivem em imoveis.json (gerado); aqui só se adaptam ao que o site usa. Para atualizar:
- * `node scripts/importar-remax.mjs` e voltar a construir. Fotos em public/imoveis/<ref>/<n>-<640|1280>.webp.
+ * `node scripts/importar-remax.ts` e voltar a construir. Fotos em public/imoveis/<ref>/<n>-<640|1280>.webp.
  */
 import dados from './imoveis.json';
 

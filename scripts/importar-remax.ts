@@ -2,8 +2,8 @@
 /**
  * Importa a carteira real do André a partir das páginas públicas do remax.pt.
  *
- *   node scripts/importar-remax.mjs            # fichas + fotos
- *   node scripts/importar-remax.mjs --sem-fotos
+ *   node scripts/importar-remax.ts            # fichas + fotos
+ *   node scripts/importar-remax.ts --sem-fotos
  *
  * Como funciona (29/11/2026):
  *  - A página do agente (remax.pt/pt/agente/andre-alves/123532000) traz no __NEXT_DATA__ quantos imóveis
@@ -29,31 +29,103 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const semFotos = process.argv.includes('--sem-fotos');
 mkdirSync(BRUTO, { recursive: true });
 
-const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const curl = (url, saida) =>
+/** Os campos do anúncio do remax.pt (listingEncoded) que este script lê. */
+type Ficha = {
+  listingTitle: string;
+  agentID: string;
+  isOnline: boolean;
+  isSold: boolean;
+  descriptionTags?: string;
+  descriptions?: { languageCode: string; description: string }[];
+  numberOfBedrooms?: number | null;
+  numberOfBathrooms?: number | null;
+  livingArea?: number | null;
+  totalArea?: number | null;
+  builtArea?: number | null;
+  lotSize?: number | null;
+  constructionYear?: number | null;
+  energyEfficiencyLevelID?: number;
+  garageSpots?: number | null;
+  listingPrice: number | null;
+  regionName2: string;
+  regionName3: string;
+  regionName4?: string;
+  latitude: number;
+  longitude: number;
+  publishDate?: string;
+  listingPictures?: string[];
+};
+/** Resumo da página do agente (relatedListingsEncoded). */
+type Relacionados = {
+  buyListingsQuantity: number;
+  buySoldListingsQuantity: number;
+  activeListings: { results: { listingTitle: string }[] };
+  soldListings: { results: { listingTitle: string }[] };
+};
+type PageProps = { relatedListingsEncoded?: string; listingEncoded?: string };
+/** Um imóvel como fica em src/content/imoveis.json. */
+type ImovelBruto = {
+  ref: string;
+  slug: string;
+  estado: 'venda' | 'vendido';
+  tipo: string;
+  tipoEn: string;
+  tipologia: string | null;
+  titulo: string;
+  tituloEn: string | null;
+  preco: number | null;
+  quartos: number | null;
+  wc: number | null;
+  area: number | null;
+  areaTerreno: number | null;
+  ano: number | null;
+  energia: string | null;
+  garagem: number | null;
+  concelho: string;
+  freguesia: string;
+  local: string;
+  zona: string;
+  lat: number;
+  lon: number;
+  descricao: string[];
+  descricaoEn: string[];
+  publicado: string | null;
+  link: string;
+  fotos: number[];
+  proporcoes?: number[];
+  _origem?: string[];
+};
+
+const esperar = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
+const curl = (url: string, saida?: string): string =>
   execFileSync('curl', ['-sL', '--max-time', '60', '-A', UA, ...(saida ? ['-o', saida] : []), url], { maxBuffer: 64 << 20 }).toString();
-const nextData = (html) => JSON.parse(html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)[1]).props.pageProps;
-const b64 = (s) => JSON.parse(Buffer.from(s, 'base64').toString('utf8'));
+const nextData = (html: string): PageProps => {
+  const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) throw new Error('página sem __NEXT_DATA__');
+  return JSON.parse(m[1]).props.pageProps;
+};
+const b64 = <T>(s: string): T => JSON.parse(Buffer.from(s, 'base64').toString('utf8'));
 
 // 1. quantos tem e quais referências aparecem já na página do agente
 const pa = nextData(curl(`https://remax.pt/pt/agente/andre-alves/${AGENTE}`));
-const rel = b64(pa.relatedListingsEncoded);
+if (!pa.relatedListingsEncoded) throw new Error('a página do agente não trouxe relatedListingsEncoded');
+const rel = b64<Relacionados>(pa.relatedListingsEncoded);
 const esperados = rel.buyListingsQuantity + rel.buySoldListingsQuantity;
 const vistos = [...rel.activeListings.results, ...rel.soldListings.results].map((l) => +l.listingTitle.split('-')[1]);
 const topo = Math.max(...vistos) + 6;
 console.log(`remax.pt: ${rel.buyListingsQuantity} à venda, ${rel.buySoldListingsQuantity} vendidos; a procurar refs 1..${topo}`);
 
 // 2. fichas por referência (do mais recente para trás), até ter as que o remax.pt diz
-const fichas = [];
+const fichas: Ficha[] = [];
 for (let n = topo; n >= 1 && fichas.length < esperados; n--) {
   const ref = `${AGENTE}-${n}`;
   const cache = join(BRUTO, `${ref}.json`);
-  let x = null;
+  let x: Ficha | null = null;
   if (existsSync(cache)) x = JSON.parse(readFileSync(cache, 'utf8'));
   else {
     try {
       const pp = nextData(curl(`https://remax.pt/pt/imoveis/x/${ref}`));
-      x = pp.listingEncoded ? b64(pp.listingEncoded) : null;
+      x = pp.listingEncoded ? b64<Ficha>(pp.listingEncoded) : null;
     } catch { x = null; }
     if (x) writeFileSync(cache, JSON.stringify(x));
     await esperar(2000);
@@ -63,33 +135,33 @@ for (let n = topo; n >= 1 && fichas.length < esperados; n--) {
 console.log(`fichas: ${fichas.length} de ${esperados}`);
 
 // 3. normalizar
-const TIPOS = { apartamento: 'Apartamento', moradia: 'Moradia', terreno: 'Terreno', loja: 'Loja', 'armazém': 'Armazém', 'arrecadação': 'Arrecadação', quinta: 'Quinta', predio: 'Prédio' };
-const TIPOS_EN = { Apartamento: 'Apartment', Moradia: 'House', Terreno: 'Land', Loja: 'Shop', 'Armazém': 'Warehouse', 'Arrecadação': 'Storage', Quinta: 'Farm', 'Prédio': 'Building' };
-const ENERGIA = { 1: 'A+', 2: 'A', 3: 'B', 4: 'B-', 5: 'C', 6: 'D', 7: 'E', 8: 'F', 9: 'Isento' };
-const semAcento = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
-const slugar = (s) => semAcento(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const html2txt = (h) =>
+const TIPOS: Record<string, string> = { apartamento: 'Apartamento', moradia: 'Moradia', terreno: 'Terreno', loja: 'Loja', 'armazém': 'Armazém', 'arrecadação': 'Arrecadação', quinta: 'Quinta', predio: 'Prédio' };
+const TIPOS_EN: Record<string, string> = { Apartamento: 'Apartment', Moradia: 'House', Terreno: 'Land', Loja: 'Shop', 'Armazém': 'Warehouse', 'Arrecadação': 'Storage', Quinta: 'Farm', 'Prédio': 'Building' };
+const ENERGIA: Record<number, string> = { 1: 'A+', 2: 'A', 3: 'B', 4: 'B-', 5: 'C', 6: 'D', 7: 'E', 8: 'F', 9: 'Isento' };
+const semAcento = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const slugar = (s: string): string => semAcento(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const html2txt = (h: string): string[] =>
   h.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d)>/gi, '\n').replace(/<li>/gi, '· ').replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .split('\n').map((l) => l.trim().replace(/^[–—-]\s*/, '').replace(/\s*[–—-]$/, '').trim()).filter(Boolean);
 /** Regra da casa: nada de traço nem barra a meio da frase. «A – B | C» passa a «A, B, C». */
-const limpa = (s) => {
+const limpa = (s: string): string => {
   let t = s.replace(/\s+[|–—-]\s+/g, ', ').replace(/\s*\/\s+/g, ', ').replace(/,\s*,/g, ',').replace(/\s{2,}/g, ' ').trim();
   if (t === t.toUpperCase() && /[A-ZÁÉÍÓÚ]{4}/.test(t)) t = t.charAt(0) + t.slice(1).toLowerCase();
   return t;
 };
-const ZONA = (x) => {
+const ZONA = (x: Ficha): string => {
   const c = x.regionName2;
   if (/Benedita/.test(x.regionName3)) return 'benedita';
   if (/Turquel/.test(x.regionName3)) return 'turquel';
   return slugar(c);
 };
 
-const imoveis = fichas.map((x) => {
+const imoveis = fichas.map((x): ImovelBruto => {
   const tipoChave = (x.descriptionTags || '').split('-')[1] || '';
   const tipo = TIPOS[tipoChave] || 'Imóvel';
   const t = x.numberOfBedrooms != null && ['Apartamento', 'Moradia'].includes(tipo) ? `T${x.numberOfBedrooms}` : null;
-  const desc = (lang) => html2txt((x.descriptions || []).find((d) => d.languageCode === lang)?.description || '');
+  const desc = (lang: string): string[] => html2txt((x.descriptions || []).find((d) => d.languageCode === lang)?.description || '');
   const pt = desc('PT').map(limpa);
   const en = desc('EN').map(limpa);
   const local = x.regionName4 || x.regionName3;
@@ -104,7 +176,7 @@ const imoveis = fichas.map((x) => {
     preco: x.listingPrice,
     quartos: x.numberOfBedrooms ?? null, wc: x.numberOfBathrooms ?? null,
     area, areaTerreno: x.lotSize || null, ano: x.constructionYear || null,
-    energia: ENERGIA[x.energyEfficiencyLevelID] || null,
+    energia: (x.energyEfficiencyLevelID != null && ENERGIA[x.energyEfficiencyLevelID]) || null,
     garagem: x.garageSpots || null,
     concelho: x.regionName2, freguesia: x.regionName3, local,
     zona: ZONA(x),
@@ -123,9 +195,9 @@ const LARG = [640, 1280];
 for (const im of imoveis) {
   const pasta = join(PUB, im.ref);
   mkdirSync(pasta, { recursive: true });
-  const dims = [];
+  const dims: number[] = [];
   if (!semFotos) {
-    for (const [i, cam] of im._origem.entries()) {
+    for (const [i, cam] of (im._origem ?? []).entries()) {
       const fim = join(pasta, `${i}-1280.webp`);
       if (!existsSync(fim)) {
         const tmp = join(BRUTO, 'fotos', im.ref);

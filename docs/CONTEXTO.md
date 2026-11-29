@@ -23,19 +23,19 @@ Páginas: /imoveis (filtro), /imoveis/<slug> (ficha), /vender, /sobre, /simulado
 ## v2 (29/11/2026, críticas do Tomás à v1)
 
 - **Hero:** foto de estúdio (fato escuro, sofá branco, IG `Dcn2JcmiAQ5`), frase da arte tirada à mão
-  (`research/ferramentas/limpar-hero.mjs`). Computador: texto no papel, foto à direita a fundir-se. Telemóvel: título no
+  (`research/ferramentas/limpar-hero.ts`). Computador: texto no papel, foto à direita a fundir-se. Telemóvel: título no
   papel, foto por baixo de margem a margem; o «Avaliar» vive na barra fixa (nunca dois botões iguais no ecrã).
 - **Navbar:** barra limpa como a do Tomás Marques (transparente na home até descer), «Avaliar casa» com ar à volta.
 - **Reels:** o componente do Tomás Marques copiado (`components/home/reels-carrossel.tsx`), com os 6 reels dele em mp4
   (yt-dlp das páginas públicas, 540 px, máx. 30 s) em `public/reels`. Som: mudo, um toque liga.
 - **Cena VENDIDO:** quadro de letras que viram com o scroll (vazio, VENDE, VENDIDO a vermelho). Substitui a casa desenhada.
-- **Imóveis REAIS:** `node scripts/importar-remax.mjs` lê as fichas públicas do remax.pt por referência (123532000-N),
+- **Imóveis REAIS:** `node scripts/importar-remax.ts` lê as fichas públicas do remax.pt por referência (123532000-N),
   sem tocar em /api (proibido no robots), 2 s entre pedidos. 19 à venda + 2 vendidos a 29/11. Dados em
   `src/content/imoveis.json`, fotos em `public/imoveis/<ref>/`. Títulos limpos de traços e barras (regra da casa).
 - **Onde vendo:** mapa sem moldura (costa, serra, estradas e um ponto por imóvel real) + índice das zonas com contagens.
 - **Cor:** papel quente de base; azul profundo só no capítulo de vender (cena + avaliação) e no rodapé; vermelho só onde
   algo se vende. Gesto: três riscos finos (vermelho, branco, azul) dos gomos do balão, como marcador.
-- **Testes:** `scripts/trava.mjs` em todos os scripts que abrem páginas; no site, com `navigator.webdriver`, mailto/tel/
+- **Testes:** `scripts/trava.ts` em todos os scripts que abrem páginas; no site, com `navigator.webdriver`, mailto/tel/
   WhatsApp nunca saem para o sistema. A `porta-conversao` do kit clica em tel: e envia formulários: não correr sem rever.
 
 ## CTA e origem das leads
@@ -64,7 +64,7 @@ Os imóveis são a carteira real do remax.pt (ver v2).
 
 1. AMI no rodapé: 9204 (remax.pt) ou 15460 (artes). Hoje diz «AMI a confirmar».
 2. Loja nova de Porto de Mós: nome, morada, AMI, data. Trocar `agencia` em `site.ts`.
-3. Painel de imóveis (fase 2). Hoje a carteira atualiza-se com `node scripts/importar-remax.mjs` e um build.
+3. Painel de imóveis (fase 2). Hoje a carteira atualiza-se com `node scripts/importar-remax.ts` e um build.
 4. Autorização dos 4 testemunhos e dos números que quer à vista.
 5. Se quer mesmo a versão inglesa (não há prova pública de clientes estrangeiros).
 6. Logótipo pessoal: o AA é provisório (feito em código).
@@ -89,12 +89,12 @@ copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, 
 - Formulário compacto: chips em grelha e a nota escondida em «+».
 - Landing sem lista de imóveis: só o número grande e os botões para /imoveis/. Os cartões novos estão na página de imóveis.
 - Rodapé curto e botão fixo discreto em pílula, escondido no hero, no formulário e no rodapé.
-- Capturas: `node scripts/capturas-v3.mjs <pasta> / /imoveis/ [--ecras]`, com área segura simulada.
+- Capturas: `node scripts/capturas-v3.ts <pasta> / /imoveis/ [--ecras]`, com área segura simulada.
 
 ## v4 (29/11/2026)
 - Sobre mim: três blocos e o fecho. Topo com o André e as letras RE/MAX recortados juntos (Apple Vision para o André, letras traçadas à mão em `research/ferramentas/recorte-letras-remax.py`, limpo com `refinar-recorte.py`), base cortada no limite de baixo da secção. Prémios e primeiros lugares do Grupo INN juntos num bloco. Terra e Instagram. Faixa de CTA.
 - Manchas: todas as camadas morrem antes das bordas (cena, avaliação, rodapé incluídos); o azul da avaliação dissolve-se no papel por baixo do cartão.
-- Mapa v3: Portugal continental real (Natural Earth 1:10M, `research/ferramentas/gerar-mapa-portugal.mjs` gera `src/content/mapa-portugal.ts`) com a caixa Oeste e Leiria e o pormenor com as sete zonas legendadas. Sem leque de linhas nem pontos sem nome.
+- Mapa v3: Portugal continental real (Natural Earth 1:10M, `research/ferramentas/gerar-mapa-portugal.ts` gera `src/content/mapa-portugal.ts`) com a caixa Oeste e Leiria e o pormenor com as sete zonas legendadas. Sem leque de linhas nem pontos sem nome.
 - /imoveis: as zonas são etiquetas finas com o número de casas (régua de duas colunas no telemóvel).
 - Home: título do hero em duas linhas e mais abaixo; mais espaço até ao «quem sou».
-- v5 telemóvel (29/11): foto e botões do hero 32 px mais abaixo; prémios numa tabela fina (ano, ícone, prémio e patamar numa linha); zonas da home em régua de duas colunas e mapa mais baixo; cena VENDIDO num ecrã. Home a 390: 7834 px antes, 6751 px depois (`node scripts/medir-alturas.mjs 390`).
+- v5 telemóvel (29/11): foto e botões do hero 32 px mais abaixo; prémios numa tabela fina (ano, ícone, prémio e patamar numa linha); zonas da home em régua de duas colunas e mapa mais baixo; cena VENDIDO num ecrã. Home a 390: 7834 px antes, 6751 px depois (`node scripts/medir-alturas.ts 390`).

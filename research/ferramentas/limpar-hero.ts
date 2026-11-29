@@ -2,16 +2,16 @@
  * Hero v2 (29/11/2026): post Dcn2JcmiAQ5 (estúdio, fato escuro, sofá branco). Tira a frase da arte que
  * está por cima da cabeça pintando a parede com a cor da própria parede logo abaixo (coluna a coluna,
  * com gradiente suave), e alarga a parede para a esquerda para o enquadramento largo do computador.
- * Local, sem IA, sem créditos. Uso: node research/ferramentas/limpar-hero.mjs
+ * Local, sem IA, sem créditos. Uso: node research/ferramentas/limpar-hero.ts
  */
-import sharp from '../../node_modules/sharp/lib/index.js';
+import sharp from 'sharp';
 const SRC = 'research/fotos/originais/025_estudio-sofa-branco_Dcn2JcmiAQ5.jpg';
 const { data, info } = await sharp(SRC).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const W = info.width, H = info.height, C = 3;
-const px = (x, y) => (y * W + x) * C;
+const px = (x: number, y: number): number => (y * W + x) * C;
 const CORTE = +(process.env.CORTE || 500); // linha abaixo da frase, ainda parede
 // média de 9 linhas por coluna, suavizada na horizontal
-const base = [];
+const base: number[][] = [];
 for (let x = 0; x < W; x++) {
   const s = [0, 0, 0];
   for (let y = CORTE; y < CORTE + 9; y++) for (let c = 0; c < 3; c++) s[c] += data[px(x, y) + c];

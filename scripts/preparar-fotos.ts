@@ -2,7 +2,7 @@
 /**
  * Prepara as fotografias do André para a web.
  *
- *   node scripts/preparar-fotos.mjs
+ *   node scripts/preparar-fotos.ts
  *
  * Lê de research/ (originais do Instagram dele, recortes feitos no Mac com o Apple Vision)
  * e escreve em public/fotos/<nome>-<largura>.<avif|webp|jpg|png> mais o manifesto
@@ -21,10 +21,12 @@ const OUT = join(raiz, 'public', 'fotos');
 mkdirSync(OUT, { recursive: true });
 
 /** nome -> { src, larguras, alfa?, corte? } ; corte = { top, height } em fração da altura */
-const LISTA = {
+type Origem = { src: string; larguras: number[]; alfa?: boolean; corte?: { top: number; height: number } };
+type Entrada = { larguras: number[]; proporcao: number; alfa: boolean };
+const LISTA: Record<string, Origem> = {
   // hero: o recomendado na pesquisa (post DF1Mk7vCmV1, RE/MAX INN). Troca-se em src/content/site.ts
   // hero v2 (29/11/2026): estúdio, fato escuro, sofá branco (IG Dcn2JcmiAQ5), com a frase da arte tirada à mão
-  // (research/ferramentas/limpar-hero.mjs, sem IA). Quadrada: o computador corta à direita, o telemóvel ao centro.
+  // (research/ferramentas/limpar-hero.ts, sem IA). Quadrada: o computador corta à direita, o telemóvel ao centro.
   'hero-estudio': { src: 'fotos/editadas/hero-estudio-quadrada.jpg', larguras: [640, 960, 1440] },
   'hero-andre': { src: 'fotos/originais/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1.jpg', larguras: [640, 960, 1440] },
   // quem sou v3 (29/11/2026): fato azul do post DMSVKq1CAXG, recortado no Mac e limpo com research/ferramentas/refinar-recorte.py
@@ -51,7 +53,7 @@ const LISTA = {
   'reel-sinais': { src: 'fotos/miniaturas/041.jpg', larguras: [360] },
 };
 
-const manifesto = {};
+const manifesto: Record<string, Entrada> = {};
 for (const [nome, cfg] of Object.entries(LISTA)) {
   const origem = join(R, cfg.src);
   if (!existsSync(origem)) {

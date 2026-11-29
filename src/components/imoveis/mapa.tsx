@@ -6,7 +6,7 @@ import { PAIS, REGIAO, contornoPais, costaRegiao, terraRegiao } from '@/content/
  * Mapa v3 (29/11/2026). O Tomás chumbou o v2 (leque de linhas a sair de Turquel, pontos sem nome, nomes encavalitados).
  * Agora são dois desenhos sem moldura, a viver no fundo da página:
  *   1. Portugal continental inteiro, com o contorno real do Natural Earth 1:10M (domínio público, gerado offline por
- *      research/ferramentas/gerar-mapa-portugal.mjs), Porto e Lisboa para orientar e a caixa da região dele;
+ *      research/ferramentas/gerar-mapa-portugal.ts), Porto e Lisboa para orientar e a caixa da região dele;
  *   2. o pormenor ampliado dessa caixa (Oeste e Leiria): costa real, as sete zonas como pontos a pulsar devagar,
  *      cada uma com o nome numa linha guia, arrumadas à mão para nada se tocar.
  * A entrada dos pontos acompanha o scroll (CSS view(), sem prender a página); com movimento reduzido fica tudo parado.

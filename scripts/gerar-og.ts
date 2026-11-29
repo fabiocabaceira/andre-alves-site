@@ -11,16 +11,20 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 
-const { chromium } = createRequire(join(homedir(), '.claude/agentmaybach/kit/'))('playwright');
+const { chromium } = createRequire(join(homedir(), '.claude/agentmaybach/kit/'))('playwright') as typeof import('playwright-core');
 const BASE = process.env.BASE || 'http://localhost:4440';
-const VERSAO = /OG_VERSAO = '([^']+)'/.exec(readFileSync('src/lib/seo.tsx', 'utf8'))[1];
+const versaoLida = /OG_VERSAO = '([^']+)'/.exec(readFileSync('src/lib/seo.tsx', 'utf8'));
+if (!versaoLida) throw new Error('OG_VERSAO não encontrado em src/lib/seo.tsx');
+const VERSAO = versaoLida[1];
 const zonas = [...readFileSync('src/content/site.ts', 'utf8').matchAll(/slug: '([a-z-]+)', nome: '([^']+)'/g)].map((m) => ({ slug: m[1], nome: m[2] }));
 const imoveis = [...readFileSync('src/content/imoveis.ts', 'utf8').matchAll(/slug: '([^']+)'[\s\S]*?local: '([^']+)'[\s\S]*?titulo: \{ pt: '([^']+)', en: '([^']+)' \}[\s\S]*?preco: (\d+|null)/g)].map((m) => ({ slug: m[1], local: m[2], pt: m[3], en: m[4], preco: m[5] === 'null' ? null : +m[5] }));
-const eur = (v) => new Intl.NumberFormat('pt-PT').format(v) + ' €';
+const eur = (v: number): string => new Intl.NumberFormat('pt-PT').format(v) + ' €';
 
 const PROVA_PT = 'Consultor RE/MAX premiado · Golden Club 2024 a 2026';
 const PROVA_EN = 'Award-winning RE/MAX consultant · Golden Club 2024 to 2026';
-const cartoes = [
+/** Um cartão de partilha: nome do ficheiro, frase em itálico, linha de prova e o botão. */
+type Cartao = { nome: string; linha: string; prova: string; cta: string; en?: boolean };
+const cartoes: Cartao[] = [
   { nome: 'home', linha: 'especialista em proprietários.', prova: PROVA_PT, cta: 'Avaliar a minha casa' },
   { nome: 'home-en', linha: 'homeowner specialist.', prova: PROVA_EN, cta: 'Value my home', en: true },
   { nome: 'imoveis', linha: 'casas à venda em Alcobaça, Benedita e Porto de Mós.', prova: PROVA_PT, cta: 'Ver imóveis' },
@@ -39,7 +43,7 @@ const cartoes = [
 
 const AA = `<svg viewBox="0 0 66 44" width="66" height="44" aria-hidden="true"><g stroke="#fff" fill="none"><path d="M3 41.5 L17 2.5" stroke-width="1.7"/><path d="M16.2 2.5 L30.6 41.5" stroke-width="5"/><path d="M35 41.5 L49 2.5" stroke-width="1.7"/><path d="M48.2 2.5 L62.6 41.5" stroke-width="5"/></g><rect x="7.5" y="26.4" width="51" height="3.4" fill="#DC1C2E"/></svg>`;
 
-const html = (c) => `
+const html = (c: Cartao): string => `
 <style>
   *{box-sizing:border-box;margin:0}
   html,body{width:1200px;height:630px;overflow:hidden;background:#071a45}
@@ -75,7 +79,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await page.goto(BASE + '/privacidade/', { waitUntil: 'networkidle' });
   for (const c of cartoes) {
-    await page.evaluate((h) => {
+    await page.evaluate((h: string) => {
       document.documentElement.className = document.documentElement.className.replace(/\bjs\b/, '');
       document.body.innerHTML = h;
       document.body.style.cssText = 'margin:0;display:block';
