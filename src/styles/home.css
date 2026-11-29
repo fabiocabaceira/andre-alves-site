@@ -16,6 +16,10 @@
 .hero, .quem, .bloco-imoveis, .redes { position: relative; isolation: isolate; }
 .hero::before, .quem::before, .bloco-imoveis::before, .redes::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
+  /* verificação v3: as manchas junto às bordas eram cortadas a direito pela caixa (linha seca a 1098 px no
+     computador, entre o hero e o «quem sou»). A máscara faz cada camada morrer antes da aresta. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
 }
 .hero::before {
   inset: -4% 0 -22% 0;
@@ -101,7 +105,7 @@
 }
 
 /* ---------- 2. quem sou ---------- */
-.quem { padding: clamp(30px, 5vw, 70px) 0 clamp(90px, 10vw, 140px); }
+.quem { padding: clamp(30px, 5vw, 70px) 0 clamp(52px, 10vw, 140px); }
 .quem__grelha { display: flex; flex-direction: column; }
 .quem__titulo {
   margin: 0; font-family: var(--f-display), Didot, serif; font-weight: 500;
