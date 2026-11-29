@@ -2,53 +2,44 @@
 import { useRef, useState } from 'react';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { LEADS_URL, pessoa, zonas } from '@/content/site';
-import { empurrar, lerOrigem, ultimoCta, waHref } from '@/lib/origem';
+import { empurrar, lerOrigem, marcarWa, ultimoCta, waHref } from '@/lib/origem';
 
-type Dados = {
-  tipo: string;
-  zona: string;
-  tipologia: string;
-  prazo: string;
-  estado: string;
-  visita: string;
-  nome: string;
-  telefone: string;
-  nota: string;
-  consentimento: boolean;
-};
+type Campo = 'tipo' | 'zona' | 'tipologia' | 'prazo' | 'estado' | 'visita' | 'nome' | 'telefone' | 'nota' | 'consentimento';
+type Erros = Partial<Record<Campo, string>>;
 
-const vazio: Dados = { tipo: '', zona: '', tipologia: '', prazo: '', estado: '', visita: '', nome: '', telefone: '', nota: '', consentimento: false };
+/** Os campos que travam cada passo (skill formulario-etapas: só os do ecrã atual travam o «Seguinte»). */
+const GRUPOS: Campo[][] = [['tipo', 'zona'], ['prazo'], ['nome', 'telefone', 'consentimento']];
 
 /**
  * Avaliação em três passos (molde do Tomás Marques, /vender), com o que lá faltava:
- *  - telefone obrigatório e validado;
- *  - a lead leva a origem (CTA tocado + ?o= / utm) no WhatsApp, no evento `lead` e no envio ao CRM;
- *  - se NEXT_PUBLIC_LEADS_URL existir, grava também no CRM (POST JSON), sem segurar o WhatsApp.
+ *  - campos não controlados, lidos do formulário (FormData): o preenchimento automático do telemóvel nunca se perde;
+ *  - uma só função de validação, a mesma no «Seguinte» e no envio;
+ *  - a lead leva o CTA que a trouxe e o código da visita: no WhatsApp, no dataLayer e no servidor (/api/lead);
+ *  - ecrã de sucesso com a mensagem, «Abrir a conversa» (popup bloqueado não perde o pedido) e «Copiar».
  */
 export function FormAvaliacao({ lang }: { lang: Lang }) {
   const t = dicionarios[lang].form;
   const [passo, setPasso] = useState(0);
-  const [d, setD] = useState<Dados>(vazio);
-  const [erros, setErros] = useState<Partial<Record<keyof Dados, string>>>({});
-  const [enviado, setEnviado] = useState(false);
+  const [erros, setErros] = useState<Erros>({});
+  const [tipo, setTipo] = useState('');
+  const [enviado, setEnviado] = useState<{ href: string; mensagem: string } | null>(null);
+  const [copiado, setCopiado] = useState(false);
   const raiz = useRef<HTMLFormElement>(null);
 
-  const muda = <K extends keyof Dados>(k: K, v: Dados[K]) => {
-    setD((x) => ({ ...x, [k]: v }));
-    setErros((e) => ({ ...e, [k]: undefined }));
+  const ler = () => {
+    const fd = new FormData(raiz.current!);
+    const v = (k: Campo) => String(fd.get(k) ?? '').trim();
+    return { v, consentimento: fd.get('consentimento') === 'sim' };
   };
 
-  const validar = (p: number) => {
-    const e: Partial<Record<keyof Dados, string>> = {};
-    if (p === 0) {
-      if (!d.tipo) e.tipo = t.erroEscolha;
-      if (!d.zona) e.zona = t.erroEscolha;
-    }
-    if (p === 1 && !d.prazo) e.prazo = t.erroEscolha;
-    if (p === 2) {
-      if (d.nome.trim().length < 2) e.nome = t.erroNome;
-      if (d.telefone.replace(/\D/g, '').length < 9) e.telefone = t.erroTelefone;
-      if (!d.consentimento) e.consentimento = t.erroConsentimento;
+  const validar = (grupo: Campo[]) => {
+    const { v, consentimento } = ler();
+    const e: Erros = {};
+    for (const k of grupo) {
+      if ((k === 'tipo' || k === 'zona' || k === 'prazo') && !v(k)) e[k] = t.erroEscolha;
+      if (k === 'nome' && v('nome').length < 2) e.nome = t.erroNome;
+      if (k === 'telefone' && v('telefone').replace(/\D/g, '').length < 9) e.telefone = t.erroTelefone;
+      if (k === 'consentimento' && !consentimento) e.consentimento = t.erroConsentimento;
     }
     setErros(e);
     if (Object.keys(e).length) {
@@ -58,57 +49,86 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
     return true;
   };
 
-  const seguinte = () => {
-    if (!validar(passo)) return;
-    setPasso((p) => Math.min(2, p + 1));
-    requestAnimationFrame(() => (raiz.current?.querySelector('fieldset input, fieldset select') as HTMLElement | null)?.focus());
+  const irPara = (p: number) => {
+    setPasso(p);
+    requestAnimationFrame(() => (raiz.current?.querySelector(`[data-passo="${p}"] input, [data-passo="${p}"] select`) as HTMLElement | null)?.focus({ preventScroll: true }));
   };
+
+  const seguinte = () => {
+    if (validar(GRUPOS[passo])) irPara(Math.min(2, passo + 1));
+  };
+
+  const limpaErro = (k: Campo) => setErros((e) => (e[k] ? { ...e, [k]: undefined } : e));
 
   const enviar = (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!validar(2)) return;
-    const origem = lerOrigem();
+    for (let p = 0; p < GRUPOS.length; p++) {
+      if (!validar(GRUPOS[p])) {
+        if (p !== passo) irPara(p);
+        return;
+      }
+    }
+    const { v } = ler();
+    const ref = lerOrigem();
     const cta = ultimoCta() || 'formulario-avaliacao';
     const linhas = [
       lang === 'pt' ? 'Olá André, quero saber quanto vale a minha casa.' : 'Hello André, I would like to know what my home is worth.',
       '',
-      `${t.tipo} ${d.tipo}`,
-      `${t.zona} ${d.zona}`,
-      d.tipologia && `${t.tipologia}: ${d.tipologia}`,
-      `${t.prazo} ${d.prazo}`,
-      d.estado && `${t.estado} ${d.estado}`,
-      d.visita && `${t.visita} ${d.visita}`,
+      `${t.tipo} ${v('tipo')}`,
+      `${t.zona} ${v('zona')}`,
+      tipo !== t.tipos[2] && v('tipologia') && `${t.tipologia}: ${v('tipologia')}`,
+      `${t.prazo} ${v('prazo')}`,
+      v('estado') && `${t.estado} ${v('estado')}`,
+      v('visita') && `${t.visita} ${v('visita')}`,
       '',
-      `${t.nome}: ${d.nome.trim()}`,
-      `${t.telefone}: ${d.telefone.trim()}`,
-      d.nota.trim() && `${d.nota.trim()}`,
-      '',
-      `(${[origem && `ref. ${origem}`, `via ${cta}`].filter(Boolean).join(', ')})`,
+      `${t.nome}: ${v('nome')}`,
+      `${t.telefone}: ${v('telefone')}`,
+      v('nota') && v('nota'),
     ].filter((x): x is string => typeof x === 'string');
-    const mensagem = linhas.join('\n');
-    const lead = { formulario: 'avaliacao', ...d, telefone: d.telefone.trim(), origem, cta, pagina: location.pathname, lingua: lang, quando: new Date().toISOString() };
-    empurrar({ event: 'lead', cta, origem, formulario: 'avaliacao' });
-    if (LEADS_URL) {
-      try {
-        fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }).catch(() => {});
-      } catch {}
-    }
-    window.open(waHref(mensagem), '_blank', 'noopener');
-    setEnviado(true);
+    const mensagem = linhas.join('\n').replace(/\n{3,}/g, '\n\n');
+    const href = marcarWa(waHref(mensagem), ref, cta);
+    const lead = {
+      formulario: 'avaliacao',
+      tipo: v('tipo'), zona: v('zona'), tipologia: v('tipologia'), prazo: v('prazo'), estado: v('estado'), visita: v('visita'),
+      nome: v('nome'), telefone: v('telefone'), nota: v('nota'),
+      ref, cta, pagina: location.pathname, lingua: lang, quando: new Date().toISOString(),
+    };
+    empurrar({ event: 'lead', origem: cta, cta, ref, formulario: 'avaliacao' });
+    try {
+      fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }).catch(() => {});
+    } catch {}
+    window.open(href, '_blank', 'noopener');
+    setEnviado({ href, mensagem });
   };
 
-  const chips = (nome: keyof Dados, opcoes: string[], legenda: string) => (
-    <fieldset className="grupo" aria-invalid={erros[nome] ? true : undefined}>
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(enviado?.mensagem || '');
+      setCopiado(true);
+    } catch {}
+  };
+
+  const chips = (nome: Campo, opcoes: string[], legenda: string, aoMudar?: (v: string) => void) => (
+    <fieldset className="grupo" aria-invalid={erros[nome] ? true : undefined} aria-describedby={`erro-${nome}`}>
       <legend>{legenda}</legend>
       <div className="chips">
         {opcoes.map((o) => (
           <label className="chip" key={o}>
-            <input type="radio" name={nome} value={o} checked={d[nome] === o} onChange={() => muda(nome, o as never)} aria-invalid={erros[nome] ? true : undefined} />
+            <input
+              type="radio"
+              name={nome}
+              value={o}
+              onChange={() => {
+                limpaErro(nome);
+                aoMudar?.(o);
+              }}
+              aria-invalid={erros[nome] ? true : undefined}
+            />
             <span>{o}</span>
           </label>
         ))}
       </div>
-      <p className="erro" role="alert">{erros[nome] || ''}</p>
+      <p className="erro" id={`erro-${nome}`} role="alert">{erros[nome] || ''}</p>
     </fieldset>
   );
 
@@ -117,7 +137,26 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
       <div className="form-ok" role="status">
         <h3 className="t3">{t.okTitulo}</h3>
         <p className="lead">{t.okTexto}</p>
-        <a className="btn btn--azul" href={`tel:${pessoa.telefoneE164}`} data-cta="formulario-ligar">{t.ligar}</a>
+        <pre className="form-ok__mensagem">{enviado.mensagem}</pre>
+        <div className="form-ok__acoes">
+          <a className="btn" href={enviado.href} target="_blank" rel="noopener" data-sem-registo>{t.abrir}</a>
+          <button type="button" className="btn btn--linha" onClick={copiar}>{t.copiar}</button>
+          <a className="btn btn--azul" href={`tel:${pessoa.telefoneE164}`} data-cta="formulario-ligar">{t.ligar}</a>
+        </div>
+        <p className="so-leitor" aria-live="polite">{copiado ? t.copiado : ''}</p>
+        {copiado && <p className="pequeno">{t.copiado}</p>}
+        <button
+          type="button"
+          className="link form-ok__outro"
+          onClick={() => {
+            setEnviado(null);
+            setCopiado(false);
+            setTipo('');
+            setPasso(0);
+          }}
+        >
+          {t.outro}
+        </button>
       </div>
     );
   }
@@ -131,62 +170,63 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ol>
+      <p className="so-leitor" role="status">{`${t.passoDe} ${passo + 1} ${t.de} 3: ${t.passos[passo]}`}</p>
 
-      <div hidden={passo !== 0} className="form-corpo">
-        {chips('tipo', t.tipos, t.tipo)}
+      <div hidden={passo !== 0} className="form-corpo" data-passo="0">
+        {chips('tipo', t.tipos, t.tipo, setTipo)}
         <div className="form-corpo form-corpo--2">
           <label className="campo">
             <span>{t.zona}</span>
-            <select name="zona" value={d.zona} onChange={(e) => muda('zona', e.target.value)} aria-invalid={erros.zona ? true : undefined}>
+            <select name="zona" defaultValue="" onChange={() => limpaErro('zona')} aria-invalid={erros.zona ? true : undefined} aria-describedby="erro-zona" aria-required="true">
               <option value="" disabled>{lang === 'pt' ? 'Escolha a zona' : 'Choose an area'}</option>
               {zonas.map((z) => (
                 <option key={z.slug} value={z.nome}>{z.nome}</option>
               ))}
               <option value={t.zonaOutra}>{t.zonaOutra}</option>
             </select>
-            <p className="erro" role="alert">{erros.zona || ''}</p>
+            <p className="erro" id="erro-zona" role="alert">{erros.zona || ''}</p>
           </label>
-          {d.tipo !== t.tipos[2] && chips('tipologia', t.tipologias, t.tipologia)}
+          <div hidden={tipo === t.tipos[2]}>{chips('tipologia', t.tipologias, t.tipologia)}</div>
         </div>
       </div>
 
-      <div hidden={passo !== 1} className="form-corpo">
+      <div hidden={passo !== 1} className="form-corpo" data-passo="1">
         {chips('prazo', t.prazos, t.prazo)}
         {chips('estado', t.estados, t.estado)}
         {chips('visita', t.visitas, t.visita)}
       </div>
 
-      <div hidden={passo !== 2} className="form-corpo">
+      <div hidden={passo !== 2} className="form-corpo" data-passo="2">
         <div className="form-corpo form-corpo--2">
           <label className="campo">
             <span>{t.nome}</span>
-            <input name="nome" autoComplete="name" value={d.nome} onChange={(e) => muda('nome', e.target.value)} aria-invalid={erros.nome ? true : undefined} />
-            <p className="erro" role="alert">{erros.nome || ''}</p>
+            <input name="nome" autoComplete="name" required aria-required="true" onInput={() => limpaErro('nome')} aria-invalid={erros.nome ? true : undefined} aria-describedby="erro-nome" />
+            <p className="erro" id="erro-nome" role="alert">{erros.nome || ''}</p>
           </label>
           <label className="campo">
             <span>{t.telefone}</span>
-            <input name="telefone" type="tel" inputMode="tel" autoComplete="tel" value={d.telefone} onChange={(e) => muda('telefone', e.target.value)} aria-invalid={erros.telefone ? true : undefined} />
-            <p className="erro" role="alert">{erros.telefone || ''}</p>
+            <input name="telefone" type="tel" inputMode="tel" autoComplete="tel" required aria-required="true" onInput={() => limpaErro('telefone')} aria-invalid={erros.telefone ? true : undefined} aria-describedby="erro-telefone" />
+            <p className="erro" id="erro-telefone" role="alert">{erros.telefone || ''}</p>
           </label>
         </div>
         <label className="campo">
           <span>{t.nota}</span>
-          <textarea name="nota" value={d.nota} onChange={(e) => muda('nota', e.target.value)} />
+          <textarea name="nota" />
         </label>
         <div>
           <label className="visto">
-            <input type="checkbox" name="consentimento" checked={d.consentimento} onChange={(e) => muda('consentimento', e.target.checked)} aria-invalid={erros.consentimento ? true : undefined} />
+            <input type="checkbox" name="consentimento" value="sim" required aria-required="true" onChange={() => limpaErro('consentimento')} aria-invalid={erros.consentimento ? true : undefined} aria-describedby="erro-consentimento" />
             <span>
               {t.consentimento} <a className="link" href={rotas[lang].privacidade}>{t.privacidade}</a>.
             </span>
           </label>
-          <p className="erro" role="alert">{erros.consentimento || ''}</p>
+          <p className="erro" id="erro-consentimento" role="alert">{erros.consentimento || ''}</p>
         </div>
       </div>
 
       <div className="form-acoes">
         {passo > 0 ? (
-          <button type="button" className="btn btn--linha" onClick={() => setPasso((p) => p - 1)} data-anterior>
+          <button type="button" className="btn btn--linha" onClick={() => irPara(passo - 1)} data-anterior>
             {t.anterior}
           </button>
         ) : (

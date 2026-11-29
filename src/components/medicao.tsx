@@ -1,30 +1,42 @@
 'use client';
 import { useEffect } from 'react';
-import { empurrar, lerOrigem, registarCta, waComOrigem } from '@/lib/origem';
+import { empurrar, enviarEvento, lerOrigem, marcarWa, registarCta } from '@/lib/origem';
+
+const WA = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//;
 
 /**
  * Um só ouvinte para a página toda:
- *  - guarda o CTA tocado ([data-cta]) e junta a origem ao texto do WhatsApp;
- *  - manda o evento «chamada» num tel:;
+ *  - com código de visita (?o= ou guardado), todos os links do WhatsApp levam «(Ref X)» logo ao abrir;
+ *  - no toque: guarda o CTA ([data-cta]), junta-o ao texto do WhatsApp e manda o evento ao servidor
+ *    (WhatsApp e chamada), com o código da visita;
  *  - liga o scroll suave só depois do load (com ele desde o início, /#seccao parava a meio);
- *  - pára a foto viva do hero quando sai do ecrã.
+ *  - pára a respiração da foto do hero quando sai do ecrã.
  */
 export function Medicao() {
   useEffect(() => {
-    lerOrigem(); // guarda ?o= / utm_* logo à chegada
+    const ref = lerOrigem();
+    if (ref) {
+      document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+        const h = a.getAttribute('href') || '';
+        if (WA.test(h)) a.setAttribute('href', marcarWa(h, ref));
+      });
+    }
 
     const clique = (ev: MouseEvent) => {
       const alvo = (ev.target as Element | null)?.closest('a,button') as HTMLAnchorElement | HTMLButtonElement | null;
       if (!alvo) return;
       const cta = alvo.getAttribute('data-cta') || '';
       if (cta && !alvo.hasAttribute('data-sem-registo')) registarCta(cta);
-      if (alvo instanceof HTMLAnchorElement) {
-        const href = alvo.getAttribute('href') || '';
-        if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) {
-          alvo.setAttribute('href', waComOrigem(href, cta));
-        } else if (href.startsWith('tel:')) {
-          empurrar({ event: 'chamada', cta, origem: lerOrigem() });
-        }
+      if (!(alvo instanceof HTMLAnchorElement)) return;
+      const href = alvo.getAttribute('href') || '';
+      const r = lerOrigem();
+      if (WA.test(href)) {
+        alvo.setAttribute('href', marcarWa(href, r, cta));
+        empurrar({ event: 'whatsapp', origem: cta, cta, ref: r });
+        enviarEvento({ tipo: 'whatsapp', cta, ref: r });
+      } else if (href.startsWith('tel:')) {
+        empurrar({ event: 'chamada', origem: cta, cta, ref: r });
+        enviarEvento({ tipo: 'chamada', cta, ref: r });
       }
     };
     document.addEventListener('click', clique, true);

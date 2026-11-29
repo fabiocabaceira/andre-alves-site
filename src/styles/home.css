@@ -273,11 +273,11 @@ html.sem-movimento .selo__anel { animation: none; }
   display: flex; justify-content: space-between; align-items: center; padding: 9px 14px;
   background: var(--vermelho); color: #fff; font: 800 0.86rem/1 var(--f-texto), sans-serif; letter-spacing: 0.16em;
 }
-.ficha-montra__faixa small { font-weight: 600; letter-spacing: 0.04em; font-size: 0.74rem; opacity: 0.92; }
+.ficha-montra__faixa small { font-weight: 600; letter-spacing: 0.04em; font-size: 0.76rem; }
 .ficha-montra[data-estado="reservado"] .ficha-montra__faixa { background: var(--azul); }
 .ficha-montra__img { aspect-ratio: 4 / 3; background: var(--nevoa); overflow: hidden; }
-.ficha-montra__img svg { width: 100%; height: 100%; transition: transform 0.7s var(--curva-saida); }
-.ficha-montra a:hover .ficha-montra__img svg { transform: scale(1.04); }
+.ficha-montra__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--curva-saida); }
+.ficha-montra a:hover .ficha-montra__img img { transform: scale(1.04); }
 .ficha-montra__corpo { padding: 16px 16px 18px; display: grid; gap: 4px; }
 .ficha-montra__titulo { font-weight: 600; font-size: 1.04rem; line-height: 1.3; margin: 0; }
 .ficha-montra__local { color: var(--tinta-2); font-size: 0.9rem; }
@@ -312,3 +312,11 @@ html.sem-movimento .selo__anel { animation: none; }
 }
 .lista-zonas a:hover { color: var(--azul); }
 .lista-zonas small { font-weight: 500; color: var(--tinta-2); font-size: 0.8rem; }
+
+/* sucesso do formulário (skill formulario-etapas): a mensagem, abrir a conversa, copiar */
+.form-ok__mensagem {
+  margin: 18px 0 0; padding: 16px 18px; background: var(--nevoa); border-radius: 12px; white-space: pre-wrap;
+  font: 500 0.9rem/1.5 var(--f-texto), sans-serif; color: var(--tinta); max-height: 260px; overflow: auto;
+}
+.form-ok__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.form-ok__outro { margin-top: 16px; background: none; border: 0; padding: 6px 0; font: inherit; cursor: pointer; }

@@ -85,7 +85,7 @@
 }
 .ficha__grelha { display: grid; gap: 22px; }
 .ficha__img { position: relative; aspect-ratio: 4 / 3; border: 2px solid var(--azul); border-radius: 6px; overflow: hidden; background: var(--nevoa); }
-.ficha__img svg { width: 100%; height: 100%; display: block; }
+.ficha__img img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .ficha__estado {
   position: absolute; top: 18px; left: -6px; background: var(--azul); color: #fff; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; font-size: 0.85rem; padding: 8px 16px;
@@ -129,7 +129,7 @@
 /* ---------- vender: prova ---------- */
 .prova__grelha { display: grid; gap: 34px; align-items: center; }
 .numeros--claro span { color: var(--tinta-2); }
-.numeros--claro small { color: #7a86a1; }
+.numeros--claro small { color: #56617b; }
 .numeros--claro strong { color: var(--azul); }
 .prova__foto { margin: 0; }
 .prova__foto img { display: block; width: 100%; height: auto; border-radius: 18px; }

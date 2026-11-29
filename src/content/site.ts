@@ -8,8 +8,8 @@ export const A_CONFIRMAR = 'a confirmar';
 /** Endereço público (a prévia fica em noindex até ao «publica»). */
 export const SITE_URL = (process.env.SITE_URL || 'https://andrealves.imogrow.pt').replace(/\/$/, '');
 export const NOINDEX = process.env.NOINDEX !== '0';
-/** Se existir, o formulário também grava a lead no CRM (POST JSON). Sem ele, só abre o WhatsApp. */
-export const LEADS_URL = process.env.NEXT_PUBLIC_LEADS_URL || '';
+/** Para onde vai a cópia da lead (POST JSON, no mesmo domínio). Na VPS, /api/lead encaminha para o CRM. */
+export const LEADS_URL = process.env.NEXT_PUBLIC_LEADS_URL || '/api/lead';
 
 export const pessoa = {
   nome: 'André Alves',

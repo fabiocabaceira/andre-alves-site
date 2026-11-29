@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { SITE_URL, NOINDEX, pessoa, agencia, zonas, fotos } from '@/content/site';
 
+/** Versão dos cartões de partilha: o WhatsApp guarda o cartão pelo nome do ficheiro. Mudou o cartão, sobe a versão. */
+export const OG_VERSAO = 'v1';
+
 type Opts = {
   titulo: string; // já completo (sem template), uma pesquisa por página
   descricao: string;
@@ -16,7 +19,7 @@ export function meta({ titulo, descricao, caminho, og, lang = 'pt', alternativo 
   if (alternativo?.pt) languages['pt-PT'] = SITE_URL + alternativo.pt;
   if (alternativo?.en) languages['en'] = SITE_URL + alternativo.en;
   if (alternativo?.pt) languages['x-default'] = SITE_URL + alternativo.pt;
-  const imagem = { url: `${SITE_URL}/og/${og}.jpg`, width: 1200, height: 630, alt: titulo };
+  const imagem = { url: `${SITE_URL}/og/${og}-${OG_VERSAO}.jpg`, width: 1200, height: 630, alt: titulo };
   return {
     title: { absolute: titulo },
     description: descricao,

@@ -73,7 +73,7 @@ export const textosPaginas = {
     faixa: {
       titulo: 'Vamos falar da',
       tituloEm: 'sua casa?',
-      lead: 'Avaliação sem compromisso. Respondo por WhatsApp, chamada ou email.',
+      lead: 'Conte-me como é a casa. Respondo por WhatsApp, chamada ou email.',
       avaliar: 'Avaliar a minha casa',
       whatsapp: 'WhatsApp',
       ligar: 'Ligar 916 848 943',
@@ -148,7 +148,7 @@ export const textosPaginas = {
     faixa: {
       titulo: 'Shall we talk about',
       tituloEm: 'your home?',
-      lead: 'No-obligation valuation. I reply on WhatsApp, by phone or by email.',
+      lead: 'Tell me about your home. I reply on WhatsApp, by phone or by email.',
       avaliar: 'Value my home',
       whatsapp: 'WhatsApp',
       ligar: 'Call +351 916 848 943',

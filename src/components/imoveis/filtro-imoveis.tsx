@@ -39,7 +39,7 @@ export function FiltroImoveis({ imoveis, lang }: { imoveis: Imovel[]; lang: Lang
       {lista.length ? (
         <ul className="montra montra--grelha">
           {lista.map((i) => (
-            <CartaoMontra key={i.slug} imovel={i} lang={lang} />
+            <CartaoMontra key={i.slug} imovel={i} lang={lang} nivel="h2" />
           ))}
         </ul>
       ) : (

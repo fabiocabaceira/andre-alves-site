@@ -203,7 +203,7 @@ a { color: inherit; }
 .nav__lingua { font-weight: 600 !important; color: var(--azul) !important; }
 .nav__cta { min-height: 44px; padding: 0 16px; font-size: 0.93rem; display: none; }
 .nav__menu {
-  width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--nevoa);
+  width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--nevoa);
   display: grid; place-items: center; color: var(--tinta); cursor: pointer;
 }
 .nav__menu span { display: block; width: 18px; height: 1.8px; background: currentColor; border-radius: 2px; box-shadow: 0 6px 0 currentColor; transform: translateY(-3px); }
@@ -254,7 +254,7 @@ html.sem-movimento .nav.abrir .aa-barra, html.sem-movimento .nav.abrir .nav__nom
 }
 .menu[data-aberto="true"] { transform: none; visibility: visible; }
 .menu__topo { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
-.menu__fechar { width: 48px; height: 48px; border: 0; background: var(--nevoa); border-radius: 999px; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--tinta); }
+.menu__fechar { width: 48px; height: 48px; border: 0; background: var(--nevoa); border-radius: 12px; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--tinta); }
 .menu__links { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 4px; }
 .menu__links a {
   display: block; padding: 10px 0; text-decoration: none;

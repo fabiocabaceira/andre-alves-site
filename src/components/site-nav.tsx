@@ -49,8 +49,8 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
     <>
       <nav ref={nav} className={`nav${abrir ? ' abrir' : ''}`} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
         <div className="nav__pilula">
-          <a ref={marca} href={r.home} className="nav__marca" aria-label={`${pessoa.nome}, ${t.nav.inicio}`}>
-            <Marca />
+          <a ref={marca} href={r.home} className="nav__marca">
+            <Marca titulo="" />
             <span className="nav__nome">
               {pessoa.nome}
               <span>{t.rodape.linha}</span>

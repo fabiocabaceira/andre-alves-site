@@ -6,7 +6,8 @@ export const euros = (v: number, lang: Lang) =>
   new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
 
 /** O cartão da montra: como as fichas penduradas na montra da agência (faixa VENDE no topo, moldura azul). */
-export function CartaoMontra({ imovel: i, lang }: { imovel: Imovel; lang: Lang }) {
+export function CartaoMontra({ imovel: i, lang, nivel = 'h3' }: { imovel: Imovel; lang: Lang; nivel?: 'h2' | 'h3' }) {
+  const H = nivel;
   const t = dicionarios[lang].imoveis;
   const faixa = i.estado === 'reservado' ? t.reservado : i.estado === 'vendido' ? t.vendido : lang === 'pt' ? 'VENDE' : 'FOR SALE';
   const titulo = i.titulo[lang];
@@ -21,7 +22,7 @@ export function CartaoMontra({ imovel: i, lang }: { imovel: Imovel; lang: Lang }
           <CasaIlustrada tipo={i.ilustracao} titulo={titulo} />
         </span>
         <span className="ficha-montra__corpo">
-          <h3 className="ficha-montra__titulo">{titulo}</h3>
+          <H className="ficha-montra__titulo">{titulo}</H>
           <span className="ficha-montra__local">{i.local}</span>
           <span className="ficha-montra__preco">{i.preco ? euros(i.preco, lang) : t.sobConsulta}</span>
           <span className="ficha-montra__meta">

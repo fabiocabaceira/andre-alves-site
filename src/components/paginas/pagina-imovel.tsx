@@ -42,10 +42,10 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
             <a href={r.home}>{d.nav.inicio}</a> / <a href={r.imoveis}>{d.nav.imoveis}</a> / <span aria-current="page">{i.ref}</span>
           </nav>
           {i.exemplo && <p className="ficha__aviso" role="note">{t.aviso}</p>}
-          <div className="ficha__grelha">
+          <section className="ficha__grelha" aria-label={titulo}>
             <div className="ficha__galeria">
               <div className="ficha__img">
-                <CasaIlustrada tipo={i.ilustracao} titulo={titulo} />
+                <CasaIlustrada tipo={i.ilustracao} titulo={titulo} prioridade />
                 {estado && <span className="ficha__estado">{estado}</span>}
               </div>
             </div>
@@ -76,7 +76,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
                 </div>
               )}
             </aside>
-          </div>
+          </section>
 
           <div className="ficha__corpo">
             <section aria-labelledby="carac-t">
@@ -99,8 +99,13 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
             </section>
             <section className="ficha__descricao">
               <p className="lead">{i.descricao[lang]}</p>
+              <div className="topo__acoes">
+                <a className="btn" href={waHref(d.wa.visita(titulo, i.ref))} target="_blank" rel="noopener" data-cta="ficha-descricao-visita">
+                  <IconeWhatsApp className="wa-ico" /> {t.visita}
+                </a>
+              </div>
               {zona && (
-                <p className="pequeno">
+                <p className="pequeno" style={{ marginTop: 18 }}>
                   <a className="link" href={r.zona(zona.slug)}>{lang === 'pt' ? `Mais sobre ${zona.nome}` : `More about ${zona.nome}`}</a>
                 </p>
               )}
