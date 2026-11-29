@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // duas raízes (PT e EN): a 404 do site inteiro vive em app/global-not-found.tsx
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

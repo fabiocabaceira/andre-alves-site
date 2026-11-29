@@ -45,7 +45,9 @@ export const fotos = {
   /** Quando houver vídeo do hero (horizontal, 7 a 8 s, sem texto), pôr aqui o caminho em /public. */
   heroVideo: '' as string,
   recorte: { foto: 'andre-recorte', alt: 'André Alves, consultor RE/MAX' },
-  sobre: { foto: 'andre-estudio', alt: 'André Alves em estúdio' },
+  // andre-estudio ainda traz a frase da arte no topo: não usar até chegar o original da sessão
+  sobre: { foto: 'andre-remax-letras', alt: 'André Alves junto às letras RE/MAX' },
+  montra: { foto: 'andre-montra', alt: 'André Alves à montra da agência' },
   trofeu: { foto: 'andre-trofeu', alt: 'André Alves com um troféu da RE/MAX Portugal' },
   goldenClub: { foto: 'golden-club-2026', alt: 'André Alves na gala Golden Club RE/MAX 2026' },
   outdoor: { foto: 'outdoor-proprietarios', alt: 'Outdoor do André Alves: especialista em proprietários' },
