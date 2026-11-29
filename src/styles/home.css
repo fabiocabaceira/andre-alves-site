@@ -16,7 +16,7 @@
    (a parede do estúdio é quase da cor do papel). A barra fixa leva «Avaliar»; o hero fica só com o link. */
 @media (max-width: 899px) {
   .hero { --topo-foto: calc(var(--nav-h) + 150px); padding-top: var(--topo-foto); }
-  .hero__foto { height: 112vw; max-height: calc(var(--u) * 60); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%); }
+  .hero__foto { height: 112vw; max-height: calc(var(--u) * 60); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 84%, transparent 100%); }
   /* mais perto dele: a foto quadrada a 150 % da largura, presa em baixo e ao centro dele */
   .hero__foto picture { position: absolute; bottom: 0; left: 50%; width: 150vw; height: 150vw; transform: translateX(-50%); }
   .hero__foto img { object-position: 52% 100%; }
@@ -281,6 +281,17 @@ html.sem-movimento .selo__anel { animation: none; }
 .ponto-anel { fill: none; stroke: var(--vermelho); stroke-width: 1.4; }
 .mapa__zona text { fill: var(--tinta); font: 600 14px/1 var(--f-texto), sans-serif; letter-spacing: 0.01em; paint-order: stroke; stroke: var(--papel); stroke-width: 5px; stroke-linejoin: round; }
 .mapa__zona:hover text, .mapa__zona[data-destaque] text { fill: var(--azul); }
+/* telemóvel (29/11, verificação): o mapa de 560 de largura cabe em ~390 px; sem isto os nomes ficavam a 9 px.
+   Escala própria: nomes a ~13 px reais, pontos maiores, rótulos do mar mais legíveis. */
+@media (max-width: 999px) {
+  .mapa__zona text { font-size: 19px; stroke-width: 6px; }
+  .rotulo-mar { font-size: 19px; }
+  .rotulo-mar--serra { font-size: 13px; }
+  .ponto { r: 7.5px; }
+  .ponto--casa { r: 9px; }
+  .casinha { r: 4.4px; }
+  .casinha--vendida { r: 5.6px; }
+}
 /* passar numa zona do índice acende-a no mapa */
 .zonas:has(.indice-zonas li:hover) .estrada, .zonas:has(.indice-zonas li:hover) .casinha:not(.casinha--vendida) { opacity: 0.18; }
 .zonas:has(li[data-zona="turquel"]:hover) [data-zona="turquel"].estrada { opacity: 1; stroke-width: 2; }

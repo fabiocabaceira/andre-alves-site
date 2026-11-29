@@ -14,7 +14,7 @@ export function Hero({ lang, ancora = '#avaliar' }: { lang: Lang; ancora?: strin
   const t = dicionarios[lang].hero;
   const r = rotas[lang];
   return (
-    <section className="hero" aria-labelledby="hero-t">
+    <section className="hero" aria-labelledby="hero-t" data-esconde-fixo-pc>
       <div className="hero__foto">
         <Foto nome={fotos.hero.foto} alt={fotos.hero.alt} sizes="(min-width: 900px) 60vw, 100vw" prioridade />
       </div>

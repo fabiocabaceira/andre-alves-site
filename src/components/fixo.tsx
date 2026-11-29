@@ -20,7 +20,10 @@ export function Fixo({ lang, visita }: Props) {
   const [esconder, setEsconder] = useState(false);
 
   useEffect(() => {
-    const alvos = Array.from(document.querySelectorAll('[data-esconde-fixo]'));
+    // No computador o hero já tem «Avaliar a minha casa» e a navbar «Avaliar casa»: a pílula só entra depois
+    // do hero (três botões iguais no primeiro ecrã era ruído). No telemóvel o hero não tem o botão, fica sempre.
+    const pc = matchMedia('(min-width: 900px)').matches;
+    const alvos = Array.from(document.querySelectorAll(pc ? '[data-esconde-fixo], [data-esconde-fixo-pc]' : '[data-esconde-fixo]'));
     if (!alvos.length || !('IntersectionObserver' in window)) return;
     const visiveis = new Set<Element>();
     const io = new IntersectionObserver(

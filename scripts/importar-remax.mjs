@@ -71,7 +71,7 @@ const slugar = (s) => semAcento(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
 const html2txt = (h) =>
   h.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d)>/gi, '\n').replace(/<li>/gi, '· ').replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-    .split('\n').map((l) => l.trim()).filter(Boolean);
+    .split('\n').map((l) => l.trim().replace(/^[–—-]\s*/, '').replace(/\s*[–—-]$/, '').trim()).filter(Boolean);
 /** Regra da casa: nada de traço nem barra a meio da frase. «A – B | C» passa a «A, B, C». */
 const limpa = (s) => {
   let t = s.replace(/\s+[|–—-]\s+/g, ', ').replace(/\s*\/\s+/g, ', ').replace(/,\s*,/g, ',').replace(/\s{2,}/g, ' ').trim();
