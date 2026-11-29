@@ -97,3 +97,4 @@ copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, 
 - Mapa v3: Portugal continental real (Natural Earth 1:10M, `research/ferramentas/gerar-mapa-portugal.mjs` gera `src/content/mapa-portugal.ts`) com a caixa Oeste e Leiria e o pormenor com as sete zonas legendadas. Sem leque de linhas nem pontos sem nome.
 - /imoveis: as zonas são etiquetas finas com o número de casas (régua de duas colunas no telemóvel).
 - Home: título do hero em duas linhas e mais abaixo; mais espaço até ao «quem sou».
+- v5 telemóvel (29/11): foto e botões do hero 32 px mais abaixo; prémios numa tabela fina (ano, ícone, prémio e patamar numa linha); zonas da home em régua de duas colunas e mapa mais baixo; cena VENDIDO num ecrã. Home a 390: 7834 px antes, 6751 px depois (`node scripts/medir-alturas.mjs 390`).

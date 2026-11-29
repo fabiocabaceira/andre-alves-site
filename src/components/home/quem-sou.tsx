@@ -80,6 +80,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
               <ul className="premio__nomes">
                 {p.nomes.map((n) => (
                   <li key={n}>
+                    <img className="premio__icone" src={`/premios/${marca(n).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" data-icone={marca(n).icone} />
                     <b>{n}</b>
                     <span>{marca(n).patamar[lang]}</span>
                   </li>
@@ -94,6 +95,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
             <span className="premio__ano">{proximoPremio}</span>
             <ul className="premio__nomes">
               <li>
+                <img className="premio__icone" src={`/premios/${marca(proximoPremio).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" data-icone="gold" />
                 <b>{t.sobre.proximo}</b>
                 <span>{marca(proximoPremio).patamar[lang]}</span>
               </li>

@@ -74,7 +74,7 @@
   .hero__titulo em { display: inline; }
   .hero__linha { display: none; }
   .hero__foto {
-    order: 2; position: relative; height: min(108vw, calc(var(--u) * 54)); margin-top: -34px; overflow: hidden;
+    order: 2; position: relative; height: min(108vw, calc(var(--u) * 54)); margin-top: -2px; overflow: hidden; /* v5: desce 32 px, a cabeça já não toca no título */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 66%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 66%, transparent 100%);
   }
@@ -194,20 +194,23 @@
   .premio--golden::after { border-top-color: var(--vermelho); background: linear-gradient(180deg, rgba(220, 28, 46, 0.08), rgba(220, 28, 46, 0)); }
   .premio--proximo::after { border-top: 1.5px dashed rgba(0, 61, 165, 0.45); background: none; }
 }
+.premio__icone { display: none; }
+/* telemóvel v5 (29/11): tabela fina, um prémio por linha (ícone, nome, patamar), o ano à esquerda. Cabe num ecrã. */
 @media (max-width: 899px) {
-  .premios__escada::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: var(--linha); }
-  .premio {
-    position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "ano marcas" "nomes nomes";
-    align-items: end; gap: 10px 16px; padding: 0 0 26px 30px;
-  }
-  .premio::before { content: ""; position: absolute; left: 0; top: 10px; width: 11px; height: 11px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 2px var(--azul); }
-  .premio--golden::before { box-shadow: inset 0 0 0 2px var(--vermelho); background: var(--vermelho); }
-  .premio--proximo::before { box-shadow: inset 0 0 0 1.5px rgba(0, 61, 165, 0.5); }
-  .premio__ano { grid-area: ano; }
-  .premio__marcas { grid-area: marcas; height: 40px; }
-  .premio__marcas img { flex-basis: 58px; }
-  .premio__nomes { grid-area: nomes; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); padding-bottom: 4px; border-bottom: 1px solid var(--linha); padding-bottom: 22px; }
-  .premio:last-child .premio__nomes { border-bottom: 0; }
+  .premios { margin-top: 64px; padding-bottom: calc(var(--fixo-h) + var(--sa-b)); }
+  .premios__cabeca { margin-bottom: 18px; }
+  .premios__escada { border-top: 1px solid var(--linha); }
+  .premio { display: grid; grid-template-columns: 58px 1fr; align-items: start; gap: 0 10px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .premio--golden .premio__ano { color: var(--vermelho); }
+  .premio__marcas { display: none; }
+  .premio__ano { font-size: 1.45rem; padding-top: 3px; }
+  .premio__nomes { gap: 2px; }
+  .premio__nomes li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; min-height: 30px; }
+  .premio__icone { display: block; width: 30px; height: 22px; object-fit: contain; }
+  .premio__nomes b { font-size: 0.9rem; }
+  .premio__nomes span { font-size: 0.76rem; margin: 0; text-align: right; white-space: nowrap; }
+  .premio--proximo { border-bottom: 0; }
+  .premio--proximo .premio__icone { opacity: 0.6; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -346,9 +349,18 @@
   stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--s) - 0.4) / 0.5, 1));
 }
 .selo-v__balao .selo-v__gomo--r { stroke: var(--vm); }
+/* telemóvel v5 (29/11): a cena cabe num ecrã. A palavra mais pequena com o selo ao lado, os passos numa lista curta. */
 @media (max-width: 899px) {
-  .palavra { font-size: min(19vw, 120px); }
-  .selo-v { position: relative; top: auto; right: auto; display: block; width: 118px; margin: 18px 0 0 auto; }
+  .cena { padding: 60px 0 52px; }
+  .palavra { font-size: min(15.5vw, 120px); margin-top: 14px; padding-right: 92px; }
+  .selo-v { top: 50%; right: 0; width: 84px; margin-top: -48px; }
+  .passos-v { margin-top: 30px; gap: 14px; }
+  .passos-v li { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; padding-top: 14px; }
+  .passos-v li::after { top: -3px; }
+  .passos-v__n { grid-row: 1 / span 2; padding-top: 6px; }
+  .passos-v__titulo { margin: 0 0 3px; font-size: 1.3rem; }
+  .passos-v p { font-size: 0.92rem; line-height: 1.45; }
+  .cena__cta { margin-top: 28px; }
 }
 /* os três passos, com uma linha que se desenha */
 .passos-v { list-style: none; margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; display: grid; gap: 30px; width: 100%; }
@@ -519,7 +531,7 @@ html.sem-movimento .selo__anel { animation: none; }
 /* telemóvel: o pormenor ocupa a largura toda e o país fica pequeno no mar, em cima à esquerda */
 @media (max-width: 999px) {
   .mapa2 { display: block; }
-  .mapa2__pais { position: absolute; left: 0; top: 0; width: 16% !important; z-index: 1; }
+  .mapa2__pais { position: absolute; left: max(var(--margem), var(--sa-l)); top: 0; width: 15% !important; z-index: 1; }
   .mapa2__pais .mapa2__cidade text, .mapa2__pais .mapa2__caixa-nome { display: none; }
   .mapa2__pais .mapa2__terra { stroke-width: 2; }
   .mapa2__regiao .mapa2__mar { display: none; }
@@ -553,6 +565,15 @@ html.sem-movimento .selo__anel { animation: none; }
   .zonas__mapa { order: 1; margin-top: 10px; }
   .indice-zonas, .zonas__indice > .pequeno { order: 2; }
   .indice-zonas { margin-top: 6px; }
+  /* v5: régua de duas colunas curtas, sem a lista de lugares; o mapa mais baixo */
+  .indice-zonas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; border-top: 0; }
+  .indice-zonas a { grid-template-columns: 1fr; gap: 1px; padding: 9px 0; }
+  .indice-zonas a:hover { padding-left: 0; }
+  .indice-zonas li { border-top: 1px solid var(--linha); border-bottom: 0; }
+  .indice-zonas__nome { font-size: 1.12rem; }
+  .indice-zonas__n { font-size: 0.78rem; }
+  .indice-zonas__locais { display: none; }
+  .zonas .mapa2__regiao { height: 236px; }
 }
 
 /* ---------- /imoveis: «Não encontrou a casa certa?» com as zonas em etiquetas finas (v4, 29/11/2026) ----------
@@ -576,6 +597,6 @@ html.sem-movimento .selo__anel { animation: none; }
   .procura__rotulo, .regua-zonas { order: 2; }
   .procura__rotulo { margin: 28px 0 4px; }
   .regua-zonas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-  .regua-zonas a { display: grid; gap: 3px; padding: 13px 0; border: 0; border-top: 1px solid var(--linha); border-radius: 0; background: none; }
-  .regua-zonas__nome { font-family: var(--f-display), serif; font-size: 1.2rem; font-weight: 500; line-height: 1.1; }
+  .regua-zonas a { display: grid; gap: 1px; padding: 9px 0; border: 0; border-top: 1px solid var(--linha); border-radius: 0; background: none; }
+  .regua-zonas__nome { font-family: var(--f-display), serif; font-size: 1.12rem; font-weight: 500; line-height: 1.1; }
 }
