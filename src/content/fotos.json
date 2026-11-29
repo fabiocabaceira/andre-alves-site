@@ -17,6 +17,15 @@
     "proporcao": 0.8,
     "alfa": false
   },
+  "andre-premiado": {
+    "larguras": [
+      480,
+      640,
+      791
+    ],
+    "proporcao": 1.1204,
+    "alfa": true
+  },
   "andre-recorte": {
     "larguras": [
       400,

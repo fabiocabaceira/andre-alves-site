@@ -27,6 +27,8 @@ const LISTA = {
   // (research/ferramentas/limpar-hero.mjs, sem IA). Quadrada: o computador corta à direita, o telemóvel ao centro.
   'hero-estudio': { src: 'fotos/editadas/hero-estudio-quadrada.jpg', larguras: [640, 960, 1440] },
   'hero-andre': { src: 'fotos/originais/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1.jpg', larguras: [640, 960, 1440] },
+  // quem sou v3 (29/11/2026): fato azul do post DMSVKq1CAXG, recortado no Mac e limpo com research/ferramentas/refinar-recorte.py
+  'andre-premiado': { src: 'fotos/recortes/141_premiado-limpo.png', larguras: [480, 640, 791], alfa: true },
   'andre-recorte': { src: 'fotos/recortes/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1.png', larguras: [400, 600, 803], alfa: true },
   'andre-estudio': { src: 'fotos/originais/007_estudio-sentado-fato-claro_De73nuZCB8_.jpg', larguras: [640, 960, 1440], corte: { top: 0.16, height: 0.84 } },
   'andre-trofeu': { src: 'fotos/originais/068_premio-trofeu-evento-remax_DWU2mTjjOeJ.jpg', larguras: [640, 960, 1440] },

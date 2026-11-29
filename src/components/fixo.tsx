@@ -7,36 +7,41 @@ import { waHref } from '@/lib/origem';
 
 type Props = {
   lang: Lang;
-  /** na ficha do imóvel a barra muda para «Marcar visita» + «Ligar» */
+  /** na ficha do imóvel a pílula muda para «Ligar» + «Marcar visita» */
   visita?: { texto: string };
 };
 
 /**
- * Contacto fixo (regra cta-fixo, 27/10/2026): barra ao alcance do polegar no telemóvel, pílula à direita no
- * computador. Esconde-se quando o formulário ([data-esconde-fixo]) está à vista. Sem rootMargin negativo.
+ * Contacto fixo v3 (29/11/2026, «os botões fixos estão muito maus»): uma pílula pequena e centrada em vez de uma
+ * barra de margem a margem. Redondo do WhatsApp + um só botão principal. Acima da área segura de baixo do iPhone.
+ * Sai da frente sempre que há botões iguais à vista ([data-esconde-fixo]: hero, formulário, ficha, rodapé), por isso
+ * nunca há dois botões iguais no ecrã e nunca tapa o fim da página. Sem rootMargin negativo.
  */
 export function Fixo({ lang, visita }: Props) {
   const t = dicionarios[lang];
-  const [esconder, setEsconder] = useState(false);
+  const [esconder, setEsconder] = useState(true);
 
   useEffect(() => {
-    // No computador o hero já tem «Avaliar a minha casa» e a navbar «Avaliar casa»: a pílula só entra depois
-    // do hero (três botões iguais no primeiro ecrã era ruído). No telemóvel o hero não tem o botão, fica sempre.
-    const pc = matchMedia('(min-width: 900px)').matches;
-    const alvos = Array.from(document.querySelectorAll(pc ? '[data-esconde-fixo], [data-esconde-fixo-pc]' : '[data-esconde-fixo]'));
-    if (!alvos.length || !('IntersectionObserver' in window)) return;
+    const alvos = Array.from(document.querySelectorAll('[data-esconde-fixo]'));
+    if (!('IntersectionObserver' in window)) {
+      setEsconder(false);
+      return;
+    }
     const visiveis = new Set<Element>();
+    let primeira = true;
     const io = new IntersectionObserver(
       (ents) => {
         for (const e of ents) {
           if (e.intersectionRatio >= 0.15) visiveis.add(e.target);
           else visiveis.delete(e.target);
         }
+        primeira = false;
         setEsconder(visiveis.size > 0);
       },
       { threshold: [0, 0.15, 0.3] },
     );
     alvos.forEach((a) => io.observe(a));
+    if (!alvos.length && primeira) setEsconder(false);
     return () => io.disconnect();
   }, []);
 
@@ -44,8 +49,8 @@ export function Fixo({ lang, visita }: Props) {
     <aside className="fixo" data-escondido={esconder} aria-label={lang === 'pt' ? 'Contacto' : 'Contact'}>
       {visita ? (
         <>
-          <a className="btn btn--branco" href={`tel:${pessoa.telefoneE164}`} data-cta="fixo-ligar" style={{ boxShadow: 'inset 0 0 0 1.5px var(--linha)' }}>
-            <IconeTelefone /> {t.fixo.ligar}
+          <a className="fixo__wa" href={`tel:${pessoa.telefoneE164}`} data-cta="fixo-ligar" aria-label={`${t.fixo.ligar} ${pessoa.telefone}`}>
+            <IconeTelefone />
           </a>
           <a className="btn" href={waHref(visita.texto)} target="_blank" rel="noopener" data-cta="fixo-visita">
             <IconeWhatsApp /> {t.fixo.visita}
@@ -53,8 +58,8 @@ export function Fixo({ lang, visita }: Props) {
         </>
       ) : (
         <>
-          <a className="btn btn--branco" href={waHref(t.wa.geral)} target="_blank" rel="noopener" data-cta="fixo-whatsapp" style={{ boxShadow: 'inset 0 0 0 1.5px var(--linha)' }}>
-            <IconeWhatsApp className="wa-ico" /> {t.fixo.whatsapp}
+          <a className="fixo__wa" href={waHref(t.wa.geral)} target="_blank" rel="noopener" data-cta="fixo-whatsapp" aria-label="WhatsApp">
+            <IconeWhatsApp />
           </a>
           <a className="btn" href={`${rotas[lang].vender}#avaliar`} data-cta="fixo-avaliar">
             {t.fixo.avaliar}

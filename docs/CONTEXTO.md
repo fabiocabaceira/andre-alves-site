@@ -79,3 +79,14 @@ Os imóveis são a carteira real do remax.pt (ver v2).
 
 `NOINDEX=0 SITE_URL=https://<domínio> npm run build`, `npm run og` se mudarem os cartões (e subir `OG_VERSAO`),
 copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, confirmar o og:image com curl.
+
+## v3 (29/11/2026, críticas das 5h)
+
+- Hero: a mesma foto (025). O degradé para a secção seguinte é mais suave: o papel é o mesmo em todas as secções claras e a foto desvanece por máscara. No telemóvel a ordem é título, foto e botões, todos no fluxo, por isso «Ver as 19 casas» já não fica cortado.
+- Área segura: `viewport-fit=cover` e as variáveis `--sa-*`. A navbar, o menu, o botão fixo e o rodapé respeitam a Dynamic Island e a barra de casa.
+- Quem sou: nova foto recortada (post DMSVKq1CAXG, fato azul com pin RE/MAX), sem auréola, verificada a 300%. Os números estão numa régua elegante. A escada de prémios usa os símbolos verdadeiros vetorizados dos posts dele. O Balão de Prata e o Gold foram desenhados por nós (`oficial:false`).
+- Cena VENDIDO: motion graphics de tipografia presos ao scroll sem prender a página. VENDE é riscado e passa a VENDIDO, com traço e selo.
+- Formulário compacto: chips em grelha e a nota escondida em «+».
+- Landing sem lista de imóveis: só o número grande e os botões para /imoveis/. Os cartões novos estão na página de imóveis.
+- Rodapé curto e botão fixo discreto em pílula, escondido no hero, no formulário e no rodapé.
+- Capturas: `node scripts/capturas-v3.mjs <pasta> / /imoveis/ [--ecras]`, com área segura simulada.

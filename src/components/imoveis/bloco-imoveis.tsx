@@ -1,17 +1,13 @@
-import { CartaoMontra } from './cartao-montra';
 import { Mapa } from './mapa';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
-import { aVenda, destaquesHome, lido, vendidos } from '@/content/imoveis';
+import { aVenda, lido, vendidos } from '@/content/imoveis';
 import { zonas } from '@/content/site';
 import { waHref } from '@/lib/origem';
 
 /**
- * Imóveis v2: a carteira REAL (remax.pt) e, logo a seguir, onde ele vende. Duas perguntas, duas partes:
- *  1. «O que tem à venda?»: seis casas com foto, e o botão para as outras todas.
- *  2. «Vende na minha zona?»: o mapa sem moldura à esquerda e um índice das zonas à direita, por ordem do
- *     número de casas à venda, com as localidades onde ele já trabalhou. Passar numa zona acende-a no mapa.
- * Telemóvel (estrutura própria): as casas numa tira que se arrasta com a seguinte meio à vista; o mapa de
- * margem a margem e o índice por baixo, em linhas que se tocam.
+ * Imóveis na home v3 (29/11/2026, «não tem de haver os imóveis na landing, e sim botões para a página de imóveis»):
+ * nada de montra aqui. Um bloco de tipografia com o número de casas à venda, o que são, e dois botões (ver as casas,
+ * dizer o que procura). Logo a seguir, onde ele vende: o mapa sem moldura e o índice das zonas com as contagens.
  */
 export function BlocoImoveis({ lang }: { lang: Lang }) {
   const t = dicionarios[lang];
@@ -20,32 +16,29 @@ export function BlocoImoveis({ lang }: { lang: Lang }) {
     .map((z) => ({ ...z, n: aVenda.filter((i) => i.zona === z.slug).length, v: vendidos.filter((i) => i.zona === z.slug).length }))
     .sort((a, b) => b.n - a.n || Number(!!b.principal) - Number(!!a.principal));
   const data = new Date(lido).toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'long' });
+  const m = aVenda.filter((i) => i.tipo === 'moradia').length;
+  const ap = aVenda.filter((i) => i.tipo === 'apartamento').length;
   return (
     <section className="bloco-imoveis" id="imoveis" aria-labelledby="imoveis-t">
       <div className="contentor">
-        <div className="cabeca-seccao">
-          <div>
+        <div className="casas-cta">
+          <p className="casas-cta__n" aria-hidden="true">{aVenda.length}</p>
+          <div className="casas-cta__texto">
             <p className="rotulo">
               <span className="riscos"><i /></span>
               {t.imoveis.rotulo(aVenda.length)}
             </p>
             <h2 id="imoveis-t" className="t2">{t.imoveis.titulo}</h2>
+            <p className="casas-cta__tipos">{t.imoveis.tipos(m, ap, aVenda.length - m - ap)}</p>
+            <p className="lead">{t.imoveis.linhaHome}</p>
+            <div className="casas-cta__acoes">
+              <a className="btn" href={r.imoveis} data-cta="home-ver-imoveis">{t.imoveis.verTodos(aVenda.length)}</a>
+              <a className="btn btn--linha" href={waHref(t.wa.procura)} target="_blank" rel="noopener" data-cta="imoveis-procura">
+                {t.imoveis.procura}
+              </a>
+            </div>
+            <p className="pequeno casas-cta__fonte">{t.imoveis.fonte(data)}</p>
           </div>
-          <p className="lead">{t.imoveis.linha}</p>
-        </div>
-      </div>
-      <ul className="tira-imoveis">
-        {destaquesHome.map((i) => (
-          <CartaoMontra key={i.slug} imovel={i} lang={lang} />
-        ))}
-      </ul>
-      <div className="contentor">
-        <div className="acoes-seccao">
-          <a className="btn" href={r.imoveis}>{t.imoveis.verTodos(aVenda.length)}</a>
-          <a className="link" href={waHref(t.wa.procura)} target="_blank" rel="noopener" data-cta="imoveis-procura">
-            {t.imoveis.procura}
-          </a>
-          <span className="pequeno acoes-seccao__fonte">{t.imoveis.fonte(data)}</span>
         </div>
 
         <div className="zonas" id="zonas">

@@ -44,7 +44,8 @@ export const fotos = {
   hero: { foto: 'hero-estudio', focoTelemovel: '52% 100%', focoComputador: '46% 100%', alt: 'André Alves, consultor RE/MAX, sentado num sofá branco em estúdio' },
   /** Quando houver vídeo do hero (horizontal, 7 a 8 s, sem texto), pôr aqui o caminho em /public. */
   heroVideo: '' as string,
-  recorte: { foto: 'andre-recorte', alt: 'André Alves, consultor RE/MAX' },
+  // v3: o retrato do fato azul (post DMSVKq1CAXG), recorte limpo sem auréola. O antigo (andre-recorte) fica de reserva.
+  recorte: { foto: 'andre-premiado', alt: 'André Alves, consultor RE/MAX, de fato azul com o pin do balão RE/MAX' },
   // andre-estudio ainda traz a frase da arte no topo: não usar até chegar o original da sessão
   sobre: { foto: 'andre-remax-letras', alt: 'André Alves junto às letras RE/MAX' },
   montra: { foto: 'andre-montra', alt: 'André Alves à montra da agência' },
@@ -65,6 +66,22 @@ export const premios: { ano: number; nomes: string[]; fonte: string }[] = [
 ];
 /** O degrau seguinte, nas palavras dele (IG DZVKlZuiXjg, 08/06/2026). */
 export const proximoPremio = 'Gold';
+
+/**
+ * Símbolo e patamar de cada prémio (v3, 29/11/2026). Os símbolos são os VERDADEIROS da RE/MAX Portugal, tirados das
+ * artes dele no Instagram e vetorizados (research/ferramentas/icones-premios.py): Estrela, Presidente e Executive
+ * (DZVKlZuiXjg), 100% (Da54cYLi3zP), Golden Club (DMSVKq1CAXG). O Balão de Prata não aparece em nenhuma arte: é um
+ * desenho nosso no mesmo traço (balao.svg), sem fingir ser o símbolo oficial. Patamares: remax.pt e as legendas dele.
+ */
+export const marcasPremios: Record<string, { icone: string; oficial: boolean; patamar: { pt: string; en: string } }> = {
+  Estrela: { icone: 'estrela', oficial: true, patamar: { pt: '+35 mil €', en: '€35k+' } },
+  Presidente: { icone: 'presidente', oficial: true, patamar: { pt: '+50 mil €', en: '€50k+' } },
+  Executive: { icone: 'executive', oficial: true, patamar: { pt: '+75 mil €', en: '€75k+' } },
+  '100%': { icone: 'cem', oficial: true, patamar: { pt: '+100 mil €', en: '€100k+' } },
+  'Balão de Prata': { icone: 'balao', oficial: false, patamar: { pt: '+250 mil € na carreira', en: '€250k+ career' } },
+  'Golden Club': { icone: 'golden', oficial: true, patamar: { pt: '+40 mil € em 3 meses', en: '€40k+ in 3 months' } },
+  Gold: { icone: 'gold', oficial: false, patamar: { pt: '+175 mil €', en: '€175k+' } },
+};
 
 /** Números publicados por ele. Cada um com fonte; confirmar com o André quais quer à vista. */
 export const numeros = [

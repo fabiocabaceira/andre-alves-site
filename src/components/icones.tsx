@@ -38,3 +38,52 @@ export const IconePlay = ({ className }: P) => (
     <path d="M0 0v14l12-7z" />
   </svg>
 );
+
+/* v3 (29/11/2026, «ícones melhores e coerentes»): a família de linha, grelha de 24, traço 1,5, pontas redondas.
+   As marcas (WhatsApp, TikTok) ficam cheias porque são logótipos; tudo o resto é desta família. */
+const Linha = ({ className, children }: P & { children: React.ReactNode }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    {children}
+  </svg>
+);
+
+export const IconeQuarto = ({ className }: P) => (
+  <Linha className={className}>
+    <path d="M3 18.5V7M3 14h18v4.5M21 14v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5" />
+    <circle cx="7" cy="11.2" r="1.8" />
+  </Linha>
+);
+
+export const IconeBanho = ({ className }: P) => (
+  <Linha className={className}>
+    <path d="M3.5 12h17v1.5a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5V12ZM6 12V6.2A2.2 2.2 0 0 1 8.2 4c1.1 0 2 .8 2.2 1.9M7.5 18.5 6.5 20M16.5 18.5l1 1.5" />
+  </Linha>
+);
+
+export const IconeArea = ({ className }: P) => (
+  <Linha className={className}>
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    <path d="M9 9h6v6H9z" opacity=".55" />
+  </Linha>
+);
+
+export const IconeFotos = ({ className }: P) => (
+  <Linha className={className}>
+    <rect x="3" y="6" width="18" height="13" rx="2.5" />
+    <path d="M8.5 6 10 4h4l1.5 2" />
+    <circle cx="12" cy="12.5" r="3.3" />
+  </Linha>
+);
+
+export const IconeSeta = ({ className }: P) => (
+  <Linha className={className}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Linha>
+);
+
+export const IconeLocal = ({ className }: P) => (
+  <Linha className={className}>
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+    <circle cx="12" cy="10" r="2.3" />
+  </Linha>
+);

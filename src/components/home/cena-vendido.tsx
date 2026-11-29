@@ -1,183 +1,151 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { dicionarios, type Lang } from '@/content/i18n';
-import { numeros } from '@/content/site';
 
 /**
- * Cena v2 (29/11/2026): «Troque o vende por VENDIDO» (o slogan dele de 2023) num quadro de letras que viram,
- * como os das estações. A v1 (casa desenhada + fita) foi chamada «mesmo feia».
+ * Cena VENDIDO v3 (29/11/2026). O lema dele, «Troque o vende por VENDIDO!», em motion graphics de tipografia,
+ * como um genérico de After Effects, SEM prender o scroll (a v2 prendia a página e tinha placas a parecer cartas).
  *
- * Presa ao scroll, três passos, tudo anda COM o scroll (rAF, só transform e opacidade):
- *   01 Analiso: as placas vazias viram uma a uma e escrevem VENDE (a casa entra no mercado, bem pensada);
- *   02 Promovo: a palavra ganha palco, as placas sobem um pouco e os três riscos do balão crescem por baixo;
- *   03 Vendo:   o E vira I e as duas placas vazias viram D e O: VENDIDO. As placas ficam vermelhas (o único
- *               sítio grande de vermelho no site) e o «vende» do título fica riscado.
- * Movimento reduzido: sem palco preso, VENDIDO já escrito a vermelho e os passos em lista.
+ * Cada peça tem o seu progresso (--p, de 0 a 1) medido pela posição dela no ecrã enquanto a página corre:
+ *   VENDE entra letra a letra; um risco vermelho atravessa o fim da palavra; essas letras caem e as novas sobem
+ *   (VEND + IDO = VENDIDO, a vermelho); um traço sublinha a palavra; e um selo redondo desenha-se e roda até assentar,
+ *   com um balão de linhas no centro. Os três passos (analiso, promovo, vendo) entram com uma linha que se desenha.
+ * Só transform, opacidade e stroke-dashoffset. Sem JavaScript, ou com movimento reduzido, fica tudo no estado final.
  */
-const ESPACO = ' ';
-
-function placas(de: string, para: string) {
-  const n = Math.max(de.length, para.length);
-  return Array.from({ length: n }, (_, i) => ({ a: de[i] ?? ESPACO, b: para[i] ?? ESPACO }));
+function partir(de: string, para: string) {
+  let k = 0;
+  while (k < de.length && k < para.length && de[k] === para[k]) k++;
+  return { prefixo: de.slice(0, k), sai: de.slice(k), entra: para.slice(k) };
 }
 
 export function CenaVendido({ lang, ancora = '#avaliar' }: { lang: Lang; ancora?: string }) {
   const t = dicionarios[lang].cena;
   const sec = useRef<HTMLElement>(null);
-  const [estatica, setEstatica] = useState(false);
-  const lista = placas(t.de, t.para);
-  const facto = numeros[1];
+  const { prefixo, sai, entra } = partir(t.de, t.para);
+  const anel = `${t.selo} · ANDRÉ ALVES · RE/MAX · ${t.selo} · ANDRÉ ALVES · RE/MAX · `;
 
   useEffect(() => {
     const el = sec.current;
     if (!el) return;
-    const mq = matchMedia('(prefers-reduced-motion: reduce)');
-    const tiles = Array.from(el.querySelectorAll<HTMLElement>('.placa'));
-    let raf = 0;
-    let ativo = false;
+    const parado = () =>
+      matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('sem-movimento');
+    if (parado()) return;
+    const pecas = Array.from(el.querySelectorAll<HTMLElement>('[data-mg]'));
     const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-    const suave = (x: number) => x * x * (3 - 2 * x);
-    const N = tiles.length;
-    // placas que mudam no passo 3 (onde a letra de VENDE é diferente da de VENDIDO)
-    const mudam = lista.map((p, i) => (p.a !== p.b ? i : -1)).filter((i) => i >= 0);
-
+    let raf = 0;
     const desenhar = () => {
       raf = 0;
-      const r = el.getBoundingClientRect();
-      const curso = r.height - innerHeight;
-      const p = curso > 0 ? clamp(-r.top / curso) : 1;
-      const s2 = suave(clamp((p - 0.36) / 0.22));
-      const s3 = clamp((p - 0.64) / 0.24);
-      const verm = suave(clamp((p - 0.86) / 0.1));
-      tiles.forEach((tile, i) => {
-        const inicio = 0.04 + (i / N) * 0.2; // passo 1: uma a uma
-        const f1 = lista[i].a === ESPACO ? 0 : suave(clamp((p - inicio) / 0.09));
-        const k = mudam.indexOf(i);
-        const f3 = k < 0 ? 0 : suave(clamp((s3 - k * 0.22) / 0.34));
-        const ang = 180 * f1 + 180 * f3;
-        tile.style.setProperty('--ang', `${ang.toFixed(2)}deg`);
-        // a face da frente volta a ver-se depois dos 180 graus: aí mostra a letra final
-        const frente = ang > 180 ? lista[i].b : ESPACO;
-        if (tile.dataset.f !== frente) {
-          tile.dataset.f = frente;
-          (tile.querySelector('.placa__frente span') as HTMLElement).textContent = frente;
-        }
-        tile.style.setProperty('--verm', clamp(verm * 1.6 - i * 0.08).toFixed(3));
-      });
-      const st = el.style;
-      st.setProperty('--s2', s2.toFixed(4));
-      st.setProperty('--risco', suave(clamp((p - 0.8) / 0.12)).toFixed(4));
-      st.setProperty('--facto', suave(clamp((p - 0.9) / 0.08)).toFixed(4));
-      const seg = Math.min(p * 3, 2.9999);
-      const i = Math.floor(seg);
-      st.setProperty('--fita', (i >= 2 ? 2 : i + suave(clamp((seg - i - 0.8) / 0.2))).toFixed(4));
-      st.setProperty('--b1', clamp(p / 0.33).toFixed(3));
-      st.setProperty('--b2', clamp((p - 0.33) / 0.33).toFixed(3));
-      st.setProperty('--b3', clamp((p - 0.66) / 0.3).toFixed(3));
-    };
-    const pedir = () => {
-      if (ativo && !raf) raf = requestAnimationFrame(desenhar);
-    };
-    const io = new IntersectionObserver(
-      ([e]) => {
-        ativo = e.isIntersecting;
-        if (ativo) pedir();
-      },
-      { threshold: 0 },
-    );
-    const aplicar = () => {
-      const parado = mq.matches || document.documentElement.classList.contains('sem-movimento');
-      setEstatica(parado);
-      if (parado) {
-        ativo = false;
-        io.disconnect();
-        removeEventListener('scroll', pedir);
-        ['--s2', '--risco', '--facto', '--fita', '--b1', '--b2', '--b3'].forEach((v) => el.style.removeProperty(v));
-        tiles.forEach((tile, i) => {
-          tile.style.removeProperty('--ang');
-          tile.style.removeProperty('--verm');
-          tile.dataset.f = lista[i].b;
-          (tile.querySelector('.placa__frente span') as HTMLElement).textContent = lista[i].b;
-        });
-      } else {
-        io.observe(el);
-        addEventListener('scroll', pedir, { passive: true });
-        addEventListener('resize', pedir);
-        ativo = true;
-        desenhar();
+      const vh = innerHeight;
+      for (const p of pecas) {
+        const a = Number(p.dataset.ini || 0.92);
+        const b = Number(p.dataset.fim || 0.4);
+        const top = p.getBoundingClientRect().top;
+        p.style.setProperty('--p', clamp((vh * a - top) / (vh * (a - b))).toFixed(4));
       }
     };
-    aplicar();
-    mq.addEventListener('change', aplicar);
-    addEventListener('aa-movimento', aplicar);
+    const pedir = () => {
+      if (!raf) raf = requestAnimationFrame(desenhar);
+    };
+    let ligado = false;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !ligado) {
+        ligado = true;
+        addEventListener('scroll', pedir, { passive: true });
+        addEventListener('resize', pedir);
+        pedir();
+      } else if (!e.isIntersecting && ligado) {
+        ligado = false;
+        removeEventListener('scroll', pedir);
+        removeEventListener('resize', pedir);
+        desenhar(); // fica no estado certo de quem sai por cima (1) ou por baixo (0)
+      }
+    });
+    desenhar();
+    el.classList.add('cena--viva');
+    io.observe(el);
     return () => {
       io.disconnect();
-      cancelAnimationFrame(raf);
       removeEventListener('scroll', pedir);
       removeEventListener('resize', pedir);
-      removeEventListener('aa-movimento', aplicar);
-      mq.removeEventListener('change', aplicar);
+      cancelAnimationFrame(raf);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
+  }, []);
+
+  const letras = (s: string, base: number) =>
+    Array.from(s).map((c, i) => (
+      <span key={i} className="mg-l" style={{ '--i': base + i } as React.CSSProperties}>
+        {c}
+      </span>
+    ));
 
   return (
-    <section ref={sec} className={`cena${estatica ? ' estatica' : ''}`} id="vender" aria-labelledby="cena-t">
-      <div className="cena__palco">
-        <div className="contentor cena__grelha">
-          <h2 id="cena-t" className="t2 cena__titulo">
-            {t.t1} <span className="riscada">{t.risco}</span> {t.t2} <em>{t.t3}</em>
-          </h2>
+    <section ref={sec} className="cena" id="cena-vender" aria-labelledby="cena-t">
+      <span className="cena__luz" aria-hidden="true" />
+      <div className="contentor cena__grelha">
+        <p className="rotulo rotulo--claro">
+          <span className="riscos"><i /></span>
+          {t.rotulo}
+        </p>
+        <h2 id="cena-t" className="cena__frase" data-mg data-ini="0.9" data-fim="0.45">
+          {t.t1}{' '}
+          <span className="cena__riscada">
+            {t.risco}
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 12 C 30 8, 60 14, 98 9" pathLength={1} />
+            </svg>
+          </span>{' '}
+          {t.t2} <em>{t.t3}</em>
+        </h2>
 
-          <div className="quadro" role="img" aria-label={t.para}>
-            <div className="quadro__placas">
-              {lista.map((p, i) => (
-                <span className="placa" key={i} data-f={p.b}>
-                  <span className="placa__lamina">
-                    <span className="placa__face placa__frente">
-                      <span>{p.b}</span>
-                    </span>
-                    <span className="placa__face placa__verso">
-                      {/* as placas vazias de VENDE só viram uma vez (no passo 3): o verso já é a letra final */}
-                      <span>{p.a === ESPACO ? p.b : p.a}</span>
-                    </span>
-                  </span>
-                </span>
-              ))}
-            </div>
-            <span className="quadro__riscos" aria-hidden="true">
-              <i />
-              <i />
-              <i />
+        <div className="palavra" data-mg data-ini="0.95" data-fim="0.3" aria-hidden="true">
+          <span className="palavra__linha">
+            <span className="palavra__prefixo">{letras(prefixo, 0)}</span>
+            <span className="palavra__troca">
+              <span className="palavra__sai">{letras(sai, prefixo.length)}</span>
+              <span className="palavra__entra">{letras(entra, 0)}</span>
+              <svg className="palavra__risco" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M-4 13 C 25 7, 60 15, 104 8" pathLength={1} />
+              </svg>
             </span>
-            <p className="quadro__facto">
-              {lang === 'pt' ? `${facto.quando.pt}: ` : `${facto.quando.en}: `}
-              <strong>{facto.valor}</strong> {lang === 'pt' ? facto.pt : facto.en}.
-            </p>
-          </div>
-
-          <div className="cena__passos">
-            <div className="passos">
-              <ol className="passos__fita">
-                {t.passos.map((p) => (
-                  <li className="passo" key={p.n}>
-                    <span className="passo__n" aria-hidden="true">{p.n}</span>
-                    <h3 className="passo__titulo">{p.titulo}</h3>
-                    <p className="passo__texto">{p.texto}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="cena__barra" aria-hidden="true">
-              <i style={{ '--b': 'var(--b1, 1)' } as React.CSSProperties} />
-              <i style={{ '--b': 'var(--b2, 1)' } as React.CSSProperties} />
-              <i style={{ '--b': 'var(--b3, 1)' } as React.CSSProperties} />
-            </div>
-            <a className="btn btn--branco cena__cta" href={ancora} data-cta="cena-vender">
-              {t.cta}
-            </a>
-          </div>
+          </span>
+          <svg className="palavra__traco" viewBox="0 0 600 40" preserveAspectRatio="none">
+            <path d="M6 26 C 140 8, 330 34, 594 14" pathLength={1} />
+          </svg>
+          <span className="selo-v">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <path id="selo-v-c" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
+              </defs>
+              <circle className="selo-v__aro" cx="100" cy="100" r="96" pathLength={1} />
+              <circle className="selo-v__aro selo-v__aro--dentro" cx="100" cy="100" r="58" pathLength={1} />
+              <g className="selo-v__texto">
+                <text>
+                  <textPath href="#selo-v-c" textLength="458">{anel}</textPath>
+                </text>
+              </g>
+              <g className="selo-v__balao">
+                <path d="M100 66c17 0 25 12 24 25-1 12-14 21-19 27h-10c-5-6-18-15-19-27-1-13 7-25 24-25z" pathLength={1} />
+                <path className="selo-v__gomo" d="M100 67c-6 12-7 34-3 51" pathLength={1} />
+                <path className="selo-v__gomo selo-v__gomo--r" d="M100 67c6 12 7 34 3 51" pathLength={1} />
+                <path d="M95 118h10v9H95z" pathLength={1} />
+              </g>
+            </svg>
+          </span>
         </div>
+        <p className="so-leitor">{t.para}</p>
+
+        <ol className="passos-v">
+          {t.passos.map((p, i) => (
+            <li key={p.n} data-mg data-ini="0.98" data-fim="0.62" style={{ '--k': i } as React.CSSProperties}>
+              <span className="passos-v__n">{p.n}</span>
+              <h3 className="passos-v__titulo">{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <a className="btn btn--branco cena__cta" href={ancora} data-cta="cena-vender">
+          {t.cta}
+        </a>
       </div>
     </section>
   );

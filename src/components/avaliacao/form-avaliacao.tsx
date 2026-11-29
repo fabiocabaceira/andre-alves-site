@@ -108,10 +108,10 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
     } catch {}
   };
 
-  const chips = (nome: Campo, opcoes: string[], legenda: string, aoMudar?: (v: string) => void) => (
-    <fieldset className="grupo" aria-invalid={erros[nome] ? true : undefined} aria-describedby={`erro-${nome}`}>
+  const chips = (nome: Campo, opcoes: string[], legenda: string, aoMudar?: (v: string) => void, colunas = 4) => (
+    <fieldset className="grupo" style={{ '--cols': colunas } as React.CSSProperties} aria-invalid={erros[nome] ? true : undefined} aria-describedby={`erro-${nome}`}>
       <legend>{legenda}</legend>
-      <div className="chips">
+      <div className="chips" data-n={opcoes.length} data-curtas={opcoes.every((o) => o.length <= 8) ? '' : undefined}>
         {opcoes.map((o) => (
           <label className="chip" key={o}>
             <input
@@ -162,7 +162,7 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
   }
 
   return (
-    <form ref={raiz} onSubmit={enviar} noValidate aria-labelledby="avaliar-t">
+    <form ref={raiz} className="form-av" onSubmit={enviar} noValidate aria-labelledby="avaliar-t">
       <ol className="form-passos">
         {t.passos.map((p, i) => (
           <li key={p} aria-current={i === passo ? 'step' : undefined} data-feito={i < passo}>
@@ -172,6 +172,8 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
       </ol>
       <p className="so-leitor" role="status">{`${t.passoDe} ${passo + 1} ${t.de} 3: ${t.passos[passo]}`}</p>
 
+      {/* v3 (29/11/2026, «demasiado comprido em altura»): opções em grelha segmentada, duas perguntas curtas por linha
+          no computador, e a visita e a nota passam para o último passo (a nota só abre se a pessoa quiser). */}
       <div hidden={passo !== 0} className="form-corpo" data-passo="0">
         {chips('tipo', t.tipos, t.tipo, setTipo)}
         <div className="form-corpo form-corpo--2">
@@ -191,9 +193,8 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
       </div>
 
       <div hidden={passo !== 1} className="form-corpo" data-passo="1">
-        {chips('prazo', t.prazos, t.prazo)}
-        {chips('estado', t.estados, t.estado)}
-        {chips('visita', t.visitas, t.visita)}
+        {chips('prazo', t.prazos, t.prazo, undefined, 2)}
+        {chips('estado', t.estados, t.estado, undefined, 3)}
       </div>
 
       <div hidden={passo !== 2} className="form-corpo" data-passo="2">
@@ -209,10 +210,14 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
             <p className="erro" id="erro-telefone" role="alert">{erros.telefone || ''}</p>
           </label>
         </div>
-        <label className="campo">
-          <span>{t.nota}</span>
-          <textarea name="nota" />
-        </label>
+        {chips('visita', t.visitas, t.visita, undefined, 3)}
+        <details className="form-nota">
+          <summary>{t.nota}</summary>
+          <label className="campo">
+            <span className="so-leitor">{t.nota}</span>
+            <textarea name="nota" rows={2} />
+          </label>
+        </details>
         <div>
           <label className="visto">
             <input type="checkbox" name="consentimento" value="sim" required aria-required="true" onChange={() => limpaErro('consentimento')} aria-invalid={erros.consentimento ? true : undefined} aria-describedby="erro-consentimento" />
