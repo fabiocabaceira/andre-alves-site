@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FotoImovel, euros } from './cartao-montra';
 import { fotoImovel, type Imovel } from '@/content/imoveis';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
@@ -21,6 +21,18 @@ export function Carteira({ imoveis, lang }: { imoveis: Imovel[]; lang: Lang }) {
   const t = tp(lang).imoveis;
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [zona, setZona] = useState('');
+  // v7: as paragens do «Onde vendo» abrem esta página com ?zona=slug; o filtro de zona arranca daí
+  useEffect(() => {
+    const z = new URLSearchParams(window.location.search).get('zona');
+    if (z && imoveis.some((i) => i.zona === z)) setZona(z);
+  }, [imoveis]);
+  const mudarZona = (z: string) => {
+    setZona(z);
+    const u = new URL(window.location.href);
+    if (z) u.searchParams.set('zona', z);
+    else u.searchParams.delete('zona');
+    window.history.replaceState(null, '', u);
+  };
   const disponiveis = imoveis.filter((i) => i.estado === 'disponivel');
   const contar = (f: Filtro) =>
     f === 'todos' ? imoveis.length : f === 'vendidos' ? imoveis.length - disponiveis.length : disponiveis.filter((i) => i.tipo === f).length;
@@ -48,7 +60,7 @@ export function Carteira({ imoveis, lang }: { imoveis: Imovel[]; lang: Lang }) {
           ))}
           <label className="pilula pilula--zona">
             <span className="so-leitor">{t.zona}</span>
-            <select value={zona} onChange={(e) => setZona(e.target.value)}>
+            <select value={zona} onChange={(e) => mudarZona(e.target.value)}>
               <option value="">{t.todasZonas}</option>
               {zonas
                 .filter((z) => imoveis.some((i) => i.zona === z.slug))

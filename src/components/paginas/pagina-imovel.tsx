@@ -57,7 +57,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
 
           <div className="galeria" aria-label={lang === 'pt' ? `Fotografias, ${i.fotos.length}` : `Photos, ${i.fotos.length}`}>
             <div className="galeria__principal">
-              <FotoImovel imovel={i} n={0} sizes="(min-width: 1000px) 62vw, 100vw" prioridade />
+              <FotoImovel imovel={i} sizes="(min-width: 1000px) 62vw, 100vw" prioridade />
               {vendido && <span className="carimbo carimbo--grande">{d.imoveis.vendido}</span>}
             </div>
             {lado.length > 0 && (

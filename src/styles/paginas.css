@@ -42,7 +42,7 @@
 .pagina-bloco--noite { background: var(--noite); color: #fff; }
 .pagina-bloco--noite .lead { color: var(--branco-2); }
 @media (min-width: 900px) { .pagina-bloco { padding: 96px 0; } }
-.pagina-bloco .zonas { margin-top: 0; }
+.pagina-bloco .onde { margin-top: 0; }
 .vazio { margin: 26px 0 0; padding: 22px; border: 1.5px dashed var(--linha); border-radius: 14px; color: var(--tinta-2); max-width: 52ch; }
 
 /* ---------- filtro + grelha de imóveis ---------- */

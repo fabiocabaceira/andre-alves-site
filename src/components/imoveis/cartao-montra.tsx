@@ -6,7 +6,8 @@ export const euros = (v: number, lang: Lang) =>
   new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
 
 /** Foto de um imóvel (real, do anúncio dele no remax.pt). A capa leva AVIF; as outras só WebP. */
-export function FotoImovel({ imovel: i, n = 0, sizes, prioridade, className }: { imovel: Imovel; n?: number; sizes: string; prioridade?: boolean; className?: string }) {
+export function FotoImovel({ imovel: i, n: nPedido, sizes, prioridade, className }: { imovel: Imovel; n?: number; sizes: string; prioridade?: boolean; className?: string }) {
+  const n = nPedido ?? i.fotos[0]; // sem número, a capa (que pode ter sido escolhida à mão)
   const p = i.proporcoes[n] || 1.5;
   const set = (ext: 'webp' | 'avif') => `${fotoImovel(i, n, 640, ext)} 640w, ${fotoImovel(i, n, 1280, ext)} 1280w`;
   return (

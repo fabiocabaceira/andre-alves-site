@@ -206,17 +206,31 @@
 .premio__nomes span { display: block; font-size: 0.8rem; color: var(--tinta-2); margin-top: 1px; }
 .premio--proximo .premio__ano { color: var(--tinta-2); font-style: italic; }
 .premio--proximo .premio__marcas img { opacity: 0.6; }
+/* v7 (30/11): a escada no computador com metade da altura (Tomás: «ocupa o ecrã inteiro»). O mesmo esquema, degraus a
+   subir por ano até ao Gold, mas o ano e os ícones na mesma linha, cada prémio numa linha curta (nome e patamar), subida
+   de 14 px por degrau e a cabeça numa linha só. O Gold fica no topo do degrau mais alto, acima da pílula fixa. */
 @media (min-width: 900px) {
+  .premios { margin-top: clamp(56px, 6vw, 90px); padding-bottom: 12px; }
+  .premios__cabeca { margin-bottom: 22px; grid-template-columns: auto 1fr; align-items: baseline; gap: 32px; }
+  .premios__cabeca .t2 { font-size: clamp(1.9rem, 1.2rem + 1.3vw, 2.7rem); white-space: nowrap; }
+  .premios__cabeca .pequeno { max-width: 56ch; justify-self: end; }
   .premios__escada { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; }
-  .premio { --deg: calc(5 - var(--d)); position: relative; padding: 0 16px calc(var(--deg) * 34px + 26px); display: flex; flex-direction: column; }
-  .premio__marcas { margin-bottom: 18px; }
-  .premio__ano { margin-bottom: 12px; }
+  .premio { --deg: calc(5 - var(--d)); position: relative; padding: 0 14px calc(var(--deg) * 14px + 18px); display: grid;
+    grid-template-columns: auto 1fr; grid-template-areas: "ano marcas" "nomes nomes"; align-items: end; column-gap: 10px; }
+  .premio__ano { grid-area: ano; font-size: clamp(1.35rem, 1rem + 0.7vw, 1.75rem); }
+  .premio__marcas { grid-area: marcas; height: 24px; gap: 6px; margin-bottom: 2px; }
+  .premio__marcas img { flex: 0 1 38px; }
+  .premio__marcas img[data-icone="golden"] { flex-basis: 18px; }
+  .premio__marcas img[data-icone="presidente"] { flex-basis: 30px; }
+  .premio__nomes { grid-area: nomes; margin-top: 10px; gap: 5px; }
+  .premio__nomes b { font-size: 0.84rem; line-height: 1.25; }
+  .premio__nomes span { font-size: 0.74rem; line-height: 1.25; margin: 0; }
   .premio::after {
-    content: ""; position: absolute; left: 0; right: 8px; bottom: 0; height: calc(var(--deg) * 34px + 12px);
+    content: ""; position: absolute; left: 0; right: 8px; bottom: 0; height: calc(var(--deg) * 14px + 8px);
     border-top: 1.5px solid var(--azul); background: linear-gradient(180deg, rgba(0, 61, 165, 0.08), rgba(0, 61, 165, 0));
     transform-origin: 50% 100%;
   }
-  .premio--golden::after { border-top-color: var(--vermelho); background: linear-gradient(180deg, rgba(220, 28, 46, 0.08), rgba(220, 28, 46, 0)); }
+  .premio--golden::after { border-top: 2px solid var(--vermelho); background: linear-gradient(180deg, rgba(220, 28, 46, 0.12), rgba(220, 28, 46, 0.02)); }
   .premio--proximo::after { border-top: 1.5px dashed rgba(0, 61, 165, 0.45); background: none; }
 }
 .premio__icone { display: none; }
@@ -516,6 +530,9 @@ html.sem-movimento .selo__anel { animation: none; }
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .leque__cartao img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
 .leque__cartao a::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to bottom, rgba(7, 26, 69, 0), rgba(7, 26, 69, 0.72)); }
+.leque__projeto { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 4px 8px; border-radius: 999px; background: rgba(7, 26, 69, 0.62);
+  font: 600 0.6rem/1 var(--f-texto), sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+.leque__cartao:nth-child(3) .leque__projeto { left: auto; right: 10px; }
 .leque__cartao:nth-child(3) .leque__zona { left: auto; right: 14px; text-align: right; }
 .leque__zona { position: absolute; z-index: 1; left: 14px; bottom: 12px; font: 600 0.72rem/1 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
 @media (hover: hover) and (pointer: fine) {
@@ -569,37 +586,83 @@ html.sem-movimento .selo__anel { animation: none; }
 .cartao a:hover .cartao__ver svg { transform: translateX(3px); }
 
 
-/* ---------- onde vendo v6 (30/11/2026, «muito confuso»): uma hierarquia só ----------
-   Cabeça (rótulo, título, uma linha) · o mapa protagonista com Portugal em inserção no canto · o índice de livro
-   (nome, pontilhado fino, número). Computador: mapa e índice lado a lado debaixo da cabeça. Telemóvel: cabeça, mapa
-   de margem a margem, índice em duas colunas. Nada de pílulas nem etiquetas arredondadas. */
-.zonas { display: grid; gap: 22px; margin-top: clamp(90px, 10vw, 140px); }
-.onde__linha { margin-top: 12px; max-width: 44ch; }
-.onde__cabeca .t2 { margin-top: 2px; }
-.onde__mapa { margin-inline: calc(var(--margem) * -1); }
-@media (min-width: 1000px) {
-  .zonas { grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr); grid-template-areas: "cabeca cabeca" "mapa indice"; column-gap: clamp(40px, 5vw, 80px); row-gap: 10px; align-items: center; }
-  .onde__cabeca { grid-area: cabeca; }
-  .onde__mapa { grid-area: mapa; margin-inline: -24px 0; }
-  .onde__indice { grid-area: indice; }
+/* ---------- onde vendo v7 (30/11/2026, terceira recusa): uma linha de percurso, da Nazaré a Leiria ----------
+   Uma linha de metro com as sete zonas por ordem geográfica. Em cada paragem: o nome e, por baixo, as casas à venda em
+   número grande e azul; uma zona sem casas fica esbatida. Turquel é a casa dele: paragem maior, a vermelho, «onde nasci».
+   O Portugal pequeno é um selo no início da linha. Computador: cerca de meio ecrã. Telemóvel: a linha na vertical à
+   esquerda, nome e número na mesma linha. Cada paragem abre /imoveis filtrado (?zona=). */
+.onde { margin-top: clamp(70px, 8vw, 110px); }
+.onde__cabeca .t2 { margin: 0; }
+.onde__linha { margin: 8px 0 0; max-width: 44ch; }
+@media (min-width: 900px) {
+  .onde__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 40px; }
+  .onde__linha { margin: 0; text-align: right; }
 }
-.onde__indice-cabeca {
-  display: flex; justify-content: space-between; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--linha);
-  font: 600 0.7rem/1 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2);
+.rota { margin-top: clamp(26px, 3vw, 44px); }
+.rota__selo { display: block; width: 44px; height: auto; overflow: visible; }
+.rota__pais { fill: rgba(11, 21, 48, 0.07); stroke: var(--tinta); stroke-width: 1; stroke-opacity: 0.45; }
+.rota__caixa { fill: rgba(220, 28, 46, 0.16); stroke: var(--vermelho); stroke-width: 1.5; }
+.rota__linha { list-style: none; margin: 0; padding: 0; position: relative; display: grid; }
+.rota__linha::before { content: ""; position: absolute; background: var(--azul); border-radius: 3px; pointer-events: none; }
+.paragem a { display: grid; text-decoration: none; color: var(--tinta); outline-offset: 4px; border-radius: 6px; }
+.paragem__etiqueta { font: 600 0.66rem/1 var(--f-texto), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermelho); white-space: nowrap; }
+.paragem__ponto {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--fundo-onde, var(--palido)); border: 3px solid var(--azul);
+  position: relative; z-index: 1; transition: background 0.25s, transform 0.25s;
 }
-.indice-livro { list-style: none; margin: 0; padding: 0; }
-.indice-livro a {
-  display: flex; align-items: baseline; gap: 10px; padding: 11px 0; text-decoration: none; color: var(--tinta);
-  transition: color 0.25s;
+.paragem__nome { font-family: var(--f-display), Didot, serif; font-weight: 500; line-height: 1.1; white-space: nowrap; transition: color 0.25s; }
+.paragem__n { font-family: var(--f-display), Didot, serif; font-weight: 500; line-height: 1; color: var(--azul); font-variant-numeric: lining-nums tabular-nums; }
+.paragem__n small { font: 600 0.62rem/1 var(--f-texto), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-2); }
+.paragem--casa .paragem__ponto { width: 24px; height: 24px; background: var(--vermelho); border-color: var(--vermelho); box-shadow: 0 0 0 6px rgba(220, 28, 46, 0.16); }
+.paragem--casa .paragem__nome { color: var(--vermelho); }
+.paragem--vazia { opacity: 0.4; }
+.paragem a:hover .paragem__nome, .paragem a:focus-visible .paragem__nome { color: var(--azul); }
+.paragem a:hover .paragem__ponto, .paragem a:focus-visible .paragem__ponto { background: var(--azul); transform: scale(1.15); }
+.paragem--casa a:hover .paragem__ponto { background: var(--vermelho); }
+@media (min-width: 900px) {
+  .rota { display: grid; grid-template-columns: 58px 1fr; gap: 22px; align-items: start; }
+  .rota__selo { width: 58px; margin-top: 4px; }
+  .rota__linha { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* a linha passa pelo centro dos pontos: etiqueta (16px) + metade da faixa do ponto (28px / 2) */
+  .rota__linha::before { top: calc(16px + 14px - 2px); height: 4px; left: -22px; right: calc(100% / 14); transform-origin: 0 50%; }
+  .paragem a { grid-template-rows: 16px 28px auto auto; justify-items: center; text-align: center; padding: 0 4px 6px; }
+  .paragem__ponto { align-self: center; }
+  .paragem__nome { margin-top: 12px; font-size: clamp(1.1rem, 0.7rem + 0.75vw, 1.5rem); }
+  .paragem__n { margin-top: 8px; font-size: clamp(2.2rem, 1.2rem + 1.9vw, 3.3rem); display: grid; justify-items: center; gap: 6px; }
 }
-.indice-livro__nome { font-family: var(--f-display), Didot, serif; font-size: 1.32rem; line-height: 1.1; white-space: nowrap; }
-.indice-livro__pontos { flex: 1; min-width: 18px; border-bottom: 1.5px dotted rgba(11, 21, 48, 0.32); transform: translateY(-5px); }
-.indice-livro__n { font-family: var(--f-display), Didot, serif; font-size: 1.32rem; line-height: 1.1; color: var(--azul); font-variant-numeric: lining-nums tabular-nums; min-width: 1.2ch; text-align: right; }
-.indice-livro a:hover, .indice-livro a:focus-visible { color: var(--azul); }
-.indice-livro a:hover .indice-livro__pontos { border-bottom-color: var(--azul); }
+@media (max-width: 899px) {
+  .rota { display: grid; grid-template-columns: 24px 1fr; column-gap: 14px; padding-bottom: calc(var(--fixo-h, 64px) + var(--sa-b)); } /* a pílula fixa nunca tapa Leiria */
+  .rota__selo { grid-column: 1 / -1; width: 40px; margin: 0 0 10px -8px; }
+  .rota__linha { grid-column: 1 / -1; border-top: 1px solid var(--linha); }
+  .rota__linha::before { left: 10px; width: 4px; top: 0; bottom: 26px; transform-origin: 50% 0; }
+  .paragem a { grid-template-columns: 24px 1fr auto; grid-template-areas: "ponto nome n" "ponto etiqueta n"; column-gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+  .paragem__ponto { grid-area: ponto; justify-self: center; }
+  .paragem__nome { grid-area: nome; font-size: 1.3rem; }
+  .paragem__etiqueta { grid-area: etiqueta; margin-top: 4px; }
+  .paragem__etiqueta:empty { display: none; }
+  .paragem a:has(.paragem__etiqueta:empty) { grid-template-areas: "ponto nome n"; }
+  .paragem__n { grid-area: n; font-size: 1.9rem; display: flex; align-items: baseline; gap: 8px; }
+  .paragem__n small { order: -1; }
+}
+@keyframes rota-desenha { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes rota-desenha-v { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes paragem-acende { from { opacity: 0.18; } to { opacity: 1; } }
+@keyframes ponto-acende { from { transform: scale(0.4); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.js:not(.sem-movimento) .rota__linha { view-timeline: --rota block; }
+    html.js:not(.sem-movimento) .rota__linha::before { animation: rota-desenha linear both; animation-timeline: --rota; animation-range: cover 4% cover 30%; }
+    html.js:not(.sem-movimento) .paragem > a { animation: paragem-acende linear both; animation-timeline: --rota; animation-range: cover calc(4% + var(--i) * 3.6%) cover calc(8.5% + var(--i) * 3.6%); }
+    html.js:not(.sem-movimento) .paragem__ponto { animation: ponto-acende linear both; animation-timeline: --rota; animation-range: cover calc(4% + var(--i) * 3.6%) cover calc(8.5% + var(--i) * 3.6%); }
+    @media (max-width: 899px) {
+      html.js:not(.sem-movimento) .rota__linha::before { animation-name: rota-desenha-v; animation-range: cover 5% cover 45%; }
+      html.js:not(.sem-movimento) .paragem > a, html.js:not(.sem-movimento) .paragem__ponto { animation-range: cover calc(5% + var(--i) * 5.5%) cover calc(10% + var(--i) * 5.5%); }
+    }
+  }
+}
 /* na home o «onde vendo» vive numa faixa azul muito pálida de margem a margem, que entra do papel e sai para o azul-noite
    do rodapé dentro do padding de baixo da secção */
-.bloco-imoveis .onde { position: relative; isolation: isolate; --fundo-mapa: var(--palido); }
+.bloco-imoveis .onde { position: relative; isolation: isolate; --fundo-mapa: var(--palido); --fundo-onde: var(--palido); }
 .bloco-imoveis .onde::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   top: calc(-1 * clamp(60px, 7vw, 100px)); bottom: calc(-1 * clamp(90px, 10vw, 140px)); left: calc(50% - 50vw); right: calc(50% - 50vw);
@@ -629,34 +692,12 @@ html.sem-movimento .selo__anel { animation: none; }
 .mapa2--destaque .mapa2__zona:not([data-destaque]) { opacity: 0.42; }
 .mapa2__zona[data-destaque] .mapa2__ponto { fill: var(--vermelho); }
 .mapa2__zona[data-destaque] text { fill: var(--vermelho); }
-/* passar numa zona da lista acende-a no mapa e apaga as outras */
-.zonas:has(li[data-zona]:hover) .mapa2__zona { opacity: 0.35; }
-.zonas:has(li[data-zona="turquel"]:hover) .mapa2__zona[data-zona="turquel"],
-.zonas:has(li[data-zona="benedita"]:hover) .mapa2__zona[data-zona="benedita"],
-.zonas:has(li[data-zona="alcobaca"]:hover) .mapa2__zona[data-zona="alcobaca"],
-.zonas:has(li[data-zona="porto-de-mos"]:hover) .mapa2__zona[data-zona="porto-de-mos"],
-.zonas:has(li[data-zona="batalha"]:hover) .mapa2__zona[data-zona="batalha"],
-.zonas:has(li[data-zona="nazare"]:hover) .mapa2__zona[data-zona="nazare"],
-.zonas:has(li[data-zona="leiria"]:hover) .mapa2__zona[data-zona="leiria"] { opacity: 1; }
-.zonas:has(li[data-zona="turquel"]:hover) .mapa2__zona[data-zona="turquel"] text,
-.zonas:has(li[data-zona="benedita"]:hover) .mapa2__zona[data-zona="benedita"] text,
-.zonas:has(li[data-zona="alcobaca"]:hover) .mapa2__zona[data-zona="alcobaca"] text,
-.zonas:has(li[data-zona="porto-de-mos"]:hover) .mapa2__zona[data-zona="porto-de-mos"] text,
-.zonas:has(li[data-zona="batalha"]:hover) .mapa2__zona[data-zona="batalha"] text,
-.zonas:has(li[data-zona="nazare"]:hover) .mapa2__zona[data-zona="nazare"] text,
-.zonas:has(li[data-zona="leiria"]:hover) .mapa2__zona[data-zona="leiria"] text { fill: var(--azul); }
 /* telemóvel: o pormenor de margem a margem, letras maiores; o índice em duas colunas curtas */
 @media (max-width: 999px) {
   .mapa2__zona text { font-size: 19px; }
   .mapa2__ponto { r: 6.5px; }
   .mapa2__pulso { r: 7.5px; }
   .mapa2 .mapa2__caixa-nome { font-size: 14px; }
-  .onde__mapa { margin-top: -4px; }
-  .indice-livro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
-  .indice-livro a { padding: 9px 0; gap: 6px; }
-  .indice-livro__nome, .indice-livro__n { font-size: 1.08rem; }
-  .onde__indice-cabeca { display: none; }
-  .onde__indice { border-top: 1px solid var(--linha); padding-top: 4px; padding-bottom: calc(var(--fixo-h, 64px) + var(--sa-b)); } /* a pílula fixa nunca tapa a última linha */
 }
 .mapa2 .mapa2__caixa-nome { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
 .mapa2__insercao .mapa2__terra { fill: rgba(11, 21, 48, 0.06); stroke-opacity: 0.45; }

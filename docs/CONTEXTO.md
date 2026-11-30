@@ -108,3 +108,18 @@ copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, 
 - Home «Casas à venda»: leque de 3 fotos das melhores casas (mesmo critério), só com a zona, todas para /imoveis.
 - Cena VENDIDO no computador cabe num ecrã: 989 para 669 px a 1440x900, 989 para 743 px a 1920x1080; telemóvel igual (791 px).
 - Ritmo de fundos: papel, `--palido` #edf1f8, `--rosa` #f8ede9, azul-noite e o azul RE/MAX da faixa. Passagens por degradé; nas páginas internas cada secção começa na cor da anterior (maré de 72 px em `paginas.css`).
+
+## v7 (30/11/2026)
+
+- **Onde vendo** (terceira recusa do mapa): agora é uma linha de percurso, como uma linha de metro, da Nazaré a Leiria,
+  com as sete zonas por ordem geográfica (Nazaré, Alcobaça, Turquel, Benedita, Porto de Mós, Batalha, Leiria). Nome e
+  casas à venda em número grande; Turquel a vermelho com «onde nasci»; zona sem casas fica esbatida; Portugal pequeno
+  como selo no início. Cada paragem abre `/imoveis/?zona=<slug>` já filtrado (carteira.tsx lê o parâmetro). A linha
+  desenha-se com o scroll (view timeline, sem prender); com movimento reduzido fica parada e desenhada. Telemóvel: linha
+  vertical à esquerda. Componente `src/components/imoveis/onde-vendo.tsx`; o `Mapa` só fica nas páginas de zona.
+- **Fotos e ordem escolhidas à mão** em `src/content/fotos-escolhidas.ts`: `LEQUE` (as 3 casas e a foto de cada uma no
+  leque da home), `CAPAS` (capa trocada quando a do anúncio é fraca) e `ORDEM_LUXO` (a ordem de /imoveis, da mais
+  luxuosa para a menos; manda sobre o critério automático, que só serve para casas novas; vendidas no fim). Duas das
+  fotos do leque são imagens 3D do projeto que vêm no próprio anúncio e o cartão diz «Imagem do projeto».
+- **Escada dos prémios** no computador com cerca de metade da altura (516 para 297 px a 1440): ano e ícones na mesma
+  linha, prémios em linhas curtas, subida de 14 px por degrau. Telemóvel igual.

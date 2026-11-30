@@ -4,6 +4,7 @@
  * `node scripts/importar-remax.ts` e voltar a construir. Fotos em public/imoveis/<ref>/<n>-<640|1280>.webp.
  */
 import dados from './imoveis.json';
+import { CAPAS, ORDEM_LUXO } from './fotos-escolhidas';
 
 type Bruto = (typeof dados.imoveis)[number];
 
@@ -61,7 +62,8 @@ const adaptar = (b: Bruto): Imovel => ({
   lat: b.lat,
   lon: b.lon,
   descricao: { pt: b.descricao, en: b.descricaoEn },
-  fotos: b.fotos,
+  // a capa escolhida à mão (fotos-escolhidas.ts) passa para a frente; o resto mantém a ordem do anúncio
+  fotos: CAPAS[b.slug] !== undefined ? [CAPAS[b.slug], ...b.fotos.filter((f) => f !== CAPAS[b.slug])] : b.fotos,
   proporcoes: b.proporcoes,
   link: b.link,
   publicado: b.publicado,
@@ -74,7 +76,8 @@ export const imoveis: Imovel[] = dados.imoveis.map(adaptar);
 export const aVenda = imoveis.filter((i) => i.estado === 'disponivel');
 export const vendidos = imoveis.filter((i) => i.estado === 'vendido');
 /**
- * Ordem da montra (v6, 30/11/2026): da casa de maior destaque para a de menor, com um critério escrito e medível.
+ * Ordem da montra: primeiro a ORDEM_LUXO escrita à mão (v7, fotos-escolhidas.ts); depois, para casas que não estejam
+ * nela, o critério v6 (30/11/2026), escrito e medível:
  *   1. Grupo: habitação (moradias e apartamentos) primeiro, depois terrenos, depois comércio e outros, os vendidos no fim.
  *   2. Dentro do grupo, por pontos (mais pontos primeiro):
  *        preço em milhares de euros (330 000 € = 330)
@@ -90,9 +93,14 @@ export const pontosDestaque = (i: Imovel): number =>
   (i.tipo === 'terreno' ? 0.02 * Math.min(i.terreno ?? 0, 10000) : 0.5 * Math.min(i.area ?? 0, 300)) +
   (i.tipo === 'moradia' ? 50 : 0);
 const grupoDe = (i: Imovel) => (i.estado === 'vendido' ? 3 : GRUPO[i.tipo]);
+/** v7: a ordem de luxo escrita à mão (fotos-escolhidas.ts) manda; quem não está nela vem depois, pelo critério abaixo. */
+const luxo = (i: Imovel) => {
+  const k = ORDEM_LUXO.indexOf(i.slug);
+  return i.estado === 'vendido' ? 2000 : k >= 0 ? k : 1000;
+};
 export const porDestaque = (lista: Imovel[]): Imovel[] =>
   [...lista].sort(
-    (a, b) => grupoDe(a) - grupoDe(b) || pontosDestaque(b) - pontosDestaque(a) || String(b.publicado ?? '').localeCompare(String(a.publicado ?? '')),
+    (a, b) => luxo(a) - luxo(b) || grupoDe(a) - grupoDe(b) || pontosDestaque(b) - pontosDestaque(a) || String(b.publicado ?? '').localeCompare(String(a.publicado ?? '')),
   );
 /** A carteira inteira pela ordem de destaque (a da página /imoveis e dos cartões da home). */
 export const montra: Imovel[] = porDestaque(imoveis);

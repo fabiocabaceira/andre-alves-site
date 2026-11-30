@@ -13,7 +13,7 @@ import { waHref } from '@/lib/origem';
  * /imoveis v6 (30/11/2026), no molde do Tomás Marques: entra-se e vêem-se logo as casas. Um título curto, uma linha,
  * os filtros em pílulas com contagem e os cartões grandes com setas para as fotos, tudo no primeiro ecrã.
  * Depois da grelha: onde vendo (mapa e índice) e a faixa «Não encontrou a casa certa?».
- * A ordem das casas é a `montra` (critério de destaque escrito em src/content/imoveis.ts).
+ * A ordem das casas é a `montra`: a ordem de luxo escrita à mão (src/content/fotos-escolhidas.ts) e, a seguir, o critério de imoveis.ts.
  */
 export function PaginaImoveis({ lang }: { lang: Lang }) {
   const t = tp(lang).imoveis;
