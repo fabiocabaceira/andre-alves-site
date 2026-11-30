@@ -10,7 +10,7 @@ import { waHref } from '@/lib/origem';
 
 /**
  * Sobre mim v4 (29/11/2026). Três blocos e o fecho, por esta ordem:
- *   1. topo: quem é, numa frase, com o André e as letras RE/MAX recortados a sair do fundo da secção;
+ *   1. topo: quem é, numa frase, e a foto real dele com o troféu na gala Golden Club 2026 a fundir-se no azul (v6);
  *   2. provas: prémios RE/MAX ano a ano e os primeiros lugares no Grupo INN, lado a lado, com uma foto;
  *   3. a terra: Turquel, os patrocínios e o Instagram.
  * Só factos do research/DOSSIER.md. CTA: WhatsApp e avaliação no topo, faixa completa no fim.
@@ -43,17 +43,13 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
             </a>
           </div>
         </div>
-        <div className="sobre-topo__recorte">
-          <Foto
-            nome={fotos.sobre.foto}
-            alt={fotos.sobre.alt}
-            sizes="(min-width: 900px) min(1100px, 74vw), 172vw"
-            prioridade
-          />
-        </div>
+        <figure className="sobre-topo__foto">
+          <Foto nome={fotos.sobre.foto} alt={fotos.sobre.alt} sizes="(min-width: 900px) min(680px, 50vw), 100vw" prioridade />
+          <figcaption>{lang === 'pt' ? 'Gala Golden & Silver Club RE/MAX 2026, Estoril' : 'RE/MAX Golden & Silver Club 2026 gala, Estoril'}</figcaption>
+        </figure>
       </header>
 
-      <section className="pagina-bloco provas" aria-labelledby="provas-t">
+      <section className="pagina-bloco pagina-bloco--rosa provas" aria-labelledby="provas-t">
         <div className="contentor">
           <h2 id="provas-t" className="t2">{t.premiosTitulo}</h2>
           <p className="lead provas__lead">{t.premiosLead}</p>
@@ -75,7 +71,7 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
               </ul>
             </div>
             <figure className="provas__foto">
-              <Foto nome={fotos.goldenClub.foto} alt={fotos.goldenClub.alt} sizes="(min-width: 900px) 300px, 92vw" />
+              <Foto nome={fotos.trofeu.foto} alt={fotos.trofeu.alt} sizes="(min-width: 900px) 300px, 92vw" />
             </figure>
           </div>
         </div>
@@ -90,11 +86,12 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
               <p>{t.marca}</p>
             </blockquote>
             <a className="btn btn--branco" href={pessoa.instagram} target="_blank" rel="noopener" data-cta="sobre-instagram">
-              <IconeInstagram /> {d.redes.seguir}
+              <IconeInstagram /> {d.redes.seguir} {pessoa.instagramUser}
             </a>
           </div>
-          <figure className="comunidade__foto">
-            <Foto nome={fotos.outdoorTurquel.foto} alt={fotos.outdoorTurquel.alt} sizes="(min-width: 900px) 480px, 92vw" />
+          {/* v6 (30/11): só o painel do outdoor, endireitado, como um objeto na secção azul (sem céu, poste nem moldura) */}
+          <figure className="comunidade__foto comunidade__foto--painel">
+            <Foto nome={fotos.outdoorPainel.foto} alt={fotos.outdoorPainel.alt} sizes="(min-width: 900px) 560px, 92vw" />
           </figure>
         </div>
       </section>

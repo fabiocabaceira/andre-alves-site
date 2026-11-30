@@ -41,6 +41,8 @@ const LISTA: Record<string, Origem> = {
   'andre-letras-recorte': { src: 'fotos/recortes/177_letras-remax-recorte-limpo.png', larguras: [640, 960, 1205], alfa: true },
   'andre-remax-letras': { src: 'fotos/originais/177_retrato-letras-remax-bracos-cruzados_DI3IL38Co66.jpg', larguras: [640, 960, 1440] },
   'golden-club-2026': { src: 'fotos/originais/019_premio-golden-club-2026-estoril_Ddn6diYiHCV.jpg', larguras: [640, 960, 1440] },
+  // v6 (30/11): só o painel, endireitado em perspetiva (research/ferramentas/endireitar-outdoor.py), 1006 px nativos
+  'outdoor-turquel-painel': { src: 'fotos/editadas/outdoor-turquel-painel.jpg', larguras: [640, 1006] },
   'outdoor-turquel': { src: 'dados/imagens-texto/093_outdoor-1_DSpaNFXgpII.jpg', larguras: [640, 960] },
   'outdoor-proprietarios': { src: 'dados/imagens-texto/094_outdoor-2_DSpZjnGAofA.jpg', larguras: [640, 960] },
   'certificados-2026': { src: 'dados/imagens-texto/050_certificados-2026_DYjVqgPigQr.jpg', larguras: [640, 960] },

@@ -1,20 +1,21 @@
-import { Mapa } from './mapa';
+import { OndeVendo } from './onde-vendo';
+import { FotoImovel } from './cartao-montra';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
-import { aVenda, lido, vendidos } from '@/content/imoveis';
+import { aVenda, lido, montra } from '@/content/imoveis';
 import { zonas } from '@/content/site';
 import { waHref } from '@/lib/origem';
 
 /**
  * Imóveis na home v3 (29/11/2026, «não tem de haver os imóveis na landing, e sim botões para a página de imóveis»):
  * nada de montra aqui. Um bloco de tipografia com o número de casas à venda, o que são, e dois botões (ver as casas,
- * dizer o que procura). Logo a seguir, onde ele vende: o mapa sem moldura e o índice das zonas com as contagens.
+ * dizer o que procura), com um leque de três fotografias (v6). Logo a seguir, onde ele vende (OndeVendo).
  */
 export function BlocoImoveis({ lang }: { lang: Lang }) {
   const t = dicionarios[lang];
   const r = rotas[lang];
-  const porZona = zonas
-    .map((z) => ({ ...z, n: aVenda.filter((i) => i.zona === z.slug).length, v: vendidos.filter((i) => i.zona === z.slug).length }))
-    .sort((a, b) => b.n - a.n || Number(!!b.principal) - Number(!!a.principal));
+  // os três cartões do leque: as três casas de maior destaque à venda (o mesmo critério da página /imoveis)
+  const leque = montra.filter((i) => i.estado === 'disponivel').slice(0, 3);
+  const nomeZona = (slug: string) => zonas.find((z) => z.slug === slug)?.nome ?? '';
   const data = new Date(lido).toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'long' });
   const m = aVenda.filter((i) => i.tipo === 'moradia').length;
   const ap = aVenda.filter((i) => i.tipo === 'apartamento').length;
@@ -22,7 +23,7 @@ export function BlocoImoveis({ lang }: { lang: Lang }) {
     <section className="bloco-imoveis" id="imoveis" aria-labelledby="imoveis-t">
       <div className="contentor">
         <div className="casas-cta">
-          <p className="casas-cta__n" aria-hidden="true">{aVenda.length}</p>
+          <a className="casas-cta__n" href={r.imoveis} aria-hidden="true" tabIndex={-1}>{aVenda.length}</a>
           <div className="casas-cta__texto">
             <p className="rotulo">
               <span className="riscos"><i /></span>
@@ -39,35 +40,21 @@ export function BlocoImoveis({ lang }: { lang: Lang }) {
             </div>
             <p className="pequeno casas-cta__fonte">{t.imoveis.fonte(data)}</p>
           </div>
+          {/* v6 (30/11): um leque de três fotografias das melhores casas dele, só com a zona. Não é montra: cada
+              cartão leva à página dos imóveis. Abre-se um pouco com o scroll (view timeline, nunca prende a página). */}
+          <ul className="leque" aria-label={lang === 'pt' ? 'Algumas casas à venda' : 'Some homes for sale'}>
+            {leque.map((i, n) => (
+              <li key={i.slug} className="leque__cartao" style={{ '--pos': [0, -1, 1][n], '--abs': n ? 1 : 0, zIndex: 3 - n } as React.CSSProperties}>
+                <a href={r.imoveis} data-cta={`home-leque-${n + 1}`}>
+                  <FotoImovel imovel={i} sizes="(min-width: 900px) 260px, 40vw" />
+                  <span className="leque__zona">{nomeZona(i.zona)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="zonas" id="zonas">
-          <div className="zonas__mapa">
-            <Mapa lang={lang} />
-          </div>
-          <div className="zonas__indice">
-            <p className="rotulo">
-              <span className="riscos"><i /></span>
-              {t.imoveis.mapaRotulo}
-            </p>
-            <h3 className="t2">{t.imoveis.mapaTitulo}</h3>
-            <p className="lead" style={{ marginTop: 14 }}>{t.imoveis.mapaLinha}</p>
-            <ol className="indice-zonas">
-              {porZona.map((z) => (
-                <li key={z.slug} data-zona={z.slug}>
-                  <a href={r.zona(z.slug)}>
-                    <span className="indice-zonas__nome">{z.nome}</span>
-                    <span className="indice-zonas__n">
-                      {z.n > 0 ? t.imoveis.nZona(z.n) : t.imoveis.semAgora}
-                    </span>
-                    <span className="indice-zonas__locais">{z.locais.slice(0, 4).join(', ')}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-
-          </div>
-        </div>
+        <OndeVendo lang={lang} id="zonas" />
       </div>
     </section>
   );

@@ -215,3 +215,11 @@ Os textos completos estão nas imagens em `dados/imagens-texto/`. Antes de publi
 - Recortes: `ferramentas/recortar <entrada.jpg> <saida.png> fundo|pessoa`.
 - Vetores: este vtracer (0.6.15) rebenta com argumentos por nome no Python 3.14; os scripts passam os argumentos por posição.
 - Página de escolha: `python3 -I ferramentas/gerar_opcoes.py <pasta research>` volta a gerar `opcoes-fotos.html`.
+
+## Fotos usadas na v6 (30/11/2026)
+
+| Onde | Foto | Fonte |
+|---|---|---|
+| Topo do Sobre mim | O André com o troféu Golden Club na gala Golden & Silver Club RE/MAX 2026, Casino Estoril (`research/fotos/originais/019_…`, 1440 px, foto inteira, sem recorte) | IG `Ddn6diYiHCV` (23 set 2026) |
+| Bloco «Primeiros lugares» do Sobre mim | O André com o troféu «+1 GRANDE PRÉMIO» (`068_…`) | IG `DWU2mTjjOeJ` (25 mar 2026) |
+| «Da terra para a terra» no Sobre mim | Só o painel do outdoor de Turquel, endireitado a partir dos 4 cantos e com níveis automáticos (`research/ferramentas/endireitar-outdoor.py`, 1006 x 750 px nativos, sem IA) | IG `DSpaNFXgpII` (24 dez 2025) |

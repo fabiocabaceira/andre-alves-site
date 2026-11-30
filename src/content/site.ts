@@ -47,10 +47,14 @@ export const fotos = {
   // v3: o retrato do fato azul (post DMSVKq1CAXG), recorte limpo sem auréola. O antigo (andre-recorte) fica de reserva.
   recorte: { foto: 'andre-premiado', alt: 'André Alves, consultor RE/MAX, de fato azul com o pin do balão RE/MAX' },
   // andre-estudio ainda traz a frase da arte no topo: não usar até chegar o original da sessão
-  sobre: { foto: 'andre-letras-recorte', alt: 'André Alves de braços cruzados à frente das letras RE/MAX' },
+  // v6 (30/11): o topo do Sobre deixou o recorte das letras RE/MAX. Foto real dele com o troféu na gala Golden & Silver
+  // Club RE/MAX 2026, Casino Estoril (IG Ddn6diYiHCV, 23/09/2026), inteira, a fundir-se no azul da secção.
+  sobre: { foto: 'golden-club-2026', alt: 'André Alves com o troféu Golden Club na gala Golden & Silver Club RE/MAX 2026, no Estoril' },
   montra: { foto: 'andre-montra', alt: 'André Alves à montra da agência' },
   trofeu: { foto: 'andre-trofeu', alt: 'André Alves com um troféu da RE/MAX Portugal' },
   goldenClub: { foto: 'golden-club-2026', alt: 'André Alves na gala Golden Club RE/MAX 2026' },
+  // painel do outdoor de Turquel (IG DSpaNFXgpII) endireitado em perspetiva: research/ferramentas/endireitar-outdoor.py
+  outdoorPainel: { foto: 'outdoor-turquel-painel', alt: 'Outdoor do André Alves em Turquel: especialista em proprietários, quatro casas vendidas' },
   outdoor: { foto: 'outdoor-proprietarios', alt: 'Outdoor do André Alves: especialista em proprietários' },
   outdoorTurquel: { foto: 'outdoor-turquel', alt: 'Outdoor do André Alves em Turquel' },
   certificados: { foto: 'certificados-2026', alt: 'Certificados de primeiro lugar do Grupo INN, abril de 2026' },

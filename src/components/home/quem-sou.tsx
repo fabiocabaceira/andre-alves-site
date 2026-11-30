@@ -43,6 +43,13 @@ export function QuemSou({ lang }: { lang: Lang }) {
         </div>
         <figure className="quem__retrato">
           <span className="quem__aura" aria-hidden="true" />
+          {/* v6 (30/11): o anel passa POR TRÁS dele. A máscara do anel é o próprio recorte em modo «exclude»: onde há
+              corpo (casaco, ombros, cabeça) o anel não se desenha, por isso a cabeça parece sair do círculo. */}
+          <span
+            className="quem__anel"
+            aria-hidden="true"
+            style={{ '--recorte': `url(/fotos/${fotos.recorte.foto}-640.png)` } as React.CSSProperties}
+          />
           <Foto nome={fotos.recorte.foto} alt={fotos.recorte.alt} sizes="(min-width: 900px) 520px, 92vw" />
         </figure>
       </div>

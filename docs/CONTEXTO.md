@@ -98,3 +98,13 @@ copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, 
 - /imoveis: as zonas são etiquetas finas com o número de casas (régua de duas colunas no telemóvel).
 - Home: título do hero em duas linhas e mais abaixo; mais espaço até ao «quem sou».
 - v5 telemóvel (29/11): foto e botões do hero 32 px mais abaixo; prémios numa tabela fina (ano, ícone, prémio e patamar numa linha); zonas da home em régua de duas colunas e mapa mais baixo; cena VENDIDO num ecrã. Home a 390: 7834 px antes, 6751 px depois (`node scripts/medir-alturas.ts 390`).
+
+## v6 (30/11/2026, prints 14 a 21 do Tomás)
+- Hero (computador): o bloco do título fica centrado na altura útil com margem em baixo e o título encolhe com a altura (svh). Cabe no primeiro ecrã de 1280x720 a 1920x1080 (medido). Telemóvel sem mudanças.
+- Quem sou: o anel passa por trás dele (camada `.quem__anel` com máscara «exclude» feita do próprio PNG do recorte). Fundo azul muito pálido (`--palido`) com entrada e saída em degradé.
+- Sobre mim: saiu o recorte das letras RE/MAX. Topo com a foto real dele com o troféu na gala Golden Club 2026 (IG `Ddn6diYiHCV`), inteira, a fundir-se no azul-noite. «Primeiros lugares» com a foto do troféu (IG `DWU2mTjjOeJ`). O outdoor de Turquel é só o painel endireitado (`research/ferramentas/endireitar-outdoor.py`, IG `DSpaNFXgpII`), com cantos redondos, sombra funda e inclinação 3D leve.
+- /imoveis no molde do Tomás Marques: título curto, uma linha, pílulas com contagem (Todos, Moradias, Apartamentos, Terrenos, Comércio, Vendidos) e zona, cartões grandes com setas para as fotos (`components/imoveis/carteira.tsx`). Ordem por destaque em `src/content/imoveis.ts` (`porDestaque`): habitação, terrenos, comércio, vendidos no fim; dentro de cada grupo, preço em milhares + 4 por foto (até 30) + 0,5 por m² (até 300; terreno 0,02 por m² até 10 000) + 50 se moradia.
+- Onde vendo (home e /imoveis): `components/imoveis/onde-vendo.tsx`. Um mapa só (Portugal em inserção no canto) e um índice de livro com pontilhado, sem pílulas.
+- Home «Casas à venda»: leque de 3 fotos das melhores casas (mesmo critério), só com a zona, todas para /imoveis.
+- Cena VENDIDO no computador cabe num ecrã: 989 para 669 px a 1440x900, 989 para 743 px a 1920x1080; telemóvel igual (791 px).
+- Ritmo de fundos: papel, `--palido` #edf1f8, `--rosa` #f8ede9, azul-noite e o azul RE/MAX da faixa. Passagens por degradé; nas páginas internas cada secção começa na cor da anterior (maré de 72 px em `paginas.css`).

@@ -73,6 +73,30 @@ export const fonteCarteira = dados.fonte;
 export const imoveis: Imovel[] = dados.imoveis.map(adaptar);
 export const aVenda = imoveis.filter((i) => i.estado === 'disponivel');
 export const vendidos = imoveis.filter((i) => i.estado === 'vendido');
+/**
+ * Ordem da montra (v6, 30/11/2026): da casa de maior destaque para a de menor, com um critério escrito e medível.
+ *   1. Grupo: habitação (moradias e apartamentos) primeiro, depois terrenos, depois comércio e outros, os vendidos no fim.
+ *   2. Dentro do grupo, por pontos (mais pontos primeiro):
+ *        preço em milhares de euros (330 000 € = 330)
+ *      + 4 por fotografia, até 30 fotografias (mais e melhores fotos = mais destaque)
+ *      + 0,5 por m² de área útil, até 300 m² (terrenos contam o terreno a 0,02 por m², até 10 000 m²)
+ *      + 50 se for moradia.
+ *   3. Empate: o anúncio mais recente primeiro.
+ */
+const GRUPO: Record<Tipo, number> = { moradia: 0, apartamento: 0, terreno: 1, outro: 2 };
+export const pontosDestaque = (i: Imovel): number =>
+  (i.preco ?? 0) / 1000 +
+  4 * Math.min(i.fotos.length, 30) +
+  (i.tipo === 'terreno' ? 0.02 * Math.min(i.terreno ?? 0, 10000) : 0.5 * Math.min(i.area ?? 0, 300)) +
+  (i.tipo === 'moradia' ? 50 : 0);
+const grupoDe = (i: Imovel) => (i.estado === 'vendido' ? 3 : GRUPO[i.tipo]);
+export const porDestaque = (lista: Imovel[]): Imovel[] =>
+  [...lista].sort(
+    (a, b) => grupoDe(a) - grupoDe(b) || pontosDestaque(b) - pontosDestaque(a) || String(b.publicado ?? '').localeCompare(String(a.publicado ?? '')),
+  );
+/** A carteira inteira pela ordem de destaque (a da página /imoveis e dos cartões da home). */
+export const montra: Imovel[] = porDestaque(imoveis);
+
 /** Para a montra da home: habitação primeiro (é o que se procura), depois o resto. */
 export const destaquesHome = [...aVenda.filter((i) => i.tipo === 'moradia' || i.tipo === 'apartamento')].slice(0, 6);
 

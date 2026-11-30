@@ -89,6 +89,14 @@
     "proporcao": 1,
     "alfa": false
   },
+  "outdoor-turquel-painel": {
+    "larguras": [
+      640,
+      1006
+    ],
+    "proporcao": 1.3413,
+    "alfa": false
+  },
   "outdoor-turquel": {
     "larguras": [
       640,

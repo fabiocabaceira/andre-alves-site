@@ -52,7 +52,7 @@ export function PaginaVender({ lang }: { lang: Lang }) {
 
       <Avaliar lang={lang} />
 
-      <section className="pagina-bloco prova" aria-labelledby="prova-t">
+      <section className="pagina-bloco pagina-bloco--nevoa prova" aria-labelledby="prova-t">
         <div className="contentor prova__grelha">
           <div>
             <h2 id="prova-t" className="t2">{t.provaTitulo}</h2>

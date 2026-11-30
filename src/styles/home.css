@@ -89,7 +89,10 @@
 @media (max-width: 899px) and (max-height: 700px) { .hero__titulo { font-size: 1.85rem; } .hero__foto { height: calc(var(--u) * 46); } }
 /* computador: texto no papel à esquerda; a foto à direita desvanece para a esquerda e para baixo (sem aresta) */
 @media (min-width: 900px) {
-  .hero { min-height: max(680px, calc(var(--u) * 100)); display: grid; }
+  /* v6 (30/11): o bloco do título deixou de encostar ao fundo; fica centrado na altura útil (abaixo da navbar) com uma
+     margem generosa em baixo, e o título encolhe com a altura do ecrã. Cabe todo no primeiro ecrã de 1280x720 a 1920x1080
+     e nos portáteis com a barra de favoritos (altura útil de 620 px). */
+  .hero { min-height: max(600px, calc(var(--u) * 100)); display: grid; }
   .hero__foto {
     position: absolute; top: calc(var(--u) * -17); right: 0; bottom: calc(var(--u) * 17); width: min(64%, calc(var(--u) * 100 * 1.06));
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36%), linear-gradient(to bottom, #000 58%, transparent 100%);
@@ -100,16 +103,23 @@
   .hero__foto picture { display: block; width: 100%; height: 100%; }
   .hero__foto img { object-position: 46% 100%; }
   /* v4: o bloco do título encosta ao fundo do hero com uma margem pequena; a foto sobe (a cabeça perto do topo) */
-  .hero__grelha { position: relative; display: flex; align-items: flex-end; padding-top: var(--nav-total); }
-  .hero__texto { max-width: 46rem; padding-block: 40px clamp(44px, 7svh, 72px); }
-  .hero__titulo { font-size: clamp(2.6rem, 3.5vw, 3.3rem); line-height: 1.04; }
+  .hero__grelha { position: relative; display: flex; align-items: center; padding-top: var(--nav-total); }
+  .hero__texto { max-width: 46rem; padding-block: 24px clamp(64px, 11svh, 128px); }
+  .hero__titulo { font-size: clamp(2.3rem, min(3.5vw, 6.4svh), 3.3rem); line-height: 1.04; }
+  .hero__linha { margin-top: clamp(12px, 2.2svh, 22px); }
+  .hero__acoes { margin-top: clamp(20px, 3.6svh, 34px); }
   .hero__titulo em { white-space: nowrap; }
 }
 
 /* ---------- 2. quem sou ---------- */
 /* v4: mais ar entre o hero e o «quem sou» (+56 px no telemóvel, +110 px no computador) */
 .quem { padding: 86px 0 clamp(52px, 10vw, 140px); }
-@media (min-width: 900px) { .quem { padding-top: clamp(150px, 7vw + 80px, 190px); } }
+/* v6 (30/11, «não pode ter exatamente a mesma cor do hero»): um azul muito pálido, o papel RE/MAX frio, que entra e sai
+   por degradé longo e sai para o rosa dos reels (sem linha seca com o hero nem com os reels). */
+.quem {
+  background: linear-gradient(to bottom, rgba(237, 241, 248, 0) 0, var(--palido) clamp(180px, 22vw, 320px), var(--palido) calc(100% - clamp(180px, 20vw, 300px)), var(--rosa) 100%);
+}
+@media (min-width: 900px) { .quem { padding-top: clamp(90px, 4vw + 50px, 130px); } } /* v6: o hero já acaba com ar em baixo */
 .quem__grelha { display: flex; flex-direction: column; }
 .quem__titulo {
   margin: 0; font-family: var(--f-display), Didot, serif; font-weight: 500;
@@ -121,10 +131,25 @@
 .quem__retrato { position: relative; margin: 0; }
 .quem__retrato picture, .quem__retrato img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 .quem__retrato img { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 97%); mask-image: linear-gradient(to bottom, #000 60%, transparent 97%); }
-/* um anel fino à volta da cabeça e uma luz vermelha por trás: moldura sem moldura */
-.quem__retrato::before {
-  content: ""; position: absolute; z-index: 0; left: 50%; top: -3%; width: 74%; aspect-ratio: 1; transform: translateX(-50%);
-  border-radius: 50%; border: 1px solid rgba(0, 61, 165, 0.2);
+/* um anel fino à volta da cabeça e uma luz vermelha por trás: moldura sem moldura.
+   v6 (30/11, «a parte de baixo do círculo passa POR TRÁS dele»): o anel vive numa camada do tamanho da figura (mais um
+   pouco em cima) e é recortado pelo PNG do próprio retrato em «exclude». Onde o corpo existe, o anel não existe. */
+.quem__anel {
+  position: absolute; z-index: 0; inset: -6% 0 0 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000, #000), var(--recorte);
+  -webkit-mask-size: 100% 100%, 100% auto;
+  -webkit-mask-position: 0 0, center bottom;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), var(--recorte);
+  mask-size: 100% 100%, 100% auto;
+  mask-position: 0 0, center bottom;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+.quem__anel::before {
+  content: ""; position: absolute; left: 50%; top: calc(3% / 1.06); width: 74%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; border: 1px solid rgba(0, 61, 165, 0.24);
 }
 .quem__aura {
   position: absolute; z-index: 0; left: 50%; top: 2%; width: 96%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
@@ -223,6 +248,9 @@
 
 /* ---------- 3. redes: o carrossel do Tomás Marques ---------- */
 .redes { padding: clamp(84px, 9vw, 130px) 0 clamp(72px, 8vw, 110px); }
+/* v6 (30/11): os reels em papel com um toque de vermelho; no fundo a maré desce para o azul-noite da cena VENDIDO
+   dentro do padding de baixo (o texto fica sempre acima), por isso não há linha seca entre as duas secções. */
+.redes { background: linear-gradient(to bottom, var(--rosa) 0, var(--rosa) calc(100% - clamp(72px, 8vw, 110px)), var(--noite) 100%); }
 .redes__cabeca { max-width: 46rem; }
 .redes__lead { margin-top: 16px; max-width: 44ch; }
 .redes__carrossel { margin-top: clamp(28px, 4vw, 48px); }
@@ -376,6 +404,27 @@
 .passos-v__titulo { margin: 12px 0 8px; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1.1; }
 .passos-v p { margin: 0; color: rgba(255, 255, 255, 0.76); max-width: 32ch; font-size: 1rem; }
 .cena__cta { margin-top: clamp(36px, 5vw, 56px); }
+/* computador v6 (30/11, «enorme, obriga a muito scroll»): tudo o mesmo, em menos de um ecrã. A palavra mais baixa com
+   o selo AO LADO dela (grelha de duas colunas), o traço por baixo, os três passos logo a seguir e o botão na mesma
+   linha de baixo. A escala acompanha a altura do ecrã (svh), por isso a 1440x900 e a 1920x1080 cabe num ecrã. */
+@media (min-width: 900px) {
+  .cena { padding: clamp(64px, 9svh, 104px) 0 clamp(52px, 7svh, 80px); }
+  .cena__grelha { grid-template-columns: 1fr auto; column-gap: 40px; align-items: end; }
+  .cena__grelha > .rotulo, .cena__frase, .palavra, .passos-v { grid-column: 1 / -1; }
+  .cena__frase { font-size: clamp(1.5rem, 0.9rem + 1.3vw, 2.2rem); }
+  .palavra {
+    display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: clamp(28px, 3vw, 56px);
+    margin-top: clamp(10px, 2svh, 22px); font-size: min(11.5vw, 19svh, 188px);
+  }
+  .palavra__linha { grid-column: 1; grid-row: 1; }
+  .palavra__traco { grid-column: 1; grid-row: 2; width: 100%; }
+  .selo-v { position: relative; grid-column: 2; grid-row: 1 / span 2; top: auto; right: auto; width: min(12vw, 21svh, 176px); }
+  .passos-v { margin-top: clamp(24px, 4svh, 44px); }
+  .passos-v li { padding-top: 18px; }
+  .passos-v__titulo { margin: 8px 0 6px; font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.75rem); }
+  .passos-v p { font-size: 0.96rem; }
+  .cena__cta { margin-top: clamp(22px, 3.4svh, 36px); }
+}
 
 /* ---------- 4b. avaliação: continua o azul da cena (o mesmo capítulo), cartão branco por cima, compacto ---------- */
 .avaliar { position: relative; padding-bottom: clamp(60px, 8vw, 110px); scroll-margin-top: 0; }
@@ -437,7 +486,8 @@ html.sem-movimento .selo__anel { animation: none; }
 /* ---------- 5. casas à venda (só botões para a página de imóveis) + onde vendo ---------- */
 .bloco-imoveis { padding: clamp(70px, 9vw, 130px) 0 clamp(90px, 10vw, 140px); }
 .casas-cta { display: grid; gap: 4px; align-items: center; }
-@media (min-width: 900px) { .casas-cta { grid-template-columns: auto 1fr; gap: clamp(40px, 6vw, 100px); } }
+@media (min-width: 900px) { .casas-cta { grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(32px, 4vw, 72px); } }
+.casas-cta__n { text-decoration: none; }
 .casas-cta__n {
   margin: 0; font-family: var(--f-display), Didot, serif; font-weight: 500; font-variant-numeric: lining-nums;
   font-size: clamp(7.5rem, 4rem + 14vw, 17rem); line-height: 0.8; letter-spacing: -0.05em;
@@ -449,6 +499,42 @@ html.sem-movimento .selo__anel { animation: none; }
 .casas-cta__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 @media (max-width: 559px) { .casas-cta__acoes .btn { flex: 1 1 100%; } }
 .casas-cta__fonte { margin: 16px 0 0; font-size: 0.82rem; }
+@media (min-width: 900px) { .casas-cta__n { font-size: clamp(7.5rem, 2rem + 11vw, 14rem); } }
+
+/* v6 (30/11): o leque. Três fotografias de casas dele, ligeiramente rodadas e sobrepostas, com a zona e mais nada.
+   Abre-se um pouco quando entra no ecrã (animation-timeline: view(), sem prender o scroll). Movimento reduzido: parado
+   já aberto. Telemóvel: o leque numa fila por cima do texto. */
+.leque { list-style: none; margin: 0; padding: 0; position: relative; height: clamp(230px, 62vw, 300px); }
+.leque__cartao {
+  /* a melhor casa ao centro e à frente; a 2.ª à esquerda e a 3.ª à direita, rodadas para fora */
+  --rot: calc(var(--pos) * 9deg); --dx: calc(var(--pos) * 30%); --dy: calc(var(--abs) * 14px);
+  position: absolute; left: 50%; top: 8%; width: min(44%, 210px); margin-left: calc(min(44%, 210px) / -2);
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); transform-origin: 50% 110%;
+}
+.leque__cartao a { display: block; position: relative; border-radius: 14px; overflow: hidden; text-decoration: none; color: #fff;
+  box-shadow: 0 1px 2px rgba(7, 26, 69, 0.18), 0 18px 34px -14px rgba(7, 26, 69, 0.45); outline-offset: 3px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.leque__cartao img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+.leque__cartao a::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to bottom, rgba(7, 26, 69, 0), rgba(7, 26, 69, 0.72)); }
+.leque__cartao:nth-child(3) .leque__zona { left: auto; right: 14px; text-align: right; }
+.leque__zona { position: absolute; z-index: 1; left: 14px; bottom: 12px; font: 600 0.72rem/1 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) {
+  .leque__cartao a:hover { transform: translateY(-10px); box-shadow: 0 1px 2px rgba(7, 26, 69, 0.18), 0 30px 50px -18px rgba(7, 26, 69, 0.55); }
+}
+@media (max-width: 899px) {
+  .leque { order: -1; margin-bottom: 18px; }
+  .leque__zona { font-size: 0.6rem; letter-spacing: 0.1em; left: 10px; bottom: 10px; }
+}
+@media (min-width: 900px) {
+  .leque { height: clamp(340px, 30vw, 440px); }
+  .leque__cartao { width: 56%; margin-left: -28%; top: 6%; --dx: calc(var(--pos) * 34%); }
+}
+@keyframes leque-abre { from { transform: translate(0, 18px) rotate(0deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html.js:not(.sem-movimento) .leque__cartao { animation: leque-abre linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+  }
+}
 
 /* cartão de casa v3 (página de imóveis, zonas, ficha) */
 .cartao a { display: grid; gap: 14px; text-decoration: none; color: inherit; }
@@ -483,14 +569,45 @@ html.sem-movimento .selo__anel { animation: none; }
 .cartao a:hover .cartao__ver svg { transform: translateX(3px); }
 
 
-.zonas { display: grid; gap: 10px; margin-top: clamp(90px, 10vw, 140px); align-items: center; }
-@media (min-width: 1000px) { .zonas { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
-.zonas__mapa { margin-inline: calc(var(--margem) * -1); }
-@media (min-width: 1000px) { .zonas__mapa { margin-inline: -24px 0; } }
-/* ---------- mapa v3: Portugal inteiro + pormenor do Oeste e Leiria, sem moldura ---------- */
-.mapa2 { position: relative; display: grid; grid-template-columns: 0.42fr 1fr; gap: clamp(16px, 3vw, 40px); align-items: center; }
-.mapa2 svg { display: block; width: 100%; height: auto; overflow: visible; }
-.mapa2 .mapa2__regiao { overflow: hidden; }
+/* ---------- onde vendo v6 (30/11/2026, «muito confuso»): uma hierarquia só ----------
+   Cabeça (rótulo, título, uma linha) · o mapa protagonista com Portugal em inserção no canto · o índice de livro
+   (nome, pontilhado fino, número). Computador: mapa e índice lado a lado debaixo da cabeça. Telemóvel: cabeça, mapa
+   de margem a margem, índice em duas colunas. Nada de pílulas nem etiquetas arredondadas. */
+.zonas { display: grid; gap: 22px; margin-top: clamp(90px, 10vw, 140px); }
+.onde__linha { margin-top: 12px; max-width: 44ch; }
+.onde__cabeca .t2 { margin-top: 2px; }
+.onde__mapa { margin-inline: calc(var(--margem) * -1); }
+@media (min-width: 1000px) {
+  .zonas { grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr); grid-template-areas: "cabeca cabeca" "mapa indice"; column-gap: clamp(40px, 5vw, 80px); row-gap: 10px; align-items: center; }
+  .onde__cabeca { grid-area: cabeca; }
+  .onde__mapa { grid-area: mapa; margin-inline: -24px 0; }
+  .onde__indice { grid-area: indice; }
+}
+.onde__indice-cabeca {
+  display: flex; justify-content: space-between; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--linha);
+  font: 600 0.7rem/1 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2);
+}
+.indice-livro { list-style: none; margin: 0; padding: 0; }
+.indice-livro a {
+  display: flex; align-items: baseline; gap: 10px; padding: 11px 0; text-decoration: none; color: var(--tinta);
+  transition: color 0.25s;
+}
+.indice-livro__nome { font-family: var(--f-display), Didot, serif; font-size: 1.32rem; line-height: 1.1; white-space: nowrap; }
+.indice-livro__pontos { flex: 1; min-width: 18px; border-bottom: 1.5px dotted rgba(11, 21, 48, 0.32); transform: translateY(-5px); }
+.indice-livro__n { font-family: var(--f-display), Didot, serif; font-size: 1.32rem; line-height: 1.1; color: var(--azul); font-variant-numeric: lining-nums tabular-nums; min-width: 1.2ch; text-align: right; }
+.indice-livro a:hover, .indice-livro a:focus-visible { color: var(--azul); }
+.indice-livro a:hover .indice-livro__pontos { border-bottom-color: var(--azul); }
+/* na home o «onde vendo» vive numa faixa azul muito pálida de margem a margem, que entra do papel e sai para o azul-noite
+   do rodapé dentro do padding de baixo da secção */
+.bloco-imoveis .onde { position: relative; isolation: isolate; --fundo-mapa: var(--palido); }
+.bloco-imoveis .onde::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: calc(-1 * clamp(60px, 7vw, 100px)); bottom: calc(-1 * clamp(90px, 10vw, 140px)); left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background: linear-gradient(to bottom, rgba(237, 241, 248, 0), var(--palido) clamp(60px, 7vw, 100px), var(--palido) calc(100% - clamp(90px, 10vw, 140px)), var(--noite) 100%);
+}
+/* ---------- mapa v6: o pormenor do Oeste e Leiria, com Portugal em inserção no canto ---------- */
+.mapa2 { position: relative; max-width: 760px; }
+.mapa2 svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .mapa2__terra { fill: rgba(11, 21, 48, 0.045); stroke: var(--tinta); stroke-width: 1; stroke-opacity: 0.4; stroke-linejoin: round; }
 .mapa2__terra--regiao { stroke: none; }
 /* o pormenor não tem caixa: a terra dissolve-se no papel antes das bordas (máscara SVG no mapa.tsx) */
@@ -528,17 +645,22 @@ html.sem-movimento .selo__anel { animation: none; }
 .zonas:has(li[data-zona="batalha"]:hover) .mapa2__zona[data-zona="batalha"] text,
 .zonas:has(li[data-zona="nazare"]:hover) .mapa2__zona[data-zona="nazare"] text,
 .zonas:has(li[data-zona="leiria"]:hover) .mapa2__zona[data-zona="leiria"] text { fill: var(--azul); }
-/* telemóvel: o pormenor ocupa a largura toda e o país fica pequeno no mar, em cima à esquerda */
+/* telemóvel: o pormenor de margem a margem, letras maiores; o índice em duas colunas curtas */
 @media (max-width: 999px) {
-  .mapa2 { display: block; }
-  .mapa2__pais { position: absolute; left: max(var(--margem), var(--sa-l)); top: 0; width: 15% !important; z-index: 1; }
-  .mapa2__pais .mapa2__cidade text, .mapa2__pais .mapa2__caixa-nome { display: none; }
-  .mapa2__pais .mapa2__terra { stroke-width: 2; }
-  .mapa2__regiao .mapa2__mar { display: none; }
   .mapa2__zona text { font-size: 19px; }
   .mapa2__ponto { r: 6.5px; }
   .mapa2__pulso { r: 7.5px; }
+  .mapa2 .mapa2__caixa-nome { font-size: 14px; }
+  .onde__mapa { margin-top: -4px; }
+  .indice-livro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  .indice-livro a { padding: 9px 0; gap: 6px; }
+  .indice-livro__nome, .indice-livro__n { font-size: 1.08rem; }
+  .onde__indice-cabeca { display: none; }
+  .onde__indice { border-top: 1px solid var(--linha); padding-top: 4px; padding-bottom: calc(var(--fixo-h, 64px) + var(--sa-b)); } /* a pílula fixa nunca tapa a última linha */
 }
+.mapa2 .mapa2__caixa-nome { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.mapa2__insercao .mapa2__terra { fill: rgba(11, 21, 48, 0.06); stroke-opacity: 0.45; }
+.mapa2__cidade-ponto { fill: var(--tinta-2); opacity: 0.6; }
 @keyframes pulso { 0% { opacity: 0.45; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3); } }
 @keyframes zona-entra { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -547,56 +669,8 @@ html.sem-movimento .selo__anel { animation: none; }
     html.js:not(.sem-movimento) .mapa2__zona { animation: zona-entra linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 4%) cover calc(22% + var(--i) * 4%); }
   }
 }
-.zonas__indice .t2 { margin-top: 2px; }
-.indice-zonas { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--linha); }
-.indice-zonas li { border-bottom: 1px solid var(--linha); }
-.indice-zonas a { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 15px 2px; text-decoration: none; color: inherit; transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-.indice-zonas a:hover { padding-left: 10px; }
-.indice-zonas__nome { font-family: var(--f-display), serif; font-size: 1.35rem; line-height: 1.1; }
-.indice-zonas__n { align-self: center; font-size: 0.85rem; font-weight: 600; color: var(--azul); white-space: nowrap; }
-.indice-zonas__locais { grid-column: 1 / -1; font-size: 0.86rem; color: var(--tinta-2); }
-.legenda-ponto { display: inline-block; width: 8px; height: 8px; border-radius: 99px; background: var(--azul); vertical-align: middle; margin-right: 4px; }
-.legenda-ponto--vendido { background: var(--papel); box-shadow: inset 0 0 0 2px var(--vermelho); margin-left: 14px; }
-@media (max-width: 999px) {
-  /* telemóvel: título, depois o mapa de margem a margem, depois o índice */
-  .zonas__indice { display: contents; }
-  .zonas__indice > .rotulo, .zonas__indice > .t2, .zonas__indice > .lead { order: 0; }
-  .zonas__indice > .t2 { margin-top: -8px; }
-  .zonas__mapa { order: 1; margin-top: 10px; }
-  .indice-zonas, .zonas__indice > .pequeno { order: 2; }
-  .indice-zonas { margin-top: 6px; }
-  /* v5: régua de duas colunas curtas, sem a lista de lugares; o mapa mais baixo */
-  .indice-zonas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; border-top: 0; }
-  .indice-zonas a { grid-template-columns: 1fr; gap: 1px; padding: 9px 0; }
-  .indice-zonas a:hover { padding-left: 0; }
-  .indice-zonas li { border-top: 1px solid var(--linha); border-bottom: 0; }
-  .indice-zonas__nome { font-size: 1.12rem; }
-  .indice-zonas__n { font-size: 0.78rem; }
-  .indice-zonas__locais { display: none; }
-  .zonas .mapa2__regiao { height: 236px; }
-}
 
-/* ---------- /imoveis: «Não encontrou a casa certa?» com as zonas em etiquetas finas (v4, 29/11/2026) ----------
-   Computador: etiquetas em linha, com o número de casas; passar numa acende a zona no mapa.
-   Telemóvel: régua de duas colunas, nome por cima e número por baixo, com espaço próprio depois do botão. */
-.zonas--procura { align-items: center; }
-.procura__acoes { margin-top: 26px; }
-.procura__rotulo { margin: 46px 0 14px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tinta-2); }
-.regua-zonas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 8px; }
-.regua-zonas a {
-  display: inline-flex; align-items: baseline; gap: 9px; padding: 8px 14px 9px; border-radius: 999px;
-  border: 1px solid var(--linha); background: rgba(255, 255, 255, 0.55); color: var(--tinta); text-decoration: none;
-  font-size: 0.95rem; font-weight: 600; transition: border-color 0.25s, background 0.25s, color 0.25s;
-}
-.regua-zonas__n { font-size: 0.78rem; font-weight: 600; color: var(--azul); white-space: nowrap; }
-.regua-zonas a:hover, .regua-zonas a:focus-visible { border-color: var(--azul); background: #fff; }
-@media (max-width: 999px) {
-  .zonas--procura .zonas__mapa { order: 1; margin-top: 30px; }
-  .procura { display: contents; }
-  .procura > .t2, .procura > .lead, .procura__acoes { order: 0; }
-  .procura__rotulo, .regua-zonas { order: 2; }
-  .procura__rotulo { margin: 28px 0 4px; }
-  .regua-zonas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
-  .regua-zonas a { display: grid; gap: 1px; padding: 9px 0; border: 0; border-top: 1px solid var(--linha); border-radius: 0; background: none; }
-  .regua-zonas__nome { font-family: var(--f-display), serif; font-size: 1.12rem; font-weight: 500; line-height: 1.1; }
-}
+/* ---------- /imoveis: «Não encontrou a casa certa?» numa faixa própria, depois do mapa (v6) ---------- */
+.procura-faixa { display: grid; gap: 18px; align-items: center; }
+.procura-faixa .lead { margin-top: 10px; max-width: 46ch; }
+@media (min-width: 900px) { .procura-faixa { grid-template-columns: 1fr auto; gap: 48px; } }

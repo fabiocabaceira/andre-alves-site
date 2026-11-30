@@ -16,6 +16,9 @@
   --azul-2: #1450b8;
   --noite: #0a1f4d; /* o azul profundo de ambiente: o capítulo de vender e o rodapé */
   --noite-2: #0f2b63;
+  /* v6 (30/11): o ritmo de fundos. Azul muito pálido (o papel frio RE/MAX) e papel com um toque de vermelho. */
+  --palido: #edf1f8;
+  --rosa: #f8ede9;
   --vermelho: #dc1c2e;
   --vermelho-2: #b8111f;
   --wa: #25d366;

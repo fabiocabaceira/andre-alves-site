@@ -4,7 +4,8 @@ import { PAIS, REGIAO, contornoPais, costaRegiao, terraRegiao } from '@/content/
 
 /**
  * Mapa v3 (29/11/2026). O Tomás chumbou o v2 (leque de linhas a sair de Turquel, pontos sem nome, nomes encavalitados).
- * Agora são dois desenhos sem moldura, a viver no fundo da página:
+ * v6 (30/11): um desenho só. O pormenor é o protagonista e Portugal inteiro é uma inserção pequena no canto dele.
+ * Antes eram dois desenhos sem moldura, lado a lado:
  *   1. Portugal continental inteiro, com o contorno real do Natural Earth 1:10M (domínio público, gerado offline por
  *      research/ferramentas/gerar-mapa-portugal.ts), Porto e Lisboa para orientar e a caixa da região dele;
  *   2. o pormenor ampliado dessa caixa (Oeste e Leiria): costa real, as sete zonas como pontos a pulsar devagar,
@@ -24,6 +25,9 @@ const CIDADES = [
   { nome: 'Lisboa', lat: 38.7223, lon: -9.1393 },
 ];
 
+/** A inserção de Portugal: canto de cima à esquerda do pormenor, sobre o mar. */
+const INS = { x: 10, y: 8, k: 0.2 } as const;
+
 export function Mapa({ lang, destaque }: { lang: Lang; destaque?: string }) {
   const cx0 = px(REGIAO.oeste);
   const cx1 = px(REGIAO.leste);
@@ -32,18 +36,6 @@ export function Mapa({ lang, destaque }: { lang: Lang; destaque?: string }) {
   const nomeRegiao = lang === 'pt' ? 'Oeste e Leiria' : 'West and Leiria';
   return (
     <div className={`mapa2${destaque ? ' mapa2--destaque' : ''}`}>
-      <svg className="mapa2__pais" viewBox={`0 0 ${PAIS.w} ${PAIS.h}`} aria-hidden="true">
-        <path className="mapa2__terra" d={contornoPais} />
-        {CIDADES.map((c) => (
-          <g key={c.nome} className="mapa2__cidade">
-            <circle cx={px(c.lon)} cy={py(c.lat)} r="3.2" />
-            <text x={px(c.lon) + 9} y={py(c.lat) + 4.5}>{c.nome}</text>
-          </g>
-        ))}
-        <rect className="mapa2__caixa" x={cx0} y={cy0} width={cx1 - cx0} height={cy1 - cy0} rx="3" />
-        <text className="mapa2__caixa-nome" x={cx1 + 10} y={(cy0 + cy1) / 2 + 4.5}>{nomeRegiao}</text>
-      </svg>
-
       <svg
         className="mapa2__regiao"
         viewBox={`0 0 ${REGIAO.w} ${REGIAO.h}`}
@@ -64,7 +56,16 @@ export function Mapa({ lang, destaque }: { lang: Lang; destaque?: string }) {
           <path className="mapa2__terra mapa2__terra--regiao" d={terraRegiao} />
           <path className="mapa2__costa" d={costaRegiao} />
         </g>
-        <text className="mapa2__mar" x="40" y="112">{lang === 'pt' ? 'Atlântico' : 'Atlantic'}</text>
+        {/* v6: Portugal inteiro como inserção discreta no canto (o mar), só para situar. Sem nomes, sem segundo mapa solto. */}
+        <g className="mapa2__insercao" transform={`translate(${INS.x} ${INS.y}) scale(${INS.k})`}>
+          <path className="mapa2__terra" d={contornoPais} vectorEffect="non-scaling-stroke" />
+          {CIDADES.map((c) => (
+            <circle key={c.nome} className="mapa2__cidade-ponto" cx={px(c.lon)} cy={py(c.lat)} r={2.4 / INS.k * 0.9} />
+          ))}
+          <rect className="mapa2__caixa" x={cx0} y={cy0} width={cx1 - cx0} height={cy1 - cy0} rx="3" vectorEffect="non-scaling-stroke" />
+        </g>
+        <text className="mapa2__caixa-nome" x={INS.x} y={INS.y + PAIS.h * INS.k + 14}>{nomeRegiao}</text>
+        <text className="mapa2__mar" x="22" y="300">{lang === 'pt' ? 'Atlântico' : 'Atlantic'}</text>
         {zonas.map((z, i) => {
           const x = rx(z.lon);
           const y = ry(z.lat);
