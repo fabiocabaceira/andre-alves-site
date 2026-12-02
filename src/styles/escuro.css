@@ -427,16 +427,16 @@
 .avaliar__cartao .form-ok__mensagem { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; }
 
 /* ---------- ondas WebGL («Waves» do 21st.dev) atrás do formulário de avaliação, com as cores RE/MAX ----------
-   O canvas vai virado (scaleY -1): a tinta fica em cima, onde está o título, e o azul RE/MAX com as cristas
+   02/12: agora é a «Seda» (fitas em degradé, seda-frag.ts), sem virar o canvas; antes: a tinta em cima e o azul RE/MAX com as cristas
    vermelhas nasce por baixo do cartão (o mesmo lugar do halo vermelho, que sai quando o WebGL liga).
    Desvanece em cima e em baixo para encostar às secções vizinhas sem aresta. Sem WebGL: fica o fundo CSS. */
 .avaliar { isolation: isolate; }
 .ondas {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block;
-  transform: scaleY(-1); opacity: 0; transition: opacity 1.4s var(--curva);
+  opacity: 0; transition: opacity 1.4s var(--curva);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 72%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 72%, transparent 100%);
 }
-.ondas[data-ligado] { opacity: 0.8; }
+.ondas[data-ligado] { opacity: 1; }
 .avaliar:has(.ondas[data-ligado]) { background: var(--papel); }
 @media (prefers-reduced-motion: reduce) { .ondas { transition: none; } }
