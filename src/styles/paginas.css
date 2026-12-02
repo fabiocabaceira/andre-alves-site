@@ -143,7 +143,17 @@
 
 /* ---------- vender: prova ---------- */
 .prova__grelha { display: grid; gap: 34px; align-items: center; }
-.numeros--claro span { color: var(--tinta-2); }
+/* v9b: a lista de /vender não tinha estilo próprio (números colados ao texto); passa a três colunas com fio de 1 px */
+.numeros--claro li { display: grid; gap: 10px; align-content: start; padding: 22px 0; border-bottom: 1px solid var(--linha); }
+.numeros--claro strong { font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.7rem); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.numeros--claro li > span { display: grid; gap: 6px; font-size: 0.95rem; line-height: 1.4; }
+.numeros--claro small { font: 600 0.68rem/1.2 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+@media (min-width: 760px) {
+  .numeros--claro { border-bottom: 1px solid var(--linha); }
+  .numeros--claro li { border-bottom: 0; padding: 26px 18px 24px 0; }
+  .numeros--claro li + li { border-left: 1px solid var(--linha); padding-left: clamp(16px, 2vw, 28px); }
+}
+.numeros--claro li > span { color: var(--tinta-2); }
 .numeros--claro small { color: #56617b; }
 .numeros--claro strong { color: var(--azul); }
 .prova__foto { margin: 0; }

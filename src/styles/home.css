@@ -70,7 +70,7 @@
   .hero__grelha, .hero__texto { display: contents; }
   .hero__cabeca { order: 1; position: relative; z-index: 2; padding-inline: max(var(--margem), var(--sa-l)) max(var(--margem), var(--sa-r)); }
   .hero__cabeca .rotulo { margin-bottom: 10px; }
-  .hero__titulo { font-size: clamp(2.2rem, 9.8vw, 2.9rem); }
+  .hero__titulo { font-size: clamp(2.1rem, 9.2vw, 2.7rem); }
   .hero__titulo em { display: inline; }
   .hero__linha { display: none; }
   .hero__foto {
@@ -105,14 +105,18 @@
   .hero__foto picture { position: absolute; display: block; width: 134%; height: 134%; left: -19%; top: -30%; }
   .hero__foto img { object-position: 46% 100%; }
   /* v4: o bloco do título encosta ao fundo do hero com uma margem pequena; a foto sobe (a cabeça perto do topo) */
-  .hero__grelha { position: relative; display: flex; align-items: center; padding-top: var(--nav-total); }
-  .hero__texto { max-width: 40rem; padding-block: 24px clamp(48px, 8svh, 96px); }
-  .hero__titulo { font-size: clamp(2.8rem, min(5vw, 9svh), 5.4rem); line-height: 0.98; letter-spacing: -0.018em; }
+  /* v9b/v10 (02/12, Tomás): sem a frase das zonas; o bloco desce para perto do terço de baixo e o título fica mais
+     largo (~+18 %) e mais baixo: duas linhas em vez de três. */
+  .hero__grelha { position: relative; display: flex; align-items: flex-end; padding-top: var(--nav-total); }
+  .hero__texto { max-width: 47rem; padding-block: 24px clamp(64px, 12svh, 128px); }
+  .hero__titulo { font-size: clamp(2.6rem, min(3.8vw, 7.4svh), 4.3rem); line-height: 1.02; letter-spacing: -0.018em; max-width: 11.4em; }
+  .hero__titulo em { display: inline; }
+  /* a foto encosta mais à direita para o título largo não tocar nas mãos do André */
+  .hero__foto { right: -6vw; }
   .hero__linha { font-size: clamp(1.08rem, 1.3vw, 1.28rem); }
   .hero__acoes .btn { min-height: 58px; padding-inline: 30px; font-size: 1.05rem; }
   .hero__linha { margin-top: clamp(12px, 2.2svh, 22px); }
   .hero__acoes { margin-top: clamp(20px, 3.6svh, 34px); }
-  .hero__titulo em { white-space: normal; }
 }
 
 /* ---------- 2. quem sou ---------- */
@@ -175,24 +179,27 @@
 
 /* os números: uma régua. Telemóvel: linhas iguais (número à esquerda, data à direita, explicação por baixo) */
 .numeros { list-style: none; margin: clamp(10px, 2vw, 24px) 0 0; padding: 0; display: grid; border-top: 1px solid var(--linha); position: relative; z-index: 2; }
+/* v9b (02/12, Tomás: «ocupa demasiado espaço ao alto»): uma faixa baixa. Em cada número, o valor à esquerda e,
+   ao lado, a data em linha pequena por cima do rótulo. No computador cabe numa linha por coluna (~90 px de faixa);
+   no telemóvel são três linhas compactas (~190 px no total), sem blocos altos empilhados. */
 .numero {
-  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "valor quando" "rotulo rotulo";
-  align-items: baseline; gap: 8px 16px; padding: 22px 0; border-bottom: 1px solid var(--linha);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "valor quando" "valor rotulo";
+  align-items: center; align-content: center; gap: 3px 16px; padding: 11px 0; border-bottom: 1px solid var(--linha);
 }
-.numero__quando { grid-area: quando; font: 600 0.7rem/1.2 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2); text-align: right; }
+.numero__quando { grid-area: quando; align-self: end; font: 600 0.64rem/1.2 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2); }
 .numero__valor {
-  grid-area: valor; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(2.6rem, 1.9rem + 2.6vw, 4.4rem);
+  grid-area: valor; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(2rem, 1.6rem + 1.1vw, 2.6rem);
   line-height: 1; letter-spacing: -0.02em; color: var(--tinta); font-variant-numeric: lining-nums; white-space: nowrap;
 }
 .numero:first-child .numero__valor { color: var(--azul); }
-.numero__valor small { font-size: 0.46em; color: var(--azul); letter-spacing: 0; }
-.numero__rotulo { grid-area: rotulo; color: var(--tinta-2); font-size: 0.98rem; line-height: 1.4; max-width: 28ch; }
+.numero__valor small { font-size: 0.5em; color: var(--azul); letter-spacing: 0; }
+.numero__rotulo { grid-area: rotulo; align-self: start; color: var(--tinta-2); font-size: 0.9rem; line-height: 1.35; }
 @media (min-width: 760px) {
-  .numeros { grid-template-columns: 1.4fr 1fr 1fr; border-bottom: 1px solid var(--linha); }
-  .numero { grid-template-columns: 1fr; grid-template-areas: "quando" "valor" "rotulo"; border-bottom: 0; padding: 30px 24px 28px 0; gap: 14px; }
-  .numero__quando { text-align: left; }
-  .numero + .numero { border-left: 1px solid var(--linha); padding-left: clamp(24px, 3vw, 48px); }
+  .numeros { grid-template-columns: 1.6fr 1fr 1fr; border-bottom: 1px solid var(--linha); }
+  .numero { border-bottom: 0; padding: 22px 20px 22px 0; gap: 4px 18px; }
+  .numero + .numero { border-left: 1px solid var(--linha); padding-left: clamp(20px, 2.4vw, 36px); }
 }
+@media (min-width: 1100px) { .numero__rotulo { white-space: nowrap; } }
 
 /* a escada dos prémios, com os símbolos verdadeiros */
 .premios { margin-top: clamp(80px, 9vw, 130px); }
@@ -396,25 +403,11 @@
 }
 .selo-v__balao .selo-v__gomo--r { stroke: var(--vm); }
 /* telemóvel v5 (29/11): a cena cabe num ecrã. A palavra mais pequena com o selo ao lado, os passos numa lista curta. */
-@media (max-width: 899px) {
-  .cena { padding: 60px 0 52px; }
-  .palavra { font-size: min(15.5vw, 120px); margin-top: 14px; padding-right: 92px; }
-  .selo-v { top: 50%; right: 0; width: 84px; margin-top: -48px; }
-  .passos-v { margin-top: 30px; gap: 14px; }
-  .passos-v li { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; padding-top: 14px; }
-  .passos-v li::after { top: -3px; }
-  .passos-v__n { grid-row: 1 / span 2; padding-top: 6px; }
-  .passos-v__titulo { margin: 0 0 3px; font-size: 1.3rem; }
-  .passos-v p { font-size: 0.92rem; line-height: 1.45; }
-  .cena__cta { margin-top: 28px; }
-}
 /* os três passos, com uma linha que se desenha */
 .passos-v { list-style: none; margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; display: grid; gap: 30px; width: 100%; }
 @media (min-width: 900px) { .passos-v { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
 .passos-v li {
-  --v: clamp(0, var(--p) / 0.7, 1);
-  position: relative; padding-top: 24px;
-  opacity: calc(0.12 + 0.88 * var(--v)); transform: translateY(calc((1 - var(--v)) * 22px));
+  position: relative; padding-top: 24px; /* v9b: sem opacidade nem subida no texto; só a linha se desenha */
 }
 .passos-v li::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: rgba(255, 255, 255, 0.26); transform: scaleX(clamp(0, var(--p), 1)); transform-origin: 0 50%; }
 .passos-v li::after { content: ""; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--vm); }
@@ -422,26 +415,48 @@
 .passos-v__titulo { margin: 12px 0 8px; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1.1; }
 .passos-v p { margin: 0; color: rgba(255, 255, 255, 0.76); max-width: 32ch; font-size: 1rem; }
 .cena__cta { margin-top: clamp(36px, 5vw, 56px); }
-/* computador v6 (30/11, «enorme, obriga a muito scroll»): tudo o mesmo, em menos de um ecrã. A palavra mais baixa com
-   o selo AO LADO dela (grelha de duas colunas), o traço por baixo, os três passos logo a seguir e o botão na mesma
-   linha de baixo. A escala acompanha a altura do ecrã (svh), por isso a 1440x900 e a 1920x1080 cabe num ecrã. */
+/* telemóvel v9b: depois das regras de base dos passos, para as vencer */
+@media (max-width: 899px) {
+  /* v9b (02/12, «ocupar menos espaço»): passos numa lista apertada, número ao lado do título, texto logo por baixo */
+  .cena { padding: 48px 0 44px; }
+  .palavra { font-size: min(15.5vw, 120px); margin-top: 12px; padding-right: 92px; }
+  .selo-v { top: 50%; right: 0; width: 84px; margin-top: -48px; }
+  .passos-v { margin-top: 24px; gap: 0; }
+  .passos-v li { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; padding: 12px 0 13px; }
+  .passos-v li::after { top: -3px; }
+  .passos-v__n { grid-row: 1 / span 2; padding-top: 5px; }
+  .passos-v__titulo { margin: 0 0 2px; font-size: 1.2rem; }
+  .passos-v p { font-size: 0.9rem; line-height: 1.4; }
+  .cena__cta { margin-top: 18px; }
+}
+
+/* computador v9b (02/12, Tomás: «reorganiza para ocupar menos espaço»): duas colunas. À esquerda o lema e o VENDIDO
+   (mais pequeno) com o selo encostado; à direita os três passos empilhados e o botão no fim da coluna, a usar o espaço
+   vazio que havia à direita. Cerca de metade da altura da v6. Nada preso ao scroll: as animações (risco, traço, selo)
+   continuam a acontecer enquanto se desce. */
 @media (min-width: 900px) {
-  .cena { padding: clamp(64px, 9svh, 104px) 0 clamp(52px, 7svh, 80px); }
-  .cena__grelha { grid-template-columns: 1fr auto; column-gap: 40px; align-items: end; }
-  .cena__grelha > .rotulo, .cena__frase, .palavra, .passos-v { grid-column: 1 / -1; }
-  .cena__frase { font-size: clamp(1.5rem, 0.9rem + 1.3vw, 2.2rem); }
+  .cena { padding: clamp(40px, 5.4svh, 60px) 0 clamp(38px, 5svh, 56px); }
+  .cena__grelha {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(40px, 5vw, 88px); align-items: start;
+  }
+  .cena__grelha > .rotulo { grid-column: 1; grid-row: 1; }
+  .cena__frase { grid-column: 1; grid-row: 2; font-size: clamp(1.4rem, 0.9rem + 1vw, 2rem); }
   .palavra {
-    display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: clamp(28px, 3vw, 56px);
-    margin-top: clamp(10px, 2svh, 22px); font-size: min(11.5vw, 19svh, 188px);
+    grid-column: 1; grid-row: 3 / 5; align-self: center;
+    display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: clamp(14px, 1.6vw, 26px);
+    margin-top: clamp(8px, 1.6svh, 18px); font-size: min(7.8vw, 17svh, 118px);
   }
   .palavra__linha { grid-column: 1; grid-row: 1; }
   .palavra__traco { grid-column: 1; grid-row: 2; width: 100%; }
-  .selo-v { position: relative; grid-column: 2; grid-row: 1 / span 2; top: auto; right: auto; width: min(12vw, 21svh, 176px); }
-  .passos-v { margin-top: clamp(24px, 4svh, 44px); }
-  .passos-v li { padding-top: 18px; }
-  .passos-v__titulo { margin: 8px 0 6px; font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.75rem); }
-  .passos-v p { font-size: 0.96rem; }
-  .cena__cta { margin-top: clamp(22px, 3.4svh, 36px); }
+  .selo-v { position: relative; grid-column: 2; grid-row: 1 / span 2; top: auto; right: auto; width: min(7.4vw, 14svh, 104px); }
+  .passos-v { grid-column: 2; grid-row: 1 / 4; grid-template-columns: 1fr; gap: 0; margin: 0; align-self: center; }
+  .passos-v li { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; padding: 11px 0 12px; }
+  .passos-v__n { grid-row: 1 / span 2; padding-top: 6px; }
+  .passos-v__titulo { margin: 0 0 2px; font-size: clamp(1.15rem, 0.95rem + 0.4vw, 1.4rem); }
+  .passos-v p { font-size: 0.88rem; line-height: 1.4; max-width: none; }
+  @media (min-width: 1200px) { .passos-v p { white-space: nowrap; } }
+  .cena__cta { grid-column: 2; grid-row: 4; margin-top: clamp(14px, 2svh, 22px); }
 }
 
 /* ---------- 4b. avaliação: continua o azul da cena (o mesmo capítulo), cartão branco por cima, compacto ---------- */
@@ -656,7 +671,7 @@ html.sem-movimento .selo__anel { animation: none; }
   @supports (animation-timeline: view()) {
     html.js:not(.sem-movimento) .rota__linha { view-timeline: --rota block; }
     html.js:not(.sem-movimento) .rota__linha::before { animation: rota-desenha linear both; animation-timeline: --rota; animation-range: cover 4% cover 30%; }
-    html.js:not(.sem-movimento) .paragem > a { animation: paragem-acende linear both; animation-timeline: --rota; animation-range: cover calc(4% + var(--i) * 3.6%) cover calc(8.5% + var(--i) * 3.6%); }
+    /* v9b: o texto das zonas já não acende por opacidade (contraste falso a 0,18, falha da casa); só a linha e o ponto mexem */
     html.js:not(.sem-movimento) .paragem__ponto { animation: ponto-acende linear both; animation-timeline: --rota; animation-range: cover calc(4% + var(--i) * 3.6%) cover calc(8.5% + var(--i) * 3.6%); }
     @media (max-width: 899px) {
       html.js:not(.sem-movimento) .rota__linha::before { animation-name: rota-desenha-v; animation-range: cover 5% cover 45%; }
@@ -719,3 +734,90 @@ html.sem-movimento .selo__anel { animation: none; }
 .procura-faixa { display: grid; gap: 18px; align-items: center; }
 .procura-faixa .lead { margin-top: 10px; max-width: 46ch; }
 @media (min-width: 900px) { .procura-faixa { grid-template-columns: 1fr auto; gap: 48px; } }
+
+/* ==========================================================================
+   v10 claro (02/12): as mudanças de formato da v9b escura, com as cores da v7 branca.
+   Menos espaço morto entre secções, e o formulário de avaliação refeito para o claro:
+   cartão branco com borda fina sobre o papel, passos numerados, mosaicos com ícone de traço,
+   campos em caixa, «Seguinte»/«Enviar» em vermelho RE/MAX e a garantia do WhatsApp com escudo.
+   ========================================================================== */
+.quem { padding-bottom: clamp(24px, 5vw, 80px); }
+.avaliar { padding-bottom: clamp(48px, 5vw, 72px); }
+.bloco-imoveis { padding-bottom: clamp(72px, 7vw, 100px); }
+
+.avaliar__cartao {
+  border-radius: 20px; padding: 26px 18px 20px;
+  box-shadow: 0 0 0 1px rgba(11, 21, 48, 0.08), 0 34px 70px -36px rgba(7, 26, 69, 0.45);
+}
+@media (min-width: 700px) { .avaliar__cartao { padding: 34px 40px 26px; } }
+
+/* passos */
+.form-av .form-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px; }
+.form-av .form-passos li { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; position: relative; font-size: 0.82rem; font-weight: 600; color: var(--tinta-2); }
+.form-av .form-passos li::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--nevoa-2); }
+.form-av .form-passos li[data-feito="true"]::before { background: var(--azul); }
+.form-av .form-passos li[aria-current="step"] { color: var(--tinta); }
+.form-av .form-passos li[aria-current="step"]::before { background: var(--vermelho); }
+.form-passos__n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 0.76rem/1 var(--f-texto), sans-serif; box-shadow: inset 0 0 0 1px rgba(11, 21, 48, 0.28); }
+.form-av li[aria-current="step"] .form-passos__n { background: var(--vermelho); box-shadow: none; color: #fff; }
+.form-av li[data-feito="true"] .form-passos__n { background: var(--azul); box-shadow: none; color: #fff; }
+.form-passos__nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 459px) {
+  .form-av .form-passos { gap: 6px; }
+  .form-av .form-passos li { gap: 7px; font-size: 0.74rem; }
+  .form-passos__n { width: 22px; height: 22px; font-size: 0.7rem; }
+}
+
+/* perguntas e opções */
+.form-av .form-corpo { gap: 18px; }
+.form-av .grupo > legend, .form-av .campo > span { font-size: 0.95rem; font-weight: 600; color: var(--tinta); margin-bottom: 10px; }
+.form-av .chip span {
+  min-height: 46px; border-radius: 12px; border: 1px solid var(--linha); background: #fff; color: var(--tinta); font-weight: 500;
+  transition: background-color 0.2s var(--curva), border-color 0.2s var(--curva), color 0.2s var(--curva);
+}
+.form-av .chip:hover span { border-color: var(--azul); }
+.form-av .chip input:checked + span { background: var(--azul); border-color: var(--azul); color: #fff; }
+.form-av .chip input:focus-visible + span { outline: 2px solid var(--azul-2); outline-offset: 2px; }
+
+/* tipo de imóvel: mosaicos com ícone */
+.form-av .chips--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .form-av .chips--tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+.form-av .chips--tiles .chip span { flex-direction: column; gap: 8px; min-height: 80px; padding: 12px 8px 10px; border-radius: 14px; font-size: 0.92rem; background: var(--papel); }
+@media (max-width: 559px) { .form-av .chips--tiles .chip span { flex-direction: row; justify-content: flex-start; min-height: 60px; padding: 10px 14px; gap: 12px; } }
+.form-av .chips--tiles svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--azul); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.form-av .chips--tiles .chip input:checked + span { background: #eef3fc; border-color: var(--azul); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--azul); }
+.form-av .chips--tiles .chip input:checked + span::after { content: ""; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--vermelho); }
+
+/* campos em caixa, a seta do select desenhada */
+.form-av .campo input, .form-av .campo select, .form-av .campo textarea {
+  border: 1px solid var(--linha); border-radius: 12px; background-color: #fff; padding: 12px 14px; min-height: 48px; color: var(--tinta); font-size: 1rem;
+  transition: border-color 0.2s var(--curva), box-shadow 0.2s var(--curva);
+}
+.form-av .campo select {
+  padding-right: 42px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003da5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 18px 18px;
+}
+.form-av .campo select:has(option[value=""]:checked) { color: var(--tinta-2); }
+.form-av .campo :is(input, select, textarea):hover { border-color: #b9b0a2; }
+.form-av .campo :is(input, select, textarea):focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.12); outline: none; }
+.form-av .campo [aria-invalid="true"], .form-av .grupo[aria-invalid="true"] .chip span { border-color: var(--vermelho); }
+.form-av .erro { color: var(--vermelho-2); }
+.form-av .visto input { accent-color: var(--vermelho); }
+
+/* ações: avançar em vermelho, a garantia por baixo */
+.form-av .form-acoes { margin-top: 22px; }
+.form-acoes__vazio { flex: 1; }
+.form-av__seguinte, .form-av [data-cta="formulario-enviar"] { --bg: var(--vermelho); --fg: #fff; min-width: 170px; box-shadow: 0 14px 30px -16px rgba(220, 28, 46, 0.7); }
+.form-av__seguinte::after { content: "→"; margin-left: 10px; transition: transform 0.2s var(--curva); }
+.form-av__seguinte:hover, .form-av [data-cta="formulario-enviar"]:hover { background: var(--vermelho-2); }
+.form-av__seguinte:hover::after { transform: translateX(3px); }
+@media (max-width: 559px) {
+  .form-av .form-acoes { flex-wrap: nowrap; }
+  .form-acoes__vazio { display: none; }
+  .form-av .form-acoes .btn { flex: 1; min-width: 0; }
+  .form-av [data-anterior] { flex: 0 0 auto; padding-inline: 18px; }
+}
+.form-av__garantia { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--nevoa-2); font-size: 0.86rem; color: var(--tinta-2); }
+.form-av__garantia svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--azul); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 559px) { .form-av__garantia { justify-content: center; text-align: center; } }

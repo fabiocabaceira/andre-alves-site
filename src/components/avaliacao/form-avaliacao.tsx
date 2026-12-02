@@ -10,6 +10,14 @@ type Erros = Partial<Record<Campo, string>>;
 /** Os campos que travam cada passo (skill formulario-etapas: só os do ecrã atual travam o «Seguinte»). */
 const GRUPOS: Campo[][] = [['tipo', 'zona'], ['prazo'], ['nome', 'telefone', 'consentimento']];
 
+/** v9b (02/12): ícones de traço para o tipo de imóvel, pela ordem de t.tipos (apartamento, moradia, terreno, outro). */
+const ICONES_TIPO = [
+  <svg key="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4.5h10V21M15 9h4v12M3 21h18M8 8h1.5M10.5 8H12M8 11.5h1.5M10.5 11.5H12M8 15h1.5M10.5 15H12" /></svg>,
+  <svg key="m" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" /></svg>,
+  <svg key="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5 8 9l4 5 3-3.5 6 8M3 18.5h18M15.5 6.5a1.5 1.5 0 1 0 0-.01" /></svg>,
+  <svg key="o" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5a4 4 0 1 1 3.2-6.4M11 12h10M17.5 12v3M20.5 12v2" /></svg>,
+];
+
 /**
  * Avaliação em três passos (molde do Tomás Marques, /vender), com o que lá faltava:
  *  - campos não controlados, lidos do formulário (FormData): o preenchimento automático do telemóvel nunca se perde;
@@ -108,10 +116,10 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
     } catch {}
   };
 
-  const chips = (nome: Campo, opcoes: string[], legenda: string, aoMudar?: (v: string) => void, colunas = 4) => (
+  const chips = (nome: Campo, opcoes: string[], legenda: string, aoMudar?: (v: string) => void, colunas = 4, icones?: React.ReactNode[]) => (
     <fieldset className="grupo" style={{ '--cols': colunas } as React.CSSProperties} aria-invalid={erros[nome] ? true : undefined} aria-describedby={`erro-${nome}`}>
       <legend>{legenda}</legend>
-      <div className="chips" data-n={opcoes.length} data-curtas={opcoes.every((o) => o.length <= 8) ? '' : undefined}>
+      <div className={icones ? 'chips chips--tiles' : 'chips'} data-n={opcoes.length} data-curtas={opcoes.every((o) => o.length <= 8) ? '' : undefined}>
         {opcoes.map((o) => (
           <label className="chip" key={o}>
             <input
@@ -124,7 +132,10 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
               }}
               aria-invalid={erros[nome] ? true : undefined}
             />
-            <span>{o}</span>
+            <span>
+              {icones?.[opcoes.indexOf(o)]}
+              {o}
+            </span>
           </label>
         ))}
       </div>
@@ -166,7 +177,8 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
       <ol className="form-passos">
         {t.passos.map((p, i) => (
           <li key={p} aria-current={i === passo ? 'step' : undefined} data-feito={i < passo}>
-            {i + 1}. {p}
+            <b className="form-passos__n" aria-hidden="true">{i < passo ? '✓' : i + 1}</b>
+            <span className="form-passos__nome">{p}</span>
           </li>
         ))}
       </ol>
@@ -175,7 +187,7 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
       {/* v3 (29/11/2026, «demasiado comprido em altura»): opções em grelha segmentada, duas perguntas curtas por linha
           no computador, e a visita e a nota passam para o último passo (a nota só abre se a pessoa quiser). */}
       <div hidden={passo !== 0} className="form-corpo" data-passo="0">
-        {chips('tipo', t.tipos, t.tipo, setTipo)}
+        {chips('tipo', t.tipos, t.tipo, setTipo, 4, ICONES_TIPO)}
         <div className="form-corpo form-corpo--2">
           <label className="campo">
             <span>{t.zona}</span>
@@ -229,24 +241,30 @@ export function FormAvaliacao({ lang }: { lang: Lang }) {
         </div>
       </div>
 
+      {/* v9b: os dois botões têm key própria. Sem isso o React reaproveitava o mesmo <button> e só trocava o type, e o
+          clique no «Seguinte» do passo 2 acabava a submeter o formulário (erros no passo 3 antes de escrever). */}
       <div className="form-acoes">
         {passo > 0 ? (
           <button type="button" className="btn btn--linha" onClick={() => irPara(passo - 1)} data-anterior>
             {t.anterior}
           </button>
         ) : (
-          <span className="pequeno">{t.nota1}</span>
+          <span className="form-acoes__vazio" aria-hidden="true" />
         )}
         {passo < 2 ? (
-          <button type="button" className="btn btn--azul" onClick={seguinte} data-seguinte>
+          <button key="seguinte" type="button" className="btn form-av__seguinte" onClick={seguinte} data-seguinte>
             {t.seguinte}
           </button>
         ) : (
-          <button type="submit" className="btn" data-cta="formulario-enviar" data-sem-registo>
+          <button key="enviar" type="submit" className="btn" data-cta="formulario-enviar" data-sem-registo>
             {t.enviar}
           </button>
         )}
       </div>
+      <p className="form-av__garantia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 2.9 8 7 9.5 4.1-1.5 7-5.3 7-9.5V6l-7-3ZM9 12l2 2 4-4.5" /></svg>
+        {t.nota1}
+      </p>
     </form>
   );
 }
