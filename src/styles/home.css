@@ -176,24 +176,27 @@
 
 /* os números: uma régua. Telemóvel: linhas iguais (número à esquerda, data à direita, explicação por baixo) */
 .numeros { list-style: none; margin: clamp(10px, 2vw, 24px) 0 0; padding: 0; display: grid; border-top: 1px solid var(--linha); position: relative; z-index: 2; }
+/* v9b (02/12, Tomás: «ocupa demasiado espaço ao alto»): uma faixa baixa. Em cada número, o valor à esquerda e,
+   ao lado, a data em linha pequena por cima do rótulo. No computador cabe numa linha por coluna (~90 px de faixa);
+   no telemóvel são três linhas compactas (~190 px no total), sem blocos altos empilhados. */
 .numero {
-  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "valor quando" "rotulo rotulo";
-  align-items: baseline; gap: 8px 16px; padding: 22px 0; border-bottom: 1px solid var(--linha);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "valor quando" "valor rotulo";
+  align-items: center; align-content: center; gap: 3px 16px; padding: 11px 0; border-bottom: 1px solid var(--linha);
 }
-.numero__quando { grid-area: quando; font: 600 0.7rem/1.2 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2); text-align: right; }
+.numero__quando { grid-area: quando; align-self: end; font: 600 0.64rem/1.2 var(--f-texto), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-2); }
 .numero__valor {
-  grid-area: valor; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(2.6rem, 1.9rem + 2.6vw, 4.4rem);
+  grid-area: valor; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: clamp(2rem, 1.6rem + 1.1vw, 2.6rem);
   line-height: 1; letter-spacing: -0.02em; color: var(--tinta); font-variant-numeric: lining-nums; white-space: nowrap;
 }
 .numero:first-child .numero__valor { color: var(--azul); }
-.numero__valor small { font-size: 0.46em; color: var(--azul); letter-spacing: 0; }
-.numero__rotulo { grid-area: rotulo; color: var(--tinta-2); font-size: 0.98rem; line-height: 1.4; max-width: 28ch; }
+.numero__valor small { font-size: 0.5em; color: var(--azul); letter-spacing: 0; }
+.numero__rotulo { grid-area: rotulo; align-self: start; color: var(--tinta-2); font-size: 0.9rem; line-height: 1.35; }
 @media (min-width: 760px) {
-  .numeros { grid-template-columns: 1.4fr 1fr 1fr; border-bottom: 1px solid var(--linha); }
-  .numero { grid-template-columns: 1fr; grid-template-areas: "quando" "valor" "rotulo"; border-bottom: 0; padding: 30px 24px 28px 0; gap: 14px; }
-  .numero__quando { text-align: left; }
-  .numero + .numero { border-left: 1px solid var(--linha); padding-left: clamp(24px, 3vw, 48px); }
+  .numeros { grid-template-columns: 1.6fr 1fr 1fr; border-bottom: 1px solid var(--linha); }
+  .numero { border-bottom: 0; padding: 22px 20px 22px 0; gap: 4px 18px; }
+  .numero + .numero { border-left: 1px solid var(--linha); padding-left: clamp(20px, 2.4vw, 36px); }
 }
+@media (min-width: 1100px) { .numero__rotulo { white-space: nowrap; } }
 
 /* a escada dos prémios, com os símbolos verdadeiros */
 .premios { margin-top: clamp(80px, 9vw, 130px); }
@@ -657,7 +660,7 @@ html.sem-movimento .selo__anel { animation: none; }
   @supports (animation-timeline: view()) {
     html.js:not(.sem-movimento) .rota__linha { view-timeline: --rota block; }
     html.js:not(.sem-movimento) .rota__linha::before { animation: rota-desenha linear both; animation-timeline: --rota; animation-range: cover 4% cover 30%; }
-    html.js:not(.sem-movimento) .paragem > a { animation: paragem-acende linear both; animation-timeline: --rota; animation-range: cover calc(4% + var(--i) * 3.6%) cover calc(8.5% + var(--i) * 3.6%); }
+    /* v9b: o texto das zonas já não acende por opacidade (contraste falso a 0,18, falha da casa); só a linha e o ponto mexem */
     html.js:not(.sem-movimento) .paragem__ponto { animation: ponto-acende linear both; animation-timeline: --rota; animation-range: cover calc(4% + var(--i) * 3.6%) cover calc(8.5% + var(--i) * 3.6%); }
     @media (max-width: 899px) {
       html.js:not(.sem-movimento) .rota__linha::before { animation-name: rota-desenha-v; animation-range: cover 5% cover 45%; }

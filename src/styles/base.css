@@ -11,23 +11,25 @@
      «azul» de acento passa a azul-gelo, que é o que se lê no escuro. Os cartões brancos (formulário, simuladores,
      ficha, testemunhos) são ilhas claras: repõem os tons claros por dentro (.ilha-clara, em escuro.css).
      A v8b clara vive no ramo v8-cores. */
-  --preto: #061433; /* quase preto azulado: o quem sou, a cena VENDIDO, o rodapé */
-  --papel: #0a1f4d; /* azul-noite: o fundo de base (hero, casas à venda, páginas) */
-  --real: #0b2a74; /* azul real profundo: os reels, o onde vendo, o topo das páginas */
-  --medio: #14357f; /* azul médio: cartões e superfícies sobre o escuro */
+  /* v9b (02/12): menos tinta azul, mais luz. Os fundos são tinta azul quase neutra; o azul entra como LUZ (gradientes
+     radiais) e o vermelho só como pedido e como dois ou três momentos de luz. Ver o cabeçalho de escuro.css. */
+  --preto: #040a18; /* tinta: o quem sou, a cena VENDIDO, o rodapé */
+  --papel: #07122a; /* azul-noite: o fundo de base (hero, casas à venda, páginas) */
+  --real: #0c1a3a; /* azul real profundo: os reels, o onde vendo, o topo das páginas */
+  --medio: #13264d; /* azul médio: cartões e superfícies sobre o escuro */
   --bordo: #5c0b16; /* o toque de vermelho em secção: a avaliação e a faixa de fecho */
   --papel-puro: #ffffff;
-  --nevoa: #102a63;
-  --nevoa-2: #1a3a82;
-  --linha: rgba(255, 255, 255, 0.14);
+  --nevoa: #0f1f42;
+  --nevoa-2: #1b2e58;
+  --linha: rgba(255, 255, 255, 0.12);
   --tinta: #ffffff;
   --tinta-2: rgba(255, 255, 255, 0.72); /* 7,5:1 no azul real, 7,6:1 no bordô */
   --gelo: #a9c6ff; /* o acento azul no escuro: 7,2:1 no azul real */
   --azul: var(--gelo); /* tudo o que pintava texto, traços e pontos a azul RE/MAX passa a azul-gelo */
   --azul-remax: #003da5; /* o azul da marca, para fundos de botão e selos (branco por cima: 9,5:1) */
   --azul-2: #6f9cf5;
-  --noite: #0b2a74;
-  --noite-2: #12378f;
+  --noite: #0c1a3a;
+  --noite-2: #13264d;
   --palido: var(--preto);
   --rosa: var(--real);
   --azul-claro: var(--papel);
