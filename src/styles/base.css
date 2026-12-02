@@ -287,8 +287,8 @@ a { color: inherit; }
 }
 .rodape__legal { flex: 1 1 100%; margin-bottom: 4px; }
 @media (min-width: 1000px) { .rodape__legal { flex: 1 1 auto; margin: 0; } }
-.rodape__base a, .rodape__base button { color: var(--branco-2); background: none; border: 0; padding: 6px 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); min-height: 32px; }
-.rodape__base a:hover, .rodape__base button:hover { color: #fff; }
+.rodape__base a { color: var(--branco-2); background: none; border: 0; padding: 6px 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); min-height: 32px; }
+.rodape__base a:hover { color: #fff; }
 
 /* ---------- topo das páginas internas ---------- */
 .topo {

@@ -81,10 +81,8 @@ export function ReelsCarrossel({ reels, startIndex, ownerName, t }: Props) {
     };
     aplicar();
     mq.addEventListener('change', aplicar);
-    window.addEventListener('aa-movimento', aplicar);
     return () => {
       mq.removeEventListener('change', aplicar);
-      window.removeEventListener('aa-movimento', aplicar);
     };
   }, []);
 

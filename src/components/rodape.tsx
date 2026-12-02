@@ -1,5 +1,4 @@
 import { Marca } from './marca';
-import { BotaoMovimento } from './botao-movimento';
 import { IconeInstagram, IconeTikTok, IconeWhatsApp } from './icones';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { agencia, pessoa } from '@/content/site';
@@ -40,7 +39,6 @@ export function Rodape({ lang }: { lang: Lang }) {
           </span>
           <a href={r.privacidade}>{t.rodape.privacidade}</a>
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">{t.rodape.livro}</a>
-          <BotaoMovimento rotulo={t.rodape.movimento} rotuloOn={t.rodape.movimentoOn} />
           <a href={`https://imogrow.pt/?utm_source=andrealves&utm_medium=assinatura&utm_campaign=site-feito-pela-imogrow`} target="_blank" rel="noopener">
             {t.rodape.feito}
           </a>
