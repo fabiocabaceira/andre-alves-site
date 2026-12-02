@@ -22,7 +22,9 @@ export function Fixo({ lang, visita }: Props) {
   const [esconder, setEsconder] = useState(true);
 
   useEffect(() => {
-    const alvos = Array.from(document.querySelectorAll('[data-esconde-fixo]'));
+    // [data-esconde-fixo-pc]: só no computador (02/12, a pílula tapava o «Gold» no topo da escada dos prémios)
+    const pc = window.matchMedia('(min-width: 900px)').matches;
+    const alvos = Array.from(document.querySelectorAll(pc ? '[data-esconde-fixo], [data-esconde-fixo-pc]' : '[data-esconde-fixo]'));
     if (!('IntersectionObserver' in window)) {
       setEsconder(false);
       return;

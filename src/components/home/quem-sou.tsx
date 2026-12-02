@@ -75,7 +75,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
           <h3 className="t2">{t.sobre.escadaTitulo}</h3>
           <p className="pequeno">{t.sobre.premiosNota}</p>
         </div>
-        <ol className="premios__escada">
+        <ol className="premios__escada" data-esconde-fixo-pc="">
           {premios.map((p, i) => (
             <li key={p.ano} className={`premio${p.nomes.includes('Golden Club') ? ' premio--golden' : ''}`} style={{ '--d': premios.length - i } as React.CSSProperties}>
               <span className="premio__marcas" aria-hidden="true">
