@@ -27,7 +27,7 @@ const LISTA: Record<string, Origem> = {
   // hero: o recomendado na pesquisa (post DF1Mk7vCmV1, RE/MAX INN). Troca-se em src/content/site.ts
   // hero v2 (29/11/2026): estúdio, fato escuro, sofá branco (IG Dcn2JcmiAQ5), com a frase da arte tirada à mão
   // (research/ferramentas/limpar-hero.ts, sem IA). Quadrada: o computador corta à direita, o telemóvel ao centro.
-  'hero-estudio': { src: 'fotos/editadas/hero-estudio-quadrada.jpg', larguras: [640, 960, 1440] },
+  'hero-estudio': { src: 'fotos/editadas/hero-estudio-quadrada-hq.jpg', larguras: [640, 960, 1440, 2160] },
   'hero-andre': { src: 'fotos/originais/220_retrato-escritorio-remax-inn-sorriso_DF1Mk7vCmV1.jpg', larguras: [640, 960, 1440] },
   // quem sou v3 (29/11/2026): fato azul do post DMSVKq1CAXG, recortado no Mac e limpo com research/ferramentas/refinar-recorte.py
   'andre-premiado': { src: 'fotos/recortes/141_premiado-limpo.png', larguras: [480, 640, 791], alfa: true },

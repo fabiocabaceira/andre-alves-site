@@ -3,7 +3,8 @@
     "larguras": [
       640,
       960,
-      1440
+      1440,
+      2160
     ],
     "proporcao": 1,
     "alfa": false
