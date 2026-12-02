@@ -872,3 +872,4 @@ html.sem-movimento .selo__anel { animation: none; }
 /* a faixa dos prémios fecha o quem sou: sem papel por baixo dela */
 .quem:has(.premios) { padding-bottom: 0; }
 .premio__nomes span { color: var(--tinta-2); }
+.premios { scroll-margin-top: var(--nav-total, 80px); }

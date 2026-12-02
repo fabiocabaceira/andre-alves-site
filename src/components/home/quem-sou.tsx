@@ -70,7 +70,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
         </ul>
       </div>
 
-      <div className="contentor premios">
+      <div className="contentor premios" id="premios">
         <div className="premios__cabeca">
           <h3 className="t2">{t.sobre.escadaTitulo}</h3>
           <p className="pequeno">{t.sobre.premiosNota}</p>
