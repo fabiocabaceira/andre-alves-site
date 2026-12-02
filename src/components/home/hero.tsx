@@ -17,7 +17,7 @@ export function Hero({ lang, ancora = '#avaliar' }: { lang: Lang; ancora?: strin
   return (
     <section className="hero" aria-labelledby="hero-t" data-esconde-fixo>
       <div className="hero__foto">
-        <Foto nome={fotos.hero.foto} alt={fotos.hero.alt} sizes="(min-width: 900px) 64vw, 150vw" prioridade />
+        <Foto nome="hero-recorte" alt={fotos.hero.alt} sizes="(min-width: 900px) 64vw, 150vw" prioridade />
       </div>
       <div className="contentor hero__grelha">
         <div className="hero__texto">

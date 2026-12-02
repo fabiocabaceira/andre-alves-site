@@ -9,6 +9,16 @@
     "proporcao": 1,
     "alfa": false
   },
+  "hero-recorte": {
+    "larguras": [
+      640,
+      960,
+      1440,
+      2160
+    ],
+    "proporcao": 1,
+    "alfa": true
+  },
   "hero-andre": {
     "larguras": [
       640,

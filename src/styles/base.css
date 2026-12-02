@@ -5,27 +5,40 @@
    Claro de propósito: o site do Diogo Silva (também RE/MAX INN) é escuro com azul.
    ========================================================================== */
 :root {
-  /* v8b (02/12): só vermelhos e azuis. Papel gelo, quem sou em rosa-vermelho pálido, reels e onde vendo em azul gelo,
-     casas à venda em rosa RE/MAX, capítulos escuros em azul real profundo em vez de azul-noite quase preto. */
-  /* v8 (02/12, «está muito branco»): o papel ficou pedra clara e cada secção ganhou a sua cor (ritmo de fundos v8). */
-  --papel: #f2f5fb; /* pedra muito clara: o hero e as superfícies pequenas */
+  /* v9 escuro (02/12, Tomás: «tons de azul escuro com toques de vermelho em algumas secções»). O site inverte: os fundos
+     são quatro azuis escuros em ritmo (azul-noite, quase preto azulado, azul real profundo, azul médio dos cartões) e o
+     vermelho RE/MAX entra em manchas suaves e numa secção bordô (o pedido de avaliação). O texto passa a branco e o
+     «azul» de acento passa a azul-gelo, que é o que se lê no escuro. Os cartões brancos (formulário, simuladores,
+     ficha, testemunhos) são ilhas claras: repõem os tons claros por dentro (.ilha-clara, em escuro.css).
+     A v8b clara vive no ramo v8-cores. */
+  --preto: #061433; /* quase preto azulado: o quem sou, a cena VENDIDO, o rodapé */
+  --papel: #0a1f4d; /* azul-noite: o fundo de base (hero, casas à venda, páginas) */
+  --real: #0b2a74; /* azul real profundo: os reels, o onde vendo, o topo das páginas */
+  --medio: #14357f; /* azul médio: cartões e superfícies sobre o escuro */
+  --bordo: #5c0b16; /* o toque de vermelho em secção: a avaliação e a faixa de fecho */
   --papel-puro: #ffffff;
-  --nevoa: #ecf1f9;
-  --nevoa-2: #dfe6f2;
-  --linha: rgba(11, 21, 48, 0.15); /* v8: transparente, para se ver em qualquer fundo (pedra, azul-cinza, azul claro) */
-  --tinta: #0b1530;
-  --tinta-2: #4b5367;
-  --azul: #003da5;
-  --azul-2: #1450b8;
-  --noite: #0b2a74; /* o azul profundo de ambiente: o capítulo de vender e o rodapé */
+  --nevoa: #102a63;
+  --nevoa-2: #1a3a82;
+  --linha: rgba(255, 255, 255, 0.14);
+  --tinta: #ffffff;
+  --tinta-2: rgba(255, 255, 255, 0.72); /* 7,5:1 no azul real, 7,6:1 no bordô */
+  --gelo: #a9c6ff; /* o acento azul no escuro: 7,2:1 no azul real */
+  --azul: var(--gelo); /* tudo o que pintava texto, traços e pontos a azul RE/MAX passa a azul-gelo */
+  --azul-remax: #003da5; /* o azul da marca, para fundos de botão e selos (branco por cima: 9,5:1) */
+  --azul-2: #6f9cf5;
+  --noite: #0b2a74;
   --noite-2: #12378f;
-  /* v6 (30/11): o ritmo de fundos. Azul muito pálido (o papel frio RE/MAX) e papel com um toque de vermelho. */
-  /* v8: os três tons claros do ritmo. Todos saem da marca: o azul-noite e o azul RE/MAX misturados com a pedra. */
-  --palido: #f9eced; /* azul-cinza suave (o quem sou, os blocos «névoa») */
-  --rosa: #e4edfb; /* areia quente (os reels, o onde vendo, os blocos «rosa»); o nome fica por compatibilidade */
-  --azul-claro: #f4dde1; /* azul RE/MAX claro (as casas à venda) */
+  --palido: var(--preto);
+  --rosa: var(--real);
+  --azul-claro: var(--papel);
   --vermelho: #dc1c2e;
   --vermelho-2: #b8111f;
+  --vermelho-texto: #ff8a94; /* vermelho para letra pequena no escuro: 5,8:1 no azul real (o #dc1c2e dá 2,7) */
+  --vm-grande: #ff5a69; /* vermelho para letra grande no escuro (>= 3:1) */
+  --marca-cor: #ffffff;
+  --btn-bg: #ffffff; /* botão principal no escuro: branco com letra azul-noite (16:1) */
+  --btn-fg: #0a1f4d;
+  --btn-bg-h: #dce6f8;
   --wa: #25d366;
   --branco-2: rgba(255, 255, 255, 0.8);
   --curva: cubic-bezier(0.4, 0, 0.2, 1);
@@ -44,11 +57,11 @@
   --sa-r: env(safe-area-inset-right, 0px);
   --nav-total: calc(var(--nav-h) + var(--sa-t));
   --fixo-h: 76px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
-  background: var(--noite); /* o que aparece no elástico do fim é o rodapé, nunca uma faixa preta */
+  background: var(--preto); /* o que aparece no elástico do fim é o rodapé, nunca uma faixa preta */
   -webkit-text-size-adjust: 100%;
 }
 html.suave {
@@ -74,7 +87,7 @@ body {
 main { flex: 1 0 auto; }
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; }
-::selection { background: var(--azul); color: #fff; }
+::selection { background: var(--vermelho); color: #fff; }
 :focus-visible { outline: 3px solid var(--azul-2); outline-offset: 3px; border-radius: 6px; }
 
 @view-transition { navigation: auto; }
@@ -123,8 +136,8 @@ a { color: inherit; }
 
 /* ---------- botões (raio 10, nada de pílula com setinha) ---------- */
 .btn {
-  --bg: var(--azul);
-  --fg: #fff;
+  --bg: var(--btn-bg);
+  --fg: var(--btn-fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -143,15 +156,15 @@ a { color: inherit; }
   -webkit-tap-highlight-color: transparent;
   white-space: nowrap;
 }
-.btn:hover { background: var(--noite-2); }
-.btn--vermelho { --bg: var(--vermelho); }
+.btn:hover { background: var(--btn-bg-h); }
+.btn--vermelho { --bg: var(--vermelho); --fg: #fff; }
 .btn--vermelho:hover { background: var(--vermelho-2); }
 .btn:active { transform: translateY(1px); }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn--branco { --bg: #fff; --fg: var(--tinta); }
-.btn--branco:hover { background: var(--nevoa); }
-.btn--azul { --bg: var(--azul); }
-.btn--azul:hover { background: var(--noite-2); }
+.btn--branco { --bg: #fff; --fg: #0a1f4d; }
+.btn--branco:hover { background: #dce6f8; }
+.btn--azul { --bg: var(--azul-remax); --fg: #fff; }
+.btn--azul:hover { background: #1450b8; }
 .btn--linha { --bg: transparent; --fg: var(--azul); box-shadow: inset 0 0 0 1.5px currentColor; }
 .btn--linha:hover { background: var(--nevoa); }
 .btn--linha-clara { --bg: transparent; --fg: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }

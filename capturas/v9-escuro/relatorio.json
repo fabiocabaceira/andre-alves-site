@@ -1,0 +1,98 @@
+[
+  {
+    "rota": "/",
+    "vista": "390",
+    "altura": 7100,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/imoveis/",
+    "vista": "390",
+    "altura": 11964,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/sobre/",
+    "vista": "390",
+    "altura": 4058,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/simuladores/",
+    "vista": "390",
+    "altura": 2101,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/vender/",
+    "vista": "390",
+    "altura": 5034,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/imoveis/moradia-t5-a-do-barbas-57/",
+    "vista": "390",
+    "altura": 11810,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/",
+    "vista": "1440",
+    "altura": 5870,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/imoveis/",
+    "vista": "1440",
+    "altura": 8684,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/sobre/",
+    "vista": "1440",
+    "altura": 2658,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/simuladores/",
+    "vista": "1440",
+    "altura": 1424,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/vender/",
+    "vista": "1440",
+    "altura": 3600,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/imoveis/moradia-t5-a-do-barbas-57/",
+    "vista": "1440",
+    "altura": 7673,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  }
+]

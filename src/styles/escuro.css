@@ -1,0 +1,250 @@
+/* ==========================================================================
+   André Alves · v9 escuro (02/12/2026)
+   Tomás: «experimenta fazer em tons de azul escuro com toques de vermelho em algumas secções».
+   Os tokens escuros estão em base.css; aqui fica a camada que adapta o que foi desenhado para o claro.
+
+   Ritmo de fundos da home (sempre com passagem suave, nunca aresta seca):
+     hero ............ azul-noite #0a1f4d, a foto numa luz azul-gelo de estúdio que cai para o escuro
+     quem sou ........ quase preto #061433, aura vermelha por trás do retrato
+     reels ........... azul real profundo #0b2a74, mancha vermelha no canto
+     cena VENDIDO .... quase preto, com luz vermelha e azul
+     avaliação ....... BORDÔ #5c0b16 (o toque de vermelho em secção), cartão branco por cima
+     casas à venda ... azul-noite, onde vendo em azul real, rodapé quase preto
+   Vermelho: só o pedido («Avaliar»: barra, hero, pílula fixa), o VENDIDO, Turquel, as manchas e o bordô.
+   ========================================================================== */
+
+/* ---------- ilhas claras: cartões brancos sobre o escuro repõem os tons claros por dentro ---------- */
+.avaliar__cartao, .sim-form, .ficha__cartao, .testemunhos__lista li, .sim-cartoes a, .ilha-clara {
+  --papel: #f2f5fb;
+  --nevoa: #ecf1f9;
+  --nevoa-2: #dfe6f2;
+  --linha: rgba(11, 21, 48, 0.15);
+  --tinta: #0b1530;
+  --tinta-2: #4b5367;
+  --azul: #003da5;
+  --azul-2: #1450b8;
+  --vermelho-texto: #b8111f;
+  --btn-bg: #003da5;
+  --btn-fg: #fff;
+  --btn-bg-h: #12378f;
+  --marca-cor: #003da5;
+  color: var(--tinta);
+  color-scheme: light;
+}
+.sim-cartoes--pequenos a { background: #e4ebf7; }
+
+/* ---------- o pedido é vermelho: «Avaliar» na barra, no hero e na pílula fixa ---------- */
+.nav__cta, [data-cta="hero-avaliar"], [data-cta="fixo-avaliar"] { --bg: var(--vermelho); --fg: #fff; }
+.nav__cta:hover, [data-cta="hero-avaliar"]:hover, [data-cta="fixo-avaliar"]:hover { background: var(--vermelho-2); }
+[data-cta="hero-avaliar"] { box-shadow: 0 14px 34px -16px rgba(220, 28, 46, 0.75); }
+
+/* ---------- barra, menu, pílula fixa, rodapé ---------- */
+.nav {
+  background: rgba(8, 24, 62, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 34px -24px rgba(0, 0, 0, 0.8);
+}
+.nav__menu { background: rgba(255, 255, 255, 0.06); }
+.nav__lingua:hover { color: #fff; }
+.menu {
+  background:
+    radial-gradient(60% 40% at 100% 100%, rgba(220, 28, 46, 0.22), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(70% 40% at 0% 20%, rgba(20, 80, 184, 0.35), rgba(20, 80, 184, 0) 70%),
+    var(--preto);
+}
+.fixo {
+  background: rgba(8, 24, 62, 0.82);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.fixo__wa { box-shadow: none; }
+.rodape { background: var(--preto); }
+.chip span { background: rgba(255, 255, 255, 0.04); }
+.campo input, .campo select, .campo textarea { border-bottom-color: rgba(255, 255, 255, 0.35); }
+.ilha-clara .campo input, .ilha-clara .campo select, .ilha-clara .campo textarea,
+:is(.avaliar__cartao, .sim-form, .ficha__cartao) :is(.campo input, .campo select, .campo textarea) { border-bottom-color: rgba(11, 21, 48, 0.3); }
+:is(.avaliar__cartao, .sim-form) .chip span { background: #fff; }
+.erro { color: var(--vermelho-texto); }
+
+/* ---------- manchas: no escuro o azul tem de ser mais claro e o vermelho mais presente para se ver ---------- */
+.quem::before {
+  background:
+    radial-gradient(34% 30% at 76% 24%, rgba(220, 28, 46, 0.2), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(40% 26% at 6% 46%, rgba(40, 100, 220, 0.2), rgba(40, 100, 220, 0) 72%),
+    radial-gradient(40% 22% at 92% 88%, rgba(40, 100, 220, 0.16), rgba(40, 100, 220, 0) 72%),
+    radial-gradient(30% 18% at 12% 96%, rgba(220, 28, 46, 0.14), rgba(220, 28, 46, 0) 72%);
+}
+.redes::before {
+  background:
+    radial-gradient(36% 40% at 50% 62%, rgba(70, 130, 240, 0.2), rgba(70, 130, 240, 0) 70%),
+    radial-gradient(30% 32% at 96% 8%, rgba(220, 28, 46, 0.26), rgba(220, 28, 46, 0) 70%);
+}
+.bloco-imoveis::before {
+  background:
+    radial-gradient(36% 26% at 8% 12%, rgba(220, 28, 46, 0.22), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(40% 30% at 94% 40%, rgba(40, 100, 220, 0.22), rgba(40, 100, 220, 0) 72%);
+}
+@media (max-width: 899px) {
+  .hero::before { background:
+    radial-gradient(70% 24% at 50% 52%, rgba(46, 96, 200, 0.28), rgba(46, 96, 200, 0) 72%),
+    radial-gradient(70% 20% at 100% 92%, rgba(220, 28, 46, 0.22), rgba(220, 28, 46, 0) 72%); }
+  .quem::before { background:
+    radial-gradient(70% 18% at 70% 22%, rgba(220, 28, 46, 0.22), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(70% 16% at 0% 52%, rgba(40, 100, 220, 0.2), rgba(40, 100, 220, 0) 72%),
+    radial-gradient(70% 14% at 100% 86%, rgba(220, 28, 46, 0.14), rgba(220, 28, 46, 0) 72%); }
+}
+
+/* ---------- 1. hero: o André recortado com o sofá, pousado no azul-noite ----------
+   1.ª tentativa (foto com parede + luz azul-gelo à volta) chumbada pelo Tomás («bué mau»): nada de auréola nem parede.
+   Agora é o recorte (André + sofá, sem fundo) sobre o escuro, com uma luz azul muito baixa atrás dele, um toque de
+   vermelho no canto de baixo e uma sombra de chão difusa por baixo do sofá. O sofá sai pela borda direita do ecrã e
+   desvanece em baixo, nunca uma aresta a meio. */
+.hero { background: var(--papel); }
+.hero::before {
+  inset: -4% 0 -18% 0;
+  background:
+    radial-gradient(30% 46% at 70% 40%, rgba(46, 96, 200, 0.26), rgba(46, 96, 200, 0) 72%),
+    radial-gradient(26% 30% at 100% 96%, rgba(220, 28, 46, 0.2), rgba(220, 28, 46, 0) 72%),
+    radial-gradient(30% 34% at 0% 100%, rgba(220, 28, 46, 0.14), rgba(220, 28, 46, 0) 72%);
+}
+/* sombra de contacto: uma elipse escura e difusa onde o sofá assenta */
+.hero__foto::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 18%; right: -10%; bottom: 4%; height: 22%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(2, 8, 24, 0.7), rgba(2, 8, 24, 0.3) 50%, rgba(2, 8, 24, 0) 100%);
+  filter: blur(6px);
+}
+.hero__foto picture { z-index: 1; }
+.hero__foto img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35)); }
+@media (min-width: 900px) {
+  .hero__foto {
+    width: min(64%, calc(var(--u) * 100 * 1.12));
+    /* o recorte não precisa de desvanecer à esquerda nem em cima: só o sofá a morrer no fundo do hero */
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
+  }
+  .hero__foto::before { left: 24%; bottom: 5%; height: 20%; }
+}
+@media (max-width: 899px) {
+  .hero__foto {
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+  .hero__foto::before { left: 6%; right: -20%; bottom: 8%; height: 20%; }
+}
+
+/* ---------- 2. quem sou: quase preto, o retrato recortado sobre a aura vermelha ---------- */
+/* começa transparente (vê-se o azul-noite do corpo e as manchas do hero passam por cima sem corte) e chega ao quase preto */
+.quem { background: linear-gradient(to bottom, rgba(6, 20, 51, 0) 0, var(--preto) clamp(110px, 12vw, 170px), var(--preto) 100%); }
+.quem__anel::before { border-color: rgba(255, 255, 255, 0.22); }
+.quem__aura { background: radial-gradient(closest-side, rgba(220, 28, 46, 0.34), rgba(220, 28, 46, 0.12) 55%, rgba(220, 28, 46, 0) 100%); }
+/* os símbolos dos prémios são azul-noite (#0a1f4d) em SVG: invertidos ficam azul-gelo */
+.premio__marcas img, .premio__icone { filter: invert(1) hue-rotate(180deg) brightness(1.08); }
+.premio::after { background: linear-gradient(180deg, rgba(140, 180, 255, 0.1), rgba(140, 180, 255, 0)); }
+@media (min-width: 900px) {
+  .premio--golden::after { border-top-color: var(--vm-grande); background: linear-gradient(180deg, rgba(220, 28, 46, 0.26), rgba(220, 28, 46, 0.04)); }
+  .premio--proximo::after { border-top-color: rgba(169, 198, 255, 0.5); }
+}
+.premio--golden .premio__ano { color: var(--vm-grande); }
+
+/* ---------- 3. reels: azul real profundo ---------- */
+.redes { background: linear-gradient(to bottom, var(--preto) 0, var(--real) clamp(70px, 8vw, 110px), var(--real) calc(100% - clamp(72px, 8vw, 110px)), var(--preto) 100%); }
+.cf-card__moldura { border-color: rgba(255, 255, 255, 0.14); background: var(--nevoa); }
+.cf-card__moldura[data-centro="true"] { box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.8); }
+.cf-seta { color: #0a1f4d; border-color: transparent; }
+.cf-seta:hover { background: #dce6f8; border-color: transparent; }
+
+/* ---------- 4. cena VENDIDO: quase preto com luz vermelha ---------- */
+.cena { background: var(--preto); }
+.cena__luz {
+  background:
+    radial-gradient(44% 40% at 84% 34%, rgba(220, 28, 46, 0.3), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(56% 50% at 4% 64%, rgba(20, 80, 184, 0.4), rgba(20, 80, 184, 0) 72%),
+    radial-gradient(50% 30% at 60% 104%, rgba(220, 28, 46, 0.2), rgba(220, 28, 46, 0) 70%);
+}
+
+/* ---------- 4b. avaliação: a secção bordô (o toque de vermelho), cartão branco por cima ---------- */
+/* o bordô ocupa a secção toda (faixa + chão do cartão): entra do quase preto da cena e só no fim desce ao azul-noite */
+.avaliar { background: linear-gradient(to bottom, var(--bordo) 0, var(--bordo) calc(100% - 170px), color-mix(in oklab, var(--bordo) 40%, var(--papel)) calc(100% - 80px), var(--papel) 100%); }
+.avaliar__faixa { background: linear-gradient(to bottom, var(--preto) 0, var(--bordo) 170px, var(--bordo) 100%); }
+.avaliar__faixa::before {
+  background:
+    radial-gradient(30% 50% at 84% 40%, rgba(255, 60, 80, 0.3), rgba(255, 60, 80, 0) 70%),
+    radial-gradient(34% 60% at 6% 62%, rgba(20, 30, 90, 0.5), rgba(20, 30, 90, 0) 72%);
+}
+.avaliar__cartao { box-shadow: 0 40px 80px -34px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+
+/* ---------- 5. casas à venda (azul-noite) + onde vendo (azul real) ---------- */
+.bloco-imoveis { background: var(--papel); }
+.casas-cta__n { background: linear-gradient(180deg, rgba(169, 198, 255, 0) 40%, rgba(169, 198, 255, 0.16)); -webkit-background-clip: text; background-clip: text; }
+.leque__cartao a { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 40px -14px rgba(0, 0, 0, 0.7); }
+.bloco-imoveis .onde::before {
+  background: linear-gradient(to bottom, rgba(11, 42, 116, 0), var(--real) clamp(60px, 7vw, 100px), var(--real) calc(100% - clamp(90px, 10vw, 140px)), var(--preto) 100%);
+}
+.rota__pais { fill: rgba(255, 255, 255, 0.06); }
+.rota__caixa { fill: rgba(220, 28, 46, 0.3); stroke: var(--vm-grande); }
+.paragem__etiqueta { color: var(--vermelho-texto); }
+.paragem--casa .paragem__nome { color: var(--vm-grande); }
+.paragem a:hover .paragem__ponto, .paragem a:focus-visible .paragem__ponto { background: var(--gelo); }
+
+/* mapa das zonas (página /zonas e /imoveis) */
+.mapa2__terra { fill: rgba(255, 255, 255, 0.05); }
+.mapa2__insercao .mapa2__terra { fill: rgba(255, 255, 255, 0.07); }
+.mapa2__caixa { fill: rgba(220, 28, 46, 0.24); stroke: var(--vm-grande); }
+.mapa2__caixa-nome, .mapa2__zona[data-destaque] text { fill: var(--vermelho-texto); }
+.mapa2__zona[data-casa] .mapa2__ponto, .mapa2__zona[data-casa] .mapa2__pulso, .mapa2__zona[data-destaque] .mapa2__ponto { fill: var(--vm-grande); }
+.pagina-bloco .mapa2 { --fundo-mapa: var(--papel); }
+.pagina-bloco--nevoa .mapa2 { --fundo-mapa: var(--preto); }
+.pagina-bloco--rosa .mapa2 { --fundo-mapa: var(--real); }
+
+/* cartões de casa: etiquetas brancas com letra escura, preço vendido em vermelho claro */
+.cartao__tipo, .casa__tipo, .casa__seta { color: #0b1530; }
+.cartao[data-estado="vendido"] .cartao__preco, .casa[data-estado='vendido'] .casa__preco { color: var(--vermelho-texto); }
+
+/* ---------- páginas internas ---------- */
+.topo, .sobre-topo { background: var(--real); }
+.topo::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(40% 70% at 92% 10%, rgba(220, 28, 46, 0.24), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(50% 80% at 0% 100%, rgba(40, 100, 220, 0.3), rgba(40, 100, 220, 0) 72%);
+}
+.topo > * { position: relative; z-index: 1; }
+:is(.topo, .sobre-topo) + * { --antes: var(--real); }
+.pagina-bloco--noite { background: var(--real); }
+.pagina-bloco--noite + * { --antes: var(--real); }
+
+/* faixa de fecho: bordô, o mesmo toque vermelho da avaliação na home */
+.faixa-cta {
+  background:
+    radial-gradient(40% 80% at 88% 20%, rgba(255, 60, 80, 0.28), rgba(255, 60, 80, 0) 70%),
+    radial-gradient(40% 90% at 0% 100%, rgba(10, 31, 77, 0.6), rgba(10, 31, 77, 0) 72%),
+    var(--bordo);
+}
+
+.testemunhos { background: var(--preto); }
+.testemunhos__lista li { box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.8); }
+
+.ficha__aviso { background: rgba(220, 28, 46, 0.16); border-left-color: var(--vm-grande); color: #fff; }
+.ficha__estado { background: var(--azul-remax); }
+.ficha__destaques li { background: var(--nevoa); color: var(--gelo); }
+.numeros--claro small { color: var(--tinta-2); }
+.premios__lista li:first-child .premios__ano { color: var(--vm-grande); }
+.sim-res { background: var(--medio); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.sim-seg__grupo button[aria-pressed='true'] { color: #003da5; }
+
+/* /imoveis: pílulas de filtro no escuro */
+.carteira::before {
+  background:
+    radial-gradient(40% 70% at 18% 20%, rgba(220, 28, 46, 0.2), rgba(220, 28, 46, 0) 70%),
+    radial-gradient(40% 70% at 86% 10%, rgba(40, 100, 220, 0.26), rgba(40, 100, 220, 0) 70%);
+}
+.pilula { background: rgba(255, 255, 255, 0.04); }
+.pilula:hover { border-color: rgba(255, 255, 255, 0.5); }
+.pilula[aria-pressed='true'], .chip--botao[aria-pressed='true'] span, .chip input:checked + span {
+  background: #fff; border-color: #fff; color: #0a1f4d; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+.pilula[aria-pressed='true'] .pilula__n { color: rgba(10, 31, 77, 0.7); }
+.pilula[data-filtro='vendidos'][aria-pressed='true'] { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+.pilula[data-filtro='vendidos'][aria-pressed='true'] .pilula__n { color: rgba(255, 255, 255, 0.85); }
+.pilula--zona select option { color: #0b1530; background: #fff; }
+/* dentro do formulário branco o chip escolhido continua azul RE/MAX */
+:is(.avaliar__cartao, .sim-form) .chip input:checked + span { background: #003da5; border-color: #003da5; color: #fff; box-shadow: none; }

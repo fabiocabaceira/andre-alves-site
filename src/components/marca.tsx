@@ -4,7 +4,7 @@
  * Cada perna tem pathLength=1 para se desenhar na abertura (.aa-traco), a travessa entra a seguir (.aa-barra).
  */
 export function Marca({ claro = false, titulo = 'André Alves' }: { claro?: boolean; titulo?: string }) {
-  const cor = claro ? '#ffffff' : 'var(--azul)';
+  const cor = claro ? '#ffffff' : 'var(--marca-cor, var(--azul))';
   return (
     <svg viewBox="0 0 66 44" {...(titulo ? { role: 'img', 'aria-label': titulo } : { 'aria-hidden': true })}>
       <g fill="none" stroke={cor} strokeLinecap="butt" strokeLinejoin="miter">
