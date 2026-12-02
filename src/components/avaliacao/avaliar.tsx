@@ -1,5 +1,6 @@
 import { Marca } from '@/components/marca';
 import { FormAvaliacao } from './form-avaliacao';
+import { Ondas } from '@/components/fundo/ondas';
 import { dicionarios, type Lang } from '@/content/i18n';
 
 /** Faixa azul RE/MAX com o AA dentro de um anel que roda devagar (ambiente) e o cartão branco por cima. */
@@ -8,6 +9,7 @@ export function Avaliar({ lang, titulo = 'h2' }: { lang: Lang; titulo?: 'h1' | '
   const T = titulo;
   return (
     <section className="avaliar" id="avaliar" aria-labelledby="avaliar-t">
+      <Ondas />
       <div className="avaliar__faixa">
         <div className="contentor avaliar__cabeca">
           <Selo texto={t.anel} />
