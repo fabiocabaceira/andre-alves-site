@@ -845,3 +845,30 @@ html.sem-movimento .selo__anel { animation: none; }
   .quem__retrato { order: -1; justify-self: start; margin-right: 0; margin-left: clamp(0px, 3vw, 40px); }
   .quem__texto { justify-self: start; }
 }
+
+/* v10 (02/12, Tomás: «uma das secções também de azul mais escuro»): a escada dos prémios ganha a faixa azul-noite
+   da casa (o mesmo --noite do VENDIDO, do avaliar e do rodapé). Parte a sequência clara hero > quem sou > reels e não
+   encosta a nenhum outro azul. Letra invertida como na faixa do avaliar; o vermelho do Golden sobe para #ff6b75 (5,8:1). */
+.premios {
+  position: relative; isolation: isolate; color: #fff;
+  --tinta: #fff; --tinta-2: rgba(255, 255, 255, 0.8); --linha: rgba(255, 255, 255, 0.18);
+  padding-block: clamp(56px, 6vw, 88px);
+}
+.premios::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: var(--noite); }
+.premios .t2 { color: #fff; }
+.premios .pequeno { color: var(--branco-2); }
+.premio__marcas img, .premio__icone { filter: invert(1) hue-rotate(180deg) brightness(1.08); }
+.premio--golden .premio__ano { color: #ff6b75; }
+.premio--proximo .premio__ano { color: rgba(255, 255, 255, 0.8); }
+@media (min-width: 900px) {
+  .premios { margin-top: clamp(56px, 6vw, 90px); padding-bottom: clamp(40px, 4vw, 60px); }
+  .premio::after { border-top-color: #a9c6ff; background: linear-gradient(180deg, rgba(140, 180, 255, 0.1), rgba(140, 180, 255, 0)); }
+  .premio--golden::after { border-top-color: #ff6b75; background: linear-gradient(180deg, rgba(255, 107, 117, 0.2), rgba(255, 107, 117, 0)); }
+  .premio--proximo::after { border-top-color: rgba(169, 198, 255, 0.55); }
+}
+@media (max-width: 899px) {
+  .premios { padding-bottom: 48px; }
+}
+/* a faixa dos prémios fecha o quem sou: sem papel por baixo dela */
+.quem:has(.premios) { padding-bottom: 0; }
+.premio__nomes span { color: var(--tinta-2); }
