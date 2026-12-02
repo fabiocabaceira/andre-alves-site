@@ -833,3 +833,11 @@ html.sem-movimento .selo__anel { animation: none; }
 /* a faixa azul acaba em transparente (não em papel) para as ondas aparecerem por baixo dela sem uma linha seca */
 .avaliar:has(.ondas[data-ligado]) .avaliar__faixa { background: linear-gradient(to bottom, var(--noite) calc(100% - 150px), color-mix(in oklab, var(--noite) 50%, transparent) calc(100% - 70px), transparent); }
 @media (prefers-reduced-motion: reduce) { .ondas { transition: none; } }
+
+/* 02/12 (Tomás): «quem sou» espelhado no computador. Retrato à esquerda, texto e botões à direita.
+   A imagem não é virada, só muda de coluna. O telemóvel fica como estava. */
+@media (min-width: 900px) {
+  .quem__grelha { grid-template-columns: 1fr 1fr; }
+  .quem__retrato { order: -1; justify-self: start; margin-right: 0; margin-left: clamp(0px, 3vw, 40px); }
+  .quem__texto { justify-self: start; }
+}
