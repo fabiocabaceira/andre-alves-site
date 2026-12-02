@@ -54,7 +54,11 @@ export function QuemSou({ lang }: { lang: Lang }) {
         </figure>
       </div>
 
-      <div className="contentor">
+      <div className="contentor premios prova" id="premios">
+        <div className="premios__cabeca">
+          <h3 className="t2">{t.sobre.escadaTitulo}</h3>
+          <p className="pequeno">{t.sobre.premiosNota}</p>
+        </div>
         <h3 className="so-leitor">{t.sobre.numerosRotulo}</h3>
         <ul className="numeros">
           {numeros.map((n) => (
@@ -68,13 +72,6 @@ export function QuemSou({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className="contentor premios" id="premios">
-        <div className="premios__cabeca">
-          <h3 className="t2">{t.sobre.escadaTitulo}</h3>
-          <p className="pequeno">{t.sobre.premiosNota}</p>
-        </div>
         <ol className="premios__escada" data-esconde-fixo-pc="">
           {premios.map((p, i) => (
             <li key={p.ano} className={`premio${p.nomes.includes('Golden Club') ? ' premio--golden' : ''}`} style={{ '--d': premios.length - i } as React.CSSProperties}>
