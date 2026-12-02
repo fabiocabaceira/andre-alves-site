@@ -1,26 +1,22 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { WAVES_FRAG } from './waves-frag';
+import { SEDA_FRAG } from './seda-frag';
 
 /**
- * Fundo animado «Waves» (shader do 21st.dev) com as cores da RE/MAX, versão clara (v10, 02/12; a escura vive no v9-escuro).
- * WebGL1 puro: um triângulo que cobre o ecrã e o fragment shader tal como veio.
+ * Fundo animado «Seda» (02/12, substitui o «Waves»): fitas de seda em azul e vermelho RE/MAX, só degradés.
+ * WebGL1 puro: um triângulo que cobre o ecrã e o shader de seda-frag.ts.
  * - arranca depois do load (em tempo livre), por isso não mexe no LCP;
  * - pára quando o separador está escondido e quando a secção sai do ecrã;
  * - movimento reduzido: desenha uma imagem parada;
  * - se o WebGL falhar, o canvas fica invisível e vê-se o fundo CSS da secção.
  */
 
-// v10 claro: rampa de baixo para cima no shader (o canvas vai virado no CSS): papel, azul RE/MAX muito pálido,
-// azul RE/MAX suave e o vermelho RE/MAX só na crista mais alta, que o desvanecer de baixo deixa fina.
-const CORES = ['#faf8f4', '#e6edfa', '#9fb6e6', '#dc1c2e'];
-
-const SHAPE = [1.32, 0.49, 0.84, 0.01];
-const SURFACE = [1.73, 1.0, 0.0, 1.0];
-const FINISH = [0.0, 0.0, 0.04, 0.03];
-const TRANSFORM = [4984.0, 3.37, 0.4, 1.0];
-const SPACE = [-0.13, 0.05, 0, 0];
-const CURSOR = [0, 3.0, 0.54, 0.56]; // cursor desligado
+// «Seda» clara (02/12): papel e cinco fitas em azul RE/MAX pálido e vermelho RE/MAX (rosado pela transparência),
+// cada uma a deslizar entre dois tons ao longo da largura. Força por fita (0 a 1) = quanto cobre o papel.
+const FUNDO = ['#faf8f4', '#faf8f4']; // em baixo, em cima
+const COR = ['#c9d7f2', '#e98c95', '#9fb6e6', '#dc1c2e', '#dfe7f7'];
+const COR2 = ['#9fb6e6', '#dc1c2e', '#6f8fd6', '#f08a93', '#c9d7f2'];
+const FORCA = [0.8, 0.66, 0.62, 0.6, 0.65];
 
 const VERT = 'attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
 
@@ -50,7 +46,7 @@ export function Ondas({ className = 'ondas' }: { className?: string }) {
         return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
       };
       const vs = compilar(gl.VERTEX_SHADER, VERT);
-      const fs = compilar(gl.FRAGMENT_SHADER, WAVES_FRAG);
+      const fs = compilar(gl.FRAGMENT_SHADER, SEDA_FRAG);
       if (!vs || !fs) return;
       const prog = gl.createProgram()!;
       gl.attachShader(prog, vs);
@@ -68,16 +64,14 @@ export function Ondas({ className = 'ondas' }: { className?: string }) {
       gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
       const u = (n: string) => gl.getUniformLocation(prog, n);
-      const cores = new Float32Array(24);
-      CORES.forEach((c, i) => cores.set(hexParaRgb(c), i * 3));
-      gl.uniform3fv(u('u_colors'), cores);
-      gl.uniform4fv(u('u_shape'), SHAPE);
-      gl.uniform4fv(u('u_surface'), SURFACE);
-      gl.uniform4fv(u('u_finish'), FINISH);
-      gl.uniform4fv(u('u_transform'), TRANSFORM);
-      gl.uniform4fv(u('u_space'), SPACE);
-      gl.uniform4fv(u('u_cursor'), CURSOR);
-      const uScene = u('u_scene');
+      const vec = (lista: string[]) => { const f = new Float32Array(lista.length * 3); lista.forEach((c, i) => f.set(hexParaRgb(c), i * 3)); return f; };
+      gl.uniform3fv(u('u_bg0'), hexParaRgb(FUNDO[0]));
+      gl.uniform3fv(u('u_bg1'), hexParaRgb(FUNDO[1]));
+      gl.uniform3fv(u('u_cor'), vec(COR));
+      gl.uniform3fv(u('u_cor2'), vec(COR2));
+      gl.uniform1fv(u('u_forca'), new Float32Array(FORCA));
+      const uRes = u('u_res');
+      const uT = u('u_t');
 
       const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('sem-movimento');
       let largura = 0;
@@ -96,8 +90,9 @@ export function Ondas({ className = 'ondas' }: { className?: string }) {
       };
       const t0 = performance.now();
       const desenhar = (agora: number) => {
-        const s = reduzido ? 6 : (agora - t0) / 1000;
-        gl.uniform4f(uScene, largura, altura, s * -0.67, 4.0);
+        const s = reduzido ? 14 : 14 + (agora - t0) / 1000;
+        gl.uniform2f(uRes, largura, altura);
+        gl.uniform1f(uT, s);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
 

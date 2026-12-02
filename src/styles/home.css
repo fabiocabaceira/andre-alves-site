@@ -830,10 +830,10 @@ html.sem-movimento .selo__anel { animation: none; }
    A faixa azul de cima tapa o canvas; as ondas vivem no papel à volta e por baixo do cartão branco. */
 .avaliar { isolation: isolate; background: var(--papel); }
 .ondas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block;
-  transform: scaleY(-1); opacity: 0; transition: opacity 1.4s var(--curva);
+  opacity: 0; transition: opacity 1.4s var(--curva);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 40%, #000 86%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 40%, #000 86%, transparent 100%); }
-.ondas[data-ligado] { opacity: 0.9; }
+.ondas[data-ligado] { opacity: 1; }
 /* a faixa azul acaba em transparente (não em papel) para as ondas aparecerem por baixo dela sem uma linha seca */
 .avaliar:has(.ondas[data-ligado]) .avaliar__faixa { background: linear-gradient(to bottom, var(--noite) calc(100% - 150px), color-mix(in oklab, var(--noite) 50%, transparent) calc(100% - 70px), transparent); }
 @media (prefers-reduced-motion: reduce) { .ondas { transition: none; } }
