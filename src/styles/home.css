@@ -70,15 +70,15 @@
   .hero__grelha, .hero__texto { display: contents; }
   .hero__cabeca { order: 1; position: relative; z-index: 2; padding-inline: max(var(--margem), var(--sa-l)) max(var(--margem), var(--sa-r)); }
   .hero__cabeca .rotulo { margin-bottom: 10px; }
-  .hero__titulo { font-size: clamp(2rem, 8.6vw, 2.55rem); }
+  .hero__titulo { font-size: clamp(2.2rem, 9.8vw, 2.9rem); }
   .hero__titulo em { display: inline; }
   .hero__linha { display: none; }
   .hero__foto {
-    order: 2; position: relative; height: min(108vw, calc(var(--u) * 54)); margin-top: -2px; overflow: hidden; /* v5: desce 32 px, a cabeça já não toca no título */
+    order: 2; position: relative; height: min(124vw, calc(var(--u) * 58)); margin-top: -2px; overflow: hidden; /* v5: desce 32 px, a cabeça já não toca no título */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 66%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 66%, transparent 100%);
   }
-  .hero__foto picture { position: absolute; bottom: 0; left: 50%; width: 146vw; height: 146vw; transform: translateX(-50%); }
+  .hero__foto picture { position: absolute; bottom: 0; left: 50%; width: 172vw; height: 172vw; transform: translateX(-50%); }
   .hero__foto img { object-position: 52% 100%; }
   .hero__acoes {
     order: 3; position: relative; z-index: 2; margin: -46px 0 0; padding-inline: var(--margem);
@@ -93,22 +93,26 @@
      margem generosa em baixo, e o título encolhe com a altura do ecrã. Cabe todo no primeiro ecrã de 1280x720 a 1920x1080
      e nos portáteis com a barra de favoritos (altura útil de 620 px). */
   .hero { min-height: max(600px, calc(var(--u) * 100)); display: grid; }
+  /* v8 (2/12): o Tomás achou a foto e o título pequenos no espaço. A foto ocupa a altura toda do hero e a
+     imagem cresce 1,34x dentro dela (cabeça a ~22 % da altura, sofá a morrer no fundo). */
   .hero__foto {
-    position: absolute; top: calc(var(--u) * -17); right: 0; bottom: calc(var(--u) * 17); width: min(64%, calc(var(--u) * 100 * 1.06));
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(62%, calc(var(--u) * 100 * 1.08)); overflow: hidden;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36%), linear-gradient(to bottom, #000 58%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent 0%, #000 36%), linear-gradient(to bottom, #000 58%, transparent 100%);
     mask-composite: intersect;
   }
-  .hero__foto picture { display: block; width: 100%; height: 100%; }
+  .hero__foto picture { position: absolute; display: block; width: 134%; height: 134%; left: -19%; top: -30%; }
   .hero__foto img { object-position: 46% 100%; }
   /* v4: o bloco do título encosta ao fundo do hero com uma margem pequena; a foto sobe (a cabeça perto do topo) */
   .hero__grelha { position: relative; display: flex; align-items: center; padding-top: var(--nav-total); }
-  .hero__texto { max-width: 46rem; padding-block: 24px clamp(64px, 11svh, 128px); }
-  .hero__titulo { font-size: clamp(2.3rem, min(3.5vw, 6.4svh), 3.3rem); line-height: 1.04; }
+  .hero__texto { max-width: 40rem; padding-block: 24px clamp(48px, 8svh, 96px); }
+  .hero__titulo { font-size: clamp(2.8rem, min(5vw, 9svh), 5.4rem); line-height: 0.98; letter-spacing: -0.018em; }
+  .hero__linha { font-size: clamp(1.08rem, 1.3vw, 1.28rem); }
+  .hero__acoes .btn { min-height: 58px; padding-inline: 30px; font-size: 1.05rem; }
   .hero__linha { margin-top: clamp(12px, 2.2svh, 22px); }
   .hero__acoes { margin-top: clamp(20px, 3.6svh, 34px); }
-  .hero__titulo em { white-space: nowrap; }
+  .hero__titulo em { white-space: normal; }
 }
 
 /* ---------- 2. quem sou ---------- */
