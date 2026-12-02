@@ -7,6 +7,8 @@ import type { NextConfig } from 'next';
  */
 const nextConfig: NextConfig = {
   output: 'export',
+  // prévia no GitHub Pages: BASE_PATH=/andre-alves npm run build
+  basePath: process.env.BASE_PATH || '',
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
