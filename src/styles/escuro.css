@@ -440,3 +440,84 @@
 .ondas[data-ligado] { opacity: 1; }
 .avaliar:has(.ondas[data-ligado]) { background: var(--papel); }
 @media (prefers-reduced-motion: reduce) { .ondas { transition: none; } }
+
+/* ---------- hero «capa de revista» (02/12, Tomás) ----------
+   O cartão A da prévia de partilha em azul-noite: o nome enorme, «André» à esquerda e «Alves» à direita da cabeça,
+   por trás do recorte; a frase em itálico em baixo à esquerda, os botões em baixo à direita. Geometria em função da
+   altura do hero (--H): a imagem tem 1,33 H, a cabeça fica a ~18 % do topo e o vão do nome tem a largura da cabeça. */
+.hero.capa {
+  --H: max(600px, calc(var(--u, 1svh) * 100));
+  --img: calc(var(--H) * 1.33);
+  --vao: calc(var(--H) * 0.2);
+  display: block; height: var(--H); min-height: 0; overflow: clip;
+  background:
+    radial-gradient(34% 50% at 50% 32%, rgba(64, 116, 236, 0.34), rgba(64, 116, 236, 0.08) 56%, rgba(64, 116, 236, 0) 80%),
+    radial-gradient(28% 34% at 92% 96%, rgba(220, 28, 46, 0.16), rgba(220, 28, 46, 0) 72%),
+    radial-gradient(26% 30% at 6% 90%, rgba(220, 28, 46, 0.08), rgba(220, 28, 46, 0) 72%),
+    linear-gradient(to bottom, #081631 0%, #06102a 58%, var(--preto) 100%);
+}
+.hero.capa::before { background: radial-gradient(130% 100% at 50% 38%, rgba(4, 10, 24, 0) 58%, rgba(4, 10, 24, 0.5) 100%); }
+.capa__topo {
+  position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--nav-total) + 10px); margin: 0 auto;
+  display: flex; justify-content: space-between; gap: 16px;
+  font: 600 0.7rem/1 var(--f-texto), sans-serif; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72);
+}
+.capa__nome {
+  position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--H) * 0.11); margin: 0;
+  display: flex; justify-content: center; gap: var(--vao);
+  font-family: var(--f-display), Didot, serif; font-weight: 500; font-style: normal;
+  font-size: min(15vw, calc(var(--H) * 0.25)); line-height: 0.9; letter-spacing: -0.025em; color: #fff; white-space: nowrap;
+}
+.capa__n1, .capa__n2 { flex: 0 0 calc(50% - var(--vao) / 2); }
+.capa__n1 { text-align: right; }
+.capa__n2 { text-align: left; }
+.capa__foto {
+  position: absolute; z-index: 2; bottom: 0; width: var(--img); height: var(--img); left: calc(50% - var(--img) * 0.462); pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%); mask-image: linear-gradient(to bottom, #000 78%, transparent 99%);
+}
+.capa__foto picture, .capa__foto img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.capa__foto img { filter: brightness(0.94) contrast(1.04) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
+/* chão: escurece o sofá por baixo dos botões para o texto ler sempre (AA medido no telemóvel e no computador) */
+.hero.capa::after {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 34%; pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 10, 24, 0.92) 0%, rgba(4, 10, 24, 0.6) 45%, rgba(4, 10, 24, 0) 100%);
+}
+.capa__base {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: clamp(28px, 6svh, 64px); margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+}
+.capa__frase { margin: 0; font-family: var(--f-display), Didot, serif; font-style: italic; font-weight: 500; font-size: clamp(1.7rem, 2.5vw, 2.6rem); line-height: 1.04; color: #c9d8ff; max-width: 10.5em; }
+.capa__risco { display: block; width: 56px; height: 2px; margin-top: 16px; background: var(--vermelho); }
+.capa__acoes { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.capa__acoes .btn { min-height: 58px; padding-inline: 30px; font-size: 1.05rem; }
+.capa__acoes .btn span { margin-left: 6px; }
+
+/* telemóvel: o nome em duas linhas desencontradas por cima da cabeça, o André a encher o ecrã, a frase e os
+   botões no fundo, a toda a largura. Pensado a 390, não encolhido. */
+@media (max-width: 899px) {
+  .hero.capa { --img: calc(var(--H) * 1.08); }
+  .capa__topo { font-size: 0.6rem; letter-spacing: 0.22em; }
+  .capa__nome {
+    top: calc(var(--nav-total) + 30px); flex-direction: column; gap: 0; padding-inline: var(--margem);
+    font-size: min(27vw, calc(var(--H) * 0.13)); line-height: 0.86;
+  }
+  .capa__n1, .capa__n2 { flex: none; }
+  .capa__n1 { text-align: left; }
+  .capa__n2 { text-align: right; }
+  .capa__foto { left: calc(50% - var(--img) * 0.462); }
+  .hero.capa::after { height: 46%; background: linear-gradient(to top, rgba(4, 10, 24, 0.95) 0%, rgba(4, 10, 24, 0.78) 48%, rgba(4, 10, 24, 0) 100%); }
+  .capa__base { flex-direction: column; align-items: stretch; gap: 18px; bottom: calc(22px + var(--sa-b)); }
+  .capa__frase { font-size: clamp(1.6rem, 7.4vw, 2rem); max-width: none; }
+  .capa__risco { margin-top: 12px; }
+  .capa__acoes { align-items: stretch; gap: 10px; }
+  .capa__acoes .btn { justify-content: center; width: 100%; }
+  .capa__acoes .hero__ver { align-self: center; }
+}
+/* o recorte acaba a direito à direita (o sofá é cortado na foto): esse lado morre num degradé, sem aresta */
+.capa__foto {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 99%), linear-gradient(to right, #000 68%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 99%), linear-gradient(to right, #000 68%, transparent 97%);
+  mask-composite: intersect;
+}
+@media (min-width: 900px) { .capa__nome { font-size: min(13.4vw, calc(var(--H) * 0.23)); } }
