@@ -15,15 +15,9 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
   const marca = useRef<HTMLAnchorElement>(null);
   const [aberto, setAberto] = useState(false);
 
-  // na home (abrir) a barra começa transparente sobre o hero claro e ganha papel quando se desce
-  const [topo, setTopo] = useState(abrir);
-  useEffect(() => {
-    if (!abrir) return;
-    const ver = () => setTopo(window.scrollY < 24);
-    ver();
-    window.addEventListener('scroll', ver, { passive: true });
-    return () => window.removeEventListener('scroll', ver);
-  }, [abrir]);
+  // v8 (02/12): na home a barra começa transparente sobre o hero; quem decide é o script do <head> (html.rolou em
+  // arranque.tsx), que corre antes do React. Antes era um estado do React e, num telemóvel lento, a barra ficava
+  // transparente enquanto se descia (texto por baixo das letras da barra).
 
   useEffect(() => {
     document.documentElement.style.overflow = aberto ? 'hidden' : '';
@@ -42,7 +36,7 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
 
   return (
     <>
-      <nav ref={nav} className="nav" data-topo={topo} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
+      <nav ref={nav} className="nav" data-home={abrir ? 'true' : undefined} aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
         <div className="contentor nav__barra">
           <a ref={marca} href={r.home} className="nav__marca">
             <Marca titulo="" />

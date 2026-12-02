@@ -117,7 +117,8 @@
 /* v6 (30/11, «não pode ter exatamente a mesma cor do hero»): um azul muito pálido, o papel RE/MAX frio, que entra e sai
    por degradé longo e sai para o rosa dos reels (sem linha seca com o hero nem com os reels). */
 .quem {
-  background: linear-gradient(to bottom, rgba(237, 241, 248, 0) 0, var(--palido) clamp(180px, 22vw, 320px), var(--palido) calc(100% - clamp(180px, 20vw, 300px)), var(--rosa) 100%);
+  /* v8 (02/12): azul-cinza a sério (#e1e8f1), com uma passagem curta a partir da pedra do hero */
+  background: linear-gradient(to bottom, rgba(225, 232, 241, 0) 0, var(--palido) clamp(110px, 12vw, 170px), var(--palido) 100%);
 }
 @media (min-width: 900px) { .quem { padding-top: clamp(90px, 4vw + 50px, 130px); } } /* v6: o hero já acaba com ar em baixo */
 .quem__grelha { display: flex; flex-direction: column; }
@@ -264,7 +265,7 @@
 .redes { padding: clamp(84px, 9vw, 130px) 0 clamp(72px, 8vw, 110px); }
 /* v6 (30/11): os reels em papel com um toque de vermelho; no fundo a maré desce para o azul-noite da cena VENDIDO
    dentro do padding de baixo (o texto fica sempre acima), por isso não há linha seca entre as duas secções. */
-.redes { background: linear-gradient(to bottom, var(--rosa) 0, var(--rosa) calc(100% - clamp(72px, 8vw, 110px)), var(--noite) 100%); }
+.redes { background: linear-gradient(to bottom, var(--palido) 0, var(--rosa) clamp(70px, 8vw, 110px), var(--rosa) calc(100% - clamp(72px, 8vw, 110px)), var(--noite) 100%); } /* v8: areia */
 .redes__cabeca { max-width: 46rem; }
 .redes__lead { margin-top: 16px; max-width: 44ch; }
 .redes__carrossel { margin-top: clamp(28px, 4vw, 48px); }
@@ -296,7 +297,7 @@
 .cf-som svg { position: relative; }
 .cf-seta {
   position: absolute; top: calc(50% - 1.5rem); z-index: 20; width: 2.75rem; height: 2.75rem; transform: translateY(-50%);
-  display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(11, 21, 48, 0.35); background: var(--papel); color: var(--tinta); cursor: pointer;
+  display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(11, 21, 48, 0.35); background: #fff; color: var(--tinta); cursor: pointer;
   transition: background-color 0.2s var(--curva), border-color 0.2s var(--curva);
 }
 .cf-seta:hover { background: var(--papel-puro); border-color: var(--tinta); }
@@ -441,8 +442,8 @@
 }
 
 /* ---------- 4b. avaliação: continua o azul da cena (o mesmo capítulo), cartão branco por cima, compacto ---------- */
-.avaliar { position: relative; padding-bottom: clamp(60px, 8vw, 110px); scroll-margin-top: 0; }
-.avaliar__faixa { position: relative; /* v4: o azul dissolve-se no papel por baixo do cartão, sem aresta seca */ background: linear-gradient(to bottom, var(--noite) calc(100% - 150px), color-mix(in oklab, var(--noite) 55%, var(--papel)) calc(100% - 70px), var(--papel)); color: #fff; padding: 10px 0 140px; overflow: clip; isolation: isolate; }
+.avaliar { position: relative; padding-bottom: clamp(60px, 8vw, 110px); scroll-margin-top: 0; background: var(--azul-claro); } /* v8: por baixo do cartão já é o azul claro das casas */
+.avaliar__faixa { position: relative; /* v4: o azul dissolve-se no papel por baixo do cartão, sem aresta seca */ background: linear-gradient(to bottom, var(--noite) calc(100% - 150px), color-mix(in oklab, var(--noite) 55%, var(--azul-claro)) calc(100% - 70px), var(--azul-claro)); /* v8: sai para o azul claro das casas */ color: #fff; padding: 10px 0 140px; overflow: clip; isolation: isolate; }
 .avaliar__faixa::before { content: ""; position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 62%, transparent 92%); mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 62%, transparent 92%); background: radial-gradient(24% 40% at 84% 36%, rgba(220, 28, 46, 0.16), rgba(220, 28, 46, 0) 70%), radial-gradient(34% 60% at 6% 62%, rgba(20, 80, 184, 0.3), rgba(20, 80, 184, 0) 72%); }
 .avaliar__cabeca { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
 @media (min-width: 900px) { .avaliar__cabeca { gap: 36px; } }
@@ -498,7 +499,7 @@ html.sem-movimento .selo__anel { animation: none; }
 .form-ok { text-align: left; display: grid; gap: 12px; justify-items: start; }
 
 /* ---------- 5. casas à venda (só botões para a página de imóveis) + onde vendo ---------- */
-.bloco-imoveis { padding: clamp(70px, 9vw, 130px) 0 clamp(90px, 10vw, 140px); }
+.bloco-imoveis { padding: clamp(70px, 9vw, 130px) 0 clamp(90px, 10vw, 140px); background: var(--azul-claro); } /* v8: azul RE/MAX claro */
 .casas-cta { display: grid; gap: 4px; align-items: center; }
 @media (min-width: 900px) { .casas-cta { grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(32px, 4vw, 72px); } }
 .casas-cta__n { text-decoration: none; }
@@ -580,7 +581,7 @@ html.sem-movimento .selo__anel { animation: none; }
 .cartao__specs svg { width: 18px; height: 18px; color: var(--tinta-2); }
 .cartao__base { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; margin-top: 2px; border-top: 1px solid var(--linha); }
 .cartao__preco { font-weight: 700; font-size: 1.12rem; color: var(--azul); font-variant-numeric: tabular-nums; }
-.cartao[data-estado="vendido"] .cartao__preco { color: var(--vermelho); }
+.cartao[data-estado="vendido"] .cartao__preco { color: var(--vermelho-2); }
 .cartao__ver { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; color: var(--tinta); }
 .cartao__ver svg { width: 16px; height: 16px; transition: transform 0.3s var(--curva-saida); }
 .cartao a:hover .cartao__ver svg { transform: translateX(3px); }
@@ -605,7 +606,7 @@ html.sem-movimento .selo__anel { animation: none; }
 .rota__linha { list-style: none; margin: 0; padding: 0; position: relative; display: grid; }
 .rota__linha::before { content: ""; position: absolute; background: var(--azul); border-radius: 3px; pointer-events: none; }
 .paragem a { display: grid; text-decoration: none; color: var(--tinta); outline-offset: 4px; border-radius: 6px; }
-.paragem__etiqueta { font: 600 0.66rem/1 var(--f-texto), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermelho); white-space: nowrap; }
+.paragem__etiqueta { font: 600 0.66rem/1 var(--f-texto), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vermelho-2); /* v8: AA no papel e na areia */ white-space: nowrap; }
 .paragem__ponto {
   width: 16px; height: 16px; border-radius: 50%; background: var(--fundo-onde, var(--palido)); border: 3px solid var(--azul);
   position: relative; z-index: 1; transition: background 0.25s, transform 0.25s;
@@ -662,11 +663,11 @@ html.sem-movimento .selo__anel { animation: none; }
 }
 /* na home o «onde vendo» vive numa faixa azul muito pálida de margem a margem, que entra do papel e sai para o azul-noite
    do rodapé dentro do padding de baixo da secção */
-.bloco-imoveis .onde { position: relative; isolation: isolate; --fundo-mapa: var(--palido); --fundo-onde: var(--palido); }
+.bloco-imoveis .onde { position: relative; isolation: isolate; --fundo-mapa: var(--rosa); --fundo-onde: var(--rosa); }
 .bloco-imoveis .onde::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   top: calc(-1 * clamp(60px, 7vw, 100px)); bottom: calc(-1 * clamp(90px, 10vw, 140px)); left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background: linear-gradient(to bottom, rgba(237, 241, 248, 0), var(--palido) clamp(60px, 7vw, 100px), var(--palido) calc(100% - clamp(90px, 10vw, 140px)), var(--noite) 100%);
+  background: linear-gradient(to bottom, rgba(238, 229, 216, 0), var(--rosa) clamp(60px, 7vw, 100px), var(--rosa) calc(100% - clamp(90px, 10vw, 140px)), var(--noite) 100%); /* v8: areia */
 }
 /* ---------- mapa v6: o pormenor do Oeste e Leiria, com Portugal em inserção no canto ---------- */
 .mapa2 { position: relative; max-width: 760px; }

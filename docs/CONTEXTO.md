@@ -123,3 +123,20 @@ copiar `out/` para a VPS atrás do caddy_proxy, encaminhar `/api/*` para o CRM, 
   fotos do leque são imagens 3D do projeto que vêm no próprio anúncio e o cartão diz «Imagem do projeto».
 - **Escada dos prémios** no computador com cerca de metade da altura (516 para 297 px a 1440): ano e ícones na mesma
   linha, prémios em linhas curtas, subida de 14 px por degrau. Telemóvel igual.
+
+## v8 «cores» (02/12/2026, ramo `v8-cores`; a branca fica na tag `v7-branco`)
+
+- **Pedido:** «está muito branco, o fundo podia ter mais cor». Ritmo de fundos na home, nunca duas secções seguidas com
+  o mesmo fundo: hero em pedra clara (`--papel` #f5f1ea) · quem sou em azul-cinza (`--palido` #e1e8f1) · reels em areia
+  (`--rosa` #eee5d8) · cena VENDIDO e avaliação em azul-noite · casas à venda em azul RE/MAX claro (`--azul-claro`
+  #d7e2f3, também por baixo do cartão da avaliação) · onde vendo em areia · rodapé azul-noite. Passagens curtas
+  (70 a 170 px) só nas costuras. As páginas internas herdam os mesmos tokens.
+- **Linhas:** `--linha` passou a rgba(11,21,48,.15) para se ver em qualquer fundo; sublinhado dos campos a .3.
+- **Contraste AA:** texto pequeno a vermelho usa `--vermelho-2` (#b8111f, 5,1:1 no azul claro); «onde nasci» e o preço
+  dos vendidos mudaram. O #dc1c2e fica só em letra grande e em fundos.
+- **Barra de cima (bug visto pelo Tomás):** o estado transparente era do React; num telemóvel lento a barra ficava
+  transparente a descer e o texto passava por baixo. Agora o script do `<head>` (`arranque.tsx`) põe `html.rolou` a
+  partir de 24 px, antes do React, e a barra rolada é pedra a 97 % com desfoque e sombra. Sem JS fica sempre sólida.
+- **Prévia para comparar:** `scripts/publicar-previa-cores.sh` (repo `tomas476/andre-alves-cores`);
+  `scripts/prefixar-previa.mjs` prefixa os caminhos da raiz de um build com BASE_PATH.
+- Capturas em `capturas/v8-cores/` (antes em `capturas/v8-antes/`).

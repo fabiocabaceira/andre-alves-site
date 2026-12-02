@@ -1,0 +1,18 @@
+[
+  {
+    "rota": "/",
+    "vista": "390",
+    "altura": 7024,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/",
+    "vista": "1440",
+    "altura": 5870,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  }
+]

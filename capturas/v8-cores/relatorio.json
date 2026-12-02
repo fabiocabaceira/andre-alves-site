@@ -1,0 +1,50 @@
+[
+  {
+    "rota": "/",
+    "vista": "390",
+    "altura": 7024,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/imoveis/",
+    "vista": "390",
+    "altura": 11964,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/sobre/",
+    "vista": "390",
+    "altura": 4058,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/",
+    "vista": "1440",
+    "altura": 5870,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/imoveis/",
+    "vista": "1440",
+    "altura": 8684,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  },
+  {
+    "rota": "/sobre/",
+    "vista": "1440",
+    "altura": 2658,
+    "transborda": false,
+    "erros": [],
+    "bloqueados": []
+  }
+]

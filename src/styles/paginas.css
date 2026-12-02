@@ -435,7 +435,7 @@
 .casa__specs svg { width: 18px; height: 18px; }
 .casa__base { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--linha); }
 .casa__preco { font-weight: 700; font-size: 1.2rem; color: var(--azul); font-variant-numeric: lining-nums; }
-.casa[data-estado='vendido'] .casa__preco { color: var(--vermelho); }
+.casa[data-estado='vendido'] .casa__preco { color: var(--vermelho-2); } /* v8: AA na pedra */
 .casa__ver { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 600; color: var(--tinta); }
 .casa__ver svg { width: 16px; height: 16px; transition: transform 0.3s var(--curva-saida); }
 @media (hover: hover) and (pointer: fine) {
