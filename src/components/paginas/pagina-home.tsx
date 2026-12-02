@@ -14,8 +14,8 @@ export function PaginaHome({ lang }: { lang: Lang }) {
     <Moldura lang={lang} abrir atual={rotas[lang].home} alternativa={lang === 'pt' ? rotas.en.home : rotas.pt.home}>
       <JsonLd dados={jsonLdAgente()} />
       <Hero lang={lang} />
-      <QuemSou lang={lang} />
       <Redes lang={lang} />
+      <QuemSou lang={lang} />
       <CenaVendido lang={lang} />
       <Avaliar lang={lang} />
       <BlocoImoveis lang={lang} />
