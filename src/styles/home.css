@@ -735,3 +735,11 @@ html.sem-movimento .selo__anel { animation: none; }
 .procura-faixa { display: grid; gap: 18px; align-items: center; }
 .procura-faixa .lead { margin-top: 10px; max-width: 46ch; }
 @media (min-width: 900px) { .procura-faixa { grid-template-columns: 1fr auto; gap: 48px; } }
+
+/* 02/12 (Tomás): «quem sou» espelhado no computador. Retrato à esquerda, texto e botões à direita.
+   A imagem não é virada, só muda de coluna. O telemóvel fica como estava. */
+@media (min-width: 900px) {
+  .quem__grelha { grid-template-columns: 1fr 1fr; }
+  .quem__retrato { order: -1; justify-self: start; margin-right: 0; margin-left: clamp(0px, 3vw, 40px); }
+  .quem__texto { justify-self: start; }
+}
