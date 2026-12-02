@@ -29,7 +29,6 @@ export function Hero({ lang, ancora = '#avaliar' }: { lang: Lang; ancora?: strin
             <h1 id="hero-t" className="t1 hero__titulo">
               {t.l1} <em>{t.l2}</em>
             </h1>
-            <p className="hero__linha">{t.linha}</p>
           </div>
           <div className="hero__acoes">
             <a className="btn" href={ancora} data-cta="hero-avaliar">
