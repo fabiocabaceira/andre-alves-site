@@ -122,7 +122,7 @@
    por degradé longo e sai para o rosa dos reels (sem linha seca com o hero nem com os reels). */
 .quem {
   /* v8 (02/12): azul-cinza a sério (#e1e8f1), com uma passagem curta a partir da pedra do hero */
-  background: linear-gradient(to bottom, rgba(225, 232, 241, 0) 0, var(--palido) clamp(110px, 12vw, 170px), var(--palido) 100%);
+  background: linear-gradient(to bottom, rgba(249, 236, 237, 0) 0, var(--palido) clamp(110px, 12vw, 170px), var(--palido) 100%);
 }
 @media (min-width: 900px) { .quem { padding-top: clamp(90px, 4vw + 50px, 130px); } } /* v6: o hero já acaba com ar em baixo */
 .quem__grelha { display: flex; flex-direction: column; }
@@ -671,7 +671,7 @@ html.sem-movimento .selo__anel { animation: none; }
 .bloco-imoveis .onde::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   top: calc(-1 * clamp(60px, 7vw, 100px)); bottom: calc(-1 * clamp(90px, 10vw, 140px)); left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background: linear-gradient(to bottom, rgba(238, 229, 216, 0), var(--rosa) clamp(60px, 7vw, 100px), var(--rosa) calc(100% - clamp(90px, 10vw, 140px)), var(--noite) 100%); /* v8: areia */
+  background: linear-gradient(to bottom, rgba(228, 237, 251, 0), var(--rosa) clamp(60px, 7vw, 100px), var(--rosa) calc(100% - clamp(90px, 10vw, 140px)), var(--noite) 100%); /* v8: areia */
 }
 /* ---------- mapa v6: o pormenor do Oeste e Leiria, com Portugal em inserção no canto ---------- */
 .mapa2 { position: relative; max-width: 760px; }

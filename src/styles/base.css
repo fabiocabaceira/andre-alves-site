@@ -5,23 +5,25 @@
    Claro de propósito: o site do Diogo Silva (também RE/MAX INN) é escuro com azul.
    ========================================================================== */
 :root {
+  /* v8b (02/12): só vermelhos e azuis. Papel gelo, quem sou em rosa-vermelho pálido, reels e onde vendo em azul gelo,
+     casas à venda em rosa RE/MAX, capítulos escuros em azul real profundo em vez de azul-noite quase preto. */
   /* v8 (02/12, «está muito branco»): o papel ficou pedra clara e cada secção ganhou a sua cor (ritmo de fundos v8). */
-  --papel: #f5f1ea; /* pedra muito clara: o hero e as superfícies pequenas */
+  --papel: #f2f5fb; /* pedra muito clara: o hero e as superfícies pequenas */
   --papel-puro: #ffffff;
-  --nevoa: #f1ede6;
-  --nevoa-2: #e7e1d7;
+  --nevoa: #ecf1f9;
+  --nevoa-2: #dfe6f2;
   --linha: rgba(11, 21, 48, 0.15); /* v8: transparente, para se ver em qualquer fundo (pedra, azul-cinza, azul claro) */
   --tinta: #0b1530;
   --tinta-2: #4b5367;
   --azul: #003da5;
   --azul-2: #1450b8;
-  --noite: #0a1f4d; /* o azul profundo de ambiente: o capítulo de vender e o rodapé */
-  --noite-2: #0f2b63;
+  --noite: #0b2a74; /* o azul profundo de ambiente: o capítulo de vender e o rodapé */
+  --noite-2: #12378f;
   /* v6 (30/11): o ritmo de fundos. Azul muito pálido (o papel frio RE/MAX) e papel com um toque de vermelho. */
   /* v8: os três tons claros do ritmo. Todos saem da marca: o azul-noite e o azul RE/MAX misturados com a pedra. */
-  --palido: #e1e8f1; /* azul-cinza suave (o quem sou, os blocos «névoa») */
-  --rosa: #eee5d8; /* areia quente (os reels, o onde vendo, os blocos «rosa»); o nome fica por compatibilidade */
-  --azul-claro: #d7e2f3; /* azul RE/MAX claro (as casas à venda) */
+  --palido: #f9eced; /* azul-cinza suave (o quem sou, os blocos «névoa») */
+  --rosa: #e4edfb; /* areia quente (os reels, o onde vendo, os blocos «rosa»); o nome fica por compatibilidade */
+  --azul-claro: #f4dde1; /* azul RE/MAX claro (as casas à venda) */
   --vermelho: #dc1c2e;
   --vermelho-2: #b8111f;
   --wa: #25d366;
@@ -177,7 +179,7 @@ a { color: inherit; }
      barra ficava transparente enquanto se descia e o texto passava por baixo das letras. Agora é quase opaca (97 %),
      com desfoque, e o estado transparente só existe na home, no topo, e é decidido pelo script do <head> (html.rolou),
      que corre antes do React. Sem JS a barra fica sempre sólida. */
-  background: rgba(245, 241, 234, 0.97);
+  background: rgba(242, 245, 251, 0.97);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   box-shadow: 0 1px 0 rgba(11, 21, 48, 0.1), 0 10px 30px -22px rgba(7, 26, 69, 0.45);
