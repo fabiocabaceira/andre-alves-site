@@ -57,6 +57,9 @@ export function ReelsCarrossel({ reels, startIndex, ownerName, t }: Props) {
   const [hovered, setHovered] = React.useState(false);
   const [focado, setFocado] = React.useState(false);
   const [visivel, setVisivel] = React.useState(false);
+  // o vídeo só entra quando o carrossel aparece pela primeira vez: nada de MB de vídeo no arranque da página
+  const [jaVisto, setJaVisto] = React.useState(false);
+  React.useEffect(() => { if (visivel) setJaVisto(true); }, [visivel]);
   const [autoDesligado, setAutoDesligado] = React.useState(false);
   const [movimentoOk, setMovimentoOk] = React.useState(false);
   const palcoRef = React.useRef<HTMLDivElement>(null);
@@ -277,7 +280,7 @@ export function ReelsCarrossel({ reels, startIndex, ownerName, t }: Props) {
             >
               <div role="group" aria-roledescription={t.reel} aria-label={`${t.posicao.replace('{n}', String(index + 1)).replace('{total}', String(total))}: ${reel.titulo}.`} className="cf-card__moldura" data-centro={isCenter}>
                 <img src={`/reels/${reel.id}.webp`} alt="" loading={dist <= 1 ? 'eager' : 'lazy'} decoding="async" draggable={false} className="cf-card__img" />
-                {isCenter && movimentoOk ? (
+                {isCenter && movimentoOk && jaVisto ? (
                   <video
                     ref={prepararVideo}
                     src={`/reels/${reel.id}.mp4`}
