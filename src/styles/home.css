@@ -958,3 +958,21 @@ html body .rodape__quem { min-height: 44px; }
 html body .pilula { min-height: 44px; }
 html body .casa__seta { width: 44px; height: 44px; }
 html body .nav__lingua { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+
+/* 07/12 (Tomás: «separação muito má» entre os reels e o quem sou): com a ordem hero → reels → quem sou, o degradé dos
+   reels para o azul-noite batia numa linha dura contra o papel claro. Agora os reels acabam limpos no rosa e o quem sou
+   sobe por cima deles como uma folha: cantos de cima arredondados, sombra suave para cima e um fio vermelho curto ao
+   centro a fazer de puxador. Sem degradé de azul para bege. */
+.redes { background: var(--rosa); padding-bottom: calc(clamp(72px, 8vw, 110px) + var(--sobe)); --sobe: clamp(28px, 3vw, 44px); }
+.redes + .quem {
+  --raio: clamp(26px, 3.2vw, 44px);
+  margin-top: calc(-1 * clamp(28px, 3vw, 44px)); z-index: 2; overflow: clip;
+  border-radius: var(--raio) var(--raio) 0 0;
+  background: linear-gradient(to bottom, var(--papel) 0, var(--palido) clamp(220px, 26vw, 380px), var(--palido) 100%);
+  box-shadow: 0 -1px 0 rgba(11, 21, 48, 0.05), 0 -22px 50px -18px rgba(11, 21, 48, 0.16);
+}
+.redes + .quem::after {
+  content: ""; position: absolute; top: 14px; left: 50%; width: 44px; height: 3px; margin-left: -22px; border-radius: 3px;
+  background: var(--vermelho); opacity: 0.85; z-index: 3;
+}
+@media (max-width: 899px) { .redes + .quem::after { top: 11px; width: 36px; margin-left: -18px; } }
