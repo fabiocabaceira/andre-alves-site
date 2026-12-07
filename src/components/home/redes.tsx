@@ -4,7 +4,7 @@ import { pessoa, reels } from '@/content/site';
 
 /**
  * Redes, como no site do Tomás Marques: título, uma frase, o carrossel logo a seguir e o link para o Instagram.
- * Os seis reels são dele (Instagram público), em mp4 leve em public/reels.
+ * Os oito reels são dele: os vídeos de casas mais vistos no Instagram, com os originais que ele mandou, em public/reels.
  */
 export function Redes({ lang }: { lang: Lang }) {
   const t = dicionarios[lang].redes;

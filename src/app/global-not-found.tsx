@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   const t = tp('pt').erro;
   return (
-    <html lang="pt-PT" className={`${display.variable} ${texto.variable}`}>
+    <html lang="pt-PT" className={`${display.variable} ${texto.variable}`} suppressHydrationWarning>
       <head>
         <Arranque />
       </head>

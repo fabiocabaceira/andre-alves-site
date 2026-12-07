@@ -14,7 +14,7 @@ export const viewport: Viewport = { themeColor: '#071a45', width: 'device-width'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-PT" className={`${display.variable} ${texto.variable}`}>
+    <html lang="pt-PT" className={`${display.variable} ${texto.variable}`} suppressHydrationWarning>
       <head>
         <Arranque />
       </head>

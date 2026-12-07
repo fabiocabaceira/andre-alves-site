@@ -4,15 +4,15 @@
 # Build com BASE_PATH, cópia, prefixo dos caminhos, cartão de partilha «capa de revista» clara e envio.
 set -e
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
-OUT=${OUT:-/private/tmp/claude-501/s/062443614889/scratchpad/andre-gh-claro}
+OUT=${OUT:-/private/tmp/claude-501/s/767343893258/scratchpad/andre-gh-claro}
 REPO=tomas476/andre-alves-claro
 URL=https://tomas476.github.io/andre-alves-claro/
 cd "$SRC"
 BASE_PATH=/andre-alves-claro npm run build >/dev/null
 TMP=$(mktemp -d); cp -R out/. "$TMP/"
 node scripts/prefixar-previa.mjs "$TMP" /andre-alves-claro "$URL"
-cp previa-partilha/capa-clara.jpg "$TMP/og/capa-clara.jpg"
-grep -rl "og/home-v1.jpg" --include='*.html' --include='*.txt' "$TMP" | xargs sed -i "" "s#og/home-v1.jpg#og/capa-clara.jpg#g"
+cp previa-partilha/capa-clara-v11.jpg "$TMP/og/capa-clara-v11.jpg"
+grep -rl "og/home-v1.jpg" --include='*.html' --include='*.txt' "$TMP" | xargs sed -i "" "s#og/home-v1.jpg#og/capa-clara-v11.jpg#g"
 touch "$TMP/.nojekyll"
 npm run build >/dev/null # repõe o out/ normal (sem base) para o servidor local
 if [ ! -d "$OUT/.git" ]; then git clone -q "https://github.com/$REPO.git" "$OUT"; fi
