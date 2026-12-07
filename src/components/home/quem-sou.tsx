@@ -72,39 +72,26 @@ export function QuemSou({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
-        <ol className="premios__escada" data-esconde-fixo-pc="">
-          {premios.map((p, i) => (
-            <li key={p.ano} className={`premio${p.nomes.includes('Golden Club') ? ' premio--golden' : ''}`} style={{ '--d': premios.length - i } as React.CSSProperties}>
-              <span className="premio__marcas" aria-hidden="true">
-                {p.nomes.map((n) => (
-                  <img key={n} src={`/premios/${marca(n).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" data-icone={marca(n).icone} />
-                ))}
-              </span>
+        <ol className="premios__escada">
+          {[...premios.map((p) => ({ ano: String(p.ano), nomes: p.nomes, proximo: false })), { ano: proximoPremio, nomes: [proximoPremio], proximo: true }].map((p, i, todos) => (
+            <li
+              key={p.ano}
+              className={`premio${p.nomes.includes('Golden Club') ? ' premio--golden' : ''}${p.proximo ? ' premio--proximo' : ''}`}
+              style={{ '--deg': i, '--n': todos.length - 1 } as React.CSSProperties}
+            >
               <span className="premio__ano">{p.ano}</span>
               <ul className="premio__nomes">
                 {p.nomes.map((n) => (
                   <li key={n}>
-                    <img className="premio__icone" src={`/premios/${marca(n).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" data-icone={marca(n).icone} />
-                    <b>{n}</b>
+                    <img className="premio__icone" src={`/premios/${marca(n).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" />
+                    <b>{p.proximo ? t.sobre.proximo : n}</b>
                     <span>{marca(n).patamar[lang]}</span>
                   </li>
                 ))}
               </ul>
+              <span className="premio__pilar" aria-hidden="true" />
             </li>
           ))}
-          <li className="premio premio--proximo" style={{ '--d': 0 } as React.CSSProperties}>
-            <span className="premio__marcas" aria-hidden="true">
-              <img src={`/premios/${marca(proximoPremio).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" data-icone="gold" />
-            </span>
-            <span className="premio__ano">{proximoPremio}</span>
-            <ul className="premio__nomes">
-              <li>
-                <img className="premio__icone" src={`/premios/${marca(proximoPremio).icone}.svg`} alt="" width={120} height={75} loading="lazy" decoding="async" data-icone="gold" />
-                <b>{t.sobre.proximo}</b>
-                <span>{marca(proximoPremio).patamar[lang]}</span>
-              </li>
-            </ul>
-          </li>
         </ol>
       </div>
     </section>

@@ -874,82 +874,87 @@ html.sem-movimento .selo__anel { animation: none; }
 .premio__nomes span { color: var(--tinta-2); }
 .premios { scroll-margin-top: var(--nav-total, 80px); }
 
-/* 02/12 (Tomás: «integra isto na secção de cima para ocupar menos espaço de scroll»): os números e a escada dos
-   prémios passam a ser um bloco só, «.prova», com um título. Computador: à esquerda o título, a nota e os 3 números
-   empilhados; à direita a escada em 6 degraus baixos. Telemóvel: números em 1 + 2 e a escada em cartões que se
-   deslizam de lado (o dedo manda; nada preso ao scroll). Os dados e os ícones são os mesmos. */
-.prova { margin-top: clamp(32px, 4vw, 48px); }
-.prova .premios__cabeca .t2 { font-size: clamp(1.55rem, 1.2rem + 0.9vw, 1.8rem); white-space: normal; line-height: 1.08; }
-.prova .premios__cabeca .pequeno { font-size: 0.8rem; line-height: 1.45; text-align: left; max-width: 40ch; margin: 8px 0 0; justify-self: start; }
+/* v11 (07/12, Tomás: «os componentes dos prémios estão feios»): o bloco «.prova» refeito de raiz.
+   Telemóvel: uma linha por ano (ano à esquerda, prémios em medalhas à direita) e por baixo uma barra que cresce degrau a
+   degrau até ao Gold. Sem cartões vazios nem deslizar de lado. Computador: à esquerda o título e os números, à direita
+   uma escada de colunas que sobem até ao Gold. Letra mínima 12 px. */
+.prova { margin-top: clamp(32px, 4vw, 48px); padding-block: clamp(32px, 3.4vw, 48px); }
 .prova .premios__cabeca { display: block; margin: 0; }
-.prova .numeros { margin: 14px 0 0; border-top: 1px solid var(--linha); border-bottom: 0; }
-.prova .numero { padding: 8px 0; gap: 2px 12px; border-bottom: 1px solid var(--linha); }
+.prova .premios__cabeca .t2 { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); line-height: 1.08; white-space: normal; }
+.prova .premios__cabeca .pequeno { font-size: 0.85rem; line-height: 1.5; text-align: left; max-width: 44ch; margin: 10px 0 0; color: rgba(255, 255, 255, 0.78); }
+.prova .numeros { margin: 18px 0 0; border-top: 1px solid var(--linha); border-bottom: 0; }
+.prova .numero { padding: 12px 0; gap: 3px 14px; border-bottom: 1px solid var(--linha); }
 .prova .numero + .numero { border-left: 0; padding-left: 0; }
-.prova .numero__valor { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.75rem); }
-.prova .numero__quando { font-size: 0.56rem; }
-.prova .numero__rotulo { font-size: 0.78rem; line-height: 1.3; white-space: normal; }
-.prova .premio__icone { display: block; }
-@media (min-width: 900px) {
-  .prova { display: grid; grid-template-columns: minmax(230px, 290px) minmax(0, 1fr); grid-template-areas: "cabeca escada" "numeros escada"; column-gap: clamp(32px, 4vw, 56px); align-items: end; }
-  .prova .premios__cabeca { grid-area: cabeca; align-self: start; }
-  .prova .numeros { grid-area: numeros; grid-template-columns: 1fr; }
-  .prova .numero:last-child { border-bottom: 0; }
-  .prova .premios__escada { grid-area: escada; align-self: end; }
-  .prova .premio { padding: 0 8px calc(var(--deg) * 8px + 12px); column-gap: 6px; }
-  .prova .premio::after { right: 4px; height: calc(var(--deg) * 8px + 4px); }
-  .prova .premio__ano { font-size: clamp(1.1rem, 0.9rem + 0.4vw, 1.3rem); }
-  .prova .premio__marcas { height: 16px; gap: 4px; }
-  .prova .premio__marcas img { flex: 0 1 24px; }
-  .prova .premio__marcas img[data-icone="golden"] { flex-basis: 12px; }
-  .prova .premio__marcas img[data-icone="presidente"] { flex-basis: 20px; }
-  .prova .premio__nomes { margin-top: 6px; gap: 5px; }
-  .prova .premio__nomes li { display: block; min-height: 0; }
-  .prova .premio__icone { display: none; }
-  .prova .premio__nomes b { font-size: 0.76rem; line-height: 1.2; }
-  .prova .premio__nomes span { font-size: 0.68rem; line-height: 1.25; text-align: left; white-space: normal; }
-}
+.prova .numero__valor { font-size: clamp(1.7rem, 1.3rem + 0.9vw, 2.1rem); }
+.prova .numero:first-child .numero__valor, .prova .numero__valor small { color: #a9c6ff; }
+.prova .numero__quando { font-size: 0.75rem; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.7); }
+.prova .numero__rotulo { font-size: 0.85rem; line-height: 1.35; white-space: normal; color: rgba(255, 255, 255, 0.86); }
+
+.prova .premios__escada { list-style: none; margin: 26px 0 0; padding: 0; display: grid; border: 0; overflow: visible; }
+.prova .premio { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "ano nomes" "pilar pilar";
+  gap: 10px 14px; padding: 16px 0 14px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0; }
+.prova .premio::after { content: none; }
+.prova .premio__marcas { display: none; }
+.prova .premio__ano { grid-area: ano; font-family: var(--f-display), Didot, serif; font-weight: 500; font-size: 1.6rem; line-height: 1; padding-top: 4px; margin: 0; color: #fff; font-variant-numeric: lining-nums; }
+.prova .premio--golden .premio__ano { color: #ff8a92; }
+.prova .premio--proximo .premio__ano { color: rgba(255, 255, 255, 0.75); font-style: italic; }
+.prova .premio__nomes { grid-area: nomes; list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.prova .premio__nomes li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 34px; padding: 0; position: static; }
+.prova .premio__icone { display: block; position: static; width: 34px; height: 34px; padding: 7px; box-sizing: border-box; object-fit: contain;
+  border-radius: 50%; border: 1px solid rgba(169, 198, 255, 0.32); background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 70%);
+  filter: invert(1) hue-rotate(180deg) brightness(1.08); }
+.prova .premio--golden .premio__nomes li:last-child .premio__icone { border-color: rgba(255, 138, 146, 0.55); }
+.prova .premio--proximo .premio__icone { border-style: dashed; }
+.prova .premio__nomes b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.2; color: #fff; }
+.prova .premio__nomes span { display: block; margin: 0; font-size: 0.8rem; line-height: 1.2; color: rgba(255, 255, 255, 0.72); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prova .premio__pilar { grid-area: pilar; display: block; height: 4px; border-radius: 4px; width: calc((var(--deg) + 1) / (var(--n) + 1) * 100%);
+  background: linear-gradient(90deg, rgba(169, 198, 255, 0.25), #a9c6ff); transform-origin: 0 50%; }
+.prova .premio--golden .premio__pilar { background: linear-gradient(90deg, rgba(169, 198, 255, 0.25), #a9c6ff 70%, #ff8a92); }
+.prova .premio--proximo .premio__pilar { background: repeating-linear-gradient(90deg, rgba(169, 198, 255, 0.5) 0 6px, transparent 6px 11px); }
+.prova .premio--proximo { border-bottom: 0; }
+
 @media (max-width: 899px) {
-  .prova { padding-bottom: 28px; }
   .prova .numeros { grid-template-columns: 1fr 1fr; }
   .prova .numero:first-child { grid-column: 1 / -1; }
   .prova .numero:nth-child(3) { border-left: 1px solid var(--linha); padding-left: 12px; }
   .prova .numero:nth-child(2) { padding-right: 10px; }
-  .prova .premios__escada { display: flex; gap: 10px; margin: 18px calc(-1 * var(--margem)) 0; padding: 2px var(--margem) 6px; border-top: 0;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); overscroll-behavior-x: contain; scrollbar-width: none; }
-  .prova .premios__escada::-webkit-scrollbar { display: none; }
-  .prova .premio { flex: 0 0 min(66%, 250px); scroll-snap-align: start; display: block; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 14px; }
-  .prova .premio__ano { display: block; font-size: 1.35rem; padding: 0; margin-bottom: 8px; }
-  .prova .premio__nomes { gap: 7px; }
-  .prova .premio__nomes li { grid-template-columns: 22px 1fr; column-gap: 8px; row-gap: 0; min-height: 0; align-items: start; }
-  .prova .premio__icone { grid-row: span 2; width: 22px; height: 20px; object-fit: contain; }
-  .prova .premio__nomes b { grid-column: 2; font-size: 0.86rem; line-height: 1.2; }
-  .prova .premio__nomes span { grid-column: 2; font-size: 0.74rem; line-height: 1.25; text-align: left; white-space: normal; }
 }
-/* v10: o bloco inteiro vive na faixa azul-noite */
-.prova.premios { padding-block: clamp(28px, 3vw, 40px) clamp(28px, 3vw, 36px); margin-top: clamp(32px, 4vw, 48px); }
-.prova .numero:first-child .numero__valor, .prova .numero:first-child .numero__valor small, .prova .numero__valor small { color: #a9c6ff; }
-.prova .numero__quando, .prova .numero__rotulo { color: rgba(255, 255, 255, 0.8); }
-@media (max-width: 899px) { .prova.premios { padding-bottom: 28px; } }
-/* o título e a nota numa linha por cima; por baixo, números | escada lado a lado (a coluna da esquerda deixa de mandar na altura) */
 @media (min-width: 900px) {
-  .prova { grid-template-areas: "cabeca cabeca" "numeros escada"; row-gap: 18px; }
-  .prova .premios__cabeca { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 32px; }
-  .prova .premios__cabeca .t2 { white-space: nowrap; }
-  .prova .premios__cabeca .pequeno { margin: 0; justify-self: end; text-align: right; max-width: 60ch; }
-  .prova .numeros { margin: 0; align-self: end; }
+  .prova { display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); grid-template-areas: "cabeca escada" "numeros escada";
+    column-gap: clamp(40px, 5vw, 80px); row-gap: 0; align-items: end; }
+  .prova .premios__cabeca { grid-area: cabeca; align-self: start; }
+  .prova .numeros { grid-area: numeros; grid-template-columns: 1fr; margin-top: 22px; }
+  .prova .numero:last-child { border-bottom: 0; }
+  .prova .premios__escada { grid-area: escada; margin: 0; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; column-gap: 10px; }
+  .prova .premio { grid-template-columns: 1fr; grid-template-areas: "ano" "nomes" "pilar"; align-content: end; gap: 12px; padding: 0; border: 0; }
+  .prova .premio__ano { font-size: clamp(1.3rem, 1rem + 0.6vw, 1.7rem); padding: 0 4px; }
+  .prova .premio__nomes { padding: 0 4px; gap: 9px; }
+  .prova .premio__nomes li { grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; row-gap: 1px; min-height: 0; align-items: center; }
+  .prova .premio__icone { grid-row: span 2; width: 28px; height: 28px; padding: 6px; }
+  .prova .premio__nomes b { font-size: 0.84rem; }
+  .prova .premio__nomes span { font-size: 0.75rem; text-align: left; white-space: normal; }
+  .prova .premio__pilar { width: auto; height: calc(28px + var(--deg) * 26px); border-radius: 10px 10px 0 0;
+    background: linear-gradient(180deg, rgba(169, 198, 255, 0.24), rgba(169, 198, 255, 0.02)); border-top: 2px solid #a9c6ff; transform-origin: 50% 100%; }
+  .prova .premio--golden .premio__pilar { background: linear-gradient(180deg, rgba(255, 138, 146, 0.26), rgba(255, 138, 146, 0.02)); border-top-color: #ff8a92; }
+  .prova .premio--proximo .premio__pilar { background: none; border: 1.5px dashed rgba(169, 198, 255, 0.5); border-bottom: 0; }
 }
-/* cartões à altura de cada ano, alinhados em cima; cabem ~2 por ecrã e o terceiro espreita */
-@media (max-width: 899px) {
-  .prova .premios__escada { align-items: flex-start; }
-  .prova .premio { flex-basis: min(46%, 190px); padding: 11px 12px; }
+@supports (animation-timeline: view()) {
+  html.js .prova .premio__pilar { animation: pilar-cresce linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @media (max-width: 899px) { html.js .prova .premio__pilar { animation-name: barra-cresce; } }
 }
-@media (min-width: 900px) { .prova { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); } }
-/* cartões mais largos e cada prémio numa linha corrida (nome + patamar): o cartão mais alto (2025) desce para ~150 px */
-@media (max-width: 899px) {
-  .prova .premios__escada { align-items: stretch; }
-  .prova .premio { flex-basis: min(72%, 270px); }
-  .prova .premio__nomes li { display: block; position: relative; padding-left: 30px; min-height: 20px; }
-  .prova .premio__icone { position: absolute; left: 0; top: 1px; }
-  .prova .premio__nomes b { display: inline; }
-  .prova .premio__nomes span { display: inline; margin-left: 6px; }
-}
+@keyframes pilar-cresce { from { transform: scaleY(0.12); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes barra-cresce { from { transform: scaleX(0.1); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+/* 07/12 (porta-funcional): piso de legibilidade e de toque em todo o site. Letra nunca abaixo de 12 px; tudo o que se
+   toca com o dedo tem pelo menos 44 px de altura. Links de texto crescem para dentro do padding, sem mexer no desenho. */
+html body :is(.nav__nome span, .casa__tipo, .paragem__etiqueta, .paragem__n small, .passos-v__n, .form-passos__nome,
+  .carimbo:not(.carimbo--grande), .leque__zona, .leque__projeto, .numero__quando, .numeros--claro small, .sobre-topo__foto figcaption,
+  .rodape__base, .premio__nomes span) { font-size: max(0.75rem, 12px); }
+html body .numero__valor small { font-size: max(0.5em, 12px); }
+html body a.link, html body .rodape__base a, html body .rodape__contactos a { padding-block: 12px; }
+html body .rodape__base a, html body .rodape__contactos a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+html body .rodape__redes a { width: 44px; height: 44px; }
+html body .rodape__quem { min-height: 44px; }
+html body .pilula { min-height: 44px; }
+html body .casa__seta { width: 44px; height: 44px; }
+html body .nav__lingua { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
