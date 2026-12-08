@@ -554,3 +554,8 @@
   .capa__risco { margin: 8px 0 0 auto; width: 44px; }
   .hero.capa::after { height: 30%; }
 }
+
+/* 08/12 (loop, tick 13): as setas dos reels quase desapareciam sobre as fotos claras dos reels de trás (vidro branco a 6 %).
+   Continuam a ser vidro, mas azul-noite: o ícone branco lê-se sobre qualquer foto. */
+.cf-seta { background: rgba(10, 24, 52, 0.55); border-color: rgba(255, 255, 255, 0.35); }
+.cf-seta:hover { background: rgba(10, 24, 52, 0.75); border-color: rgba(255, 255, 255, 0.55); }
