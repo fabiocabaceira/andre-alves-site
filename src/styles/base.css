@@ -375,3 +375,7 @@ html.js:not(.rolou) .nav[data-home="true"] { background: transparent; box-shadow
 .saltar { position: fixed; left: 12px; top: 12px; z-index: 1000; padding: 12px 18px; border-radius: 999px; background: var(--azul); color: #fff; font-weight: 600; transform: translateY(-160%); transition: transform 0.2s; }
 .saltar:focus-visible { transform: none; }
 #conteudo:focus { outline: none; }
+
+/* 08/12 (porta funcional): migalhas e links legais com alvo de toque de 44 px, sem mudar o desenho. */
+.topo__migalhas a, .ficha__migalhas a, .carteira__migalhas a { display: inline-block; padding: 13px 6px; margin: -13px -6px; }
+.rodape__base a { min-width: 44px; justify-content: center; }
