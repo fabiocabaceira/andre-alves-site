@@ -1,0 +1,31 @@
+{
+ "ano": 2026,
+ "fontes": [
+  "Lei n.º 73-A/2025 (Orçamento do Estado para 2026): limites dos escalões atualizados em 2 %",
+  "AT, Ofício Circulado n.º 40129/2026: tabelas práticas do Continente",
+  "Decreto-Lei n.º 97/2026, de 20 de maio: taxa única de 7,5 % para não residentes (CIMT, art. 17.º, n.os 10 a 12)"
+ ],
+ "escaloes": {
+  "hpp": [
+   [106346, 0, 0],
+   [145470, 0.02, 2126.92],
+   [198347, 0.05, 6491.02],
+   [330539, 0.07, 10457.96],
+   [660982, 0.08, 13763.35],
+   [1150853, 0.06, 0],
+   [null, 0.075, 0]
+  ],
+  "sec": [
+   [106346, 0.01, 0],
+   [145470, 0.02, 1063.46],
+   [198347, 0.05, 5427.56],
+   [330539, 0.07, 9394.5],
+   [633931, 0.08, 12699.89],
+   [1150853, 0.06, 0],
+   [null, 0.075, 0]
+  ]
+ },
+ "plana": { "terreno": 0.065, "outros": 0.065, "rustico": 0.05 },
+ "jovem": { "isento": 330539, "teto": 660982, "idade": 35 },
+ "naoResidente": { "taxa": 0.075, "desde": "2026-05-25" }
+}
