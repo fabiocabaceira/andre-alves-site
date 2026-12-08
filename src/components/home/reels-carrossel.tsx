@@ -279,7 +279,7 @@ export function ReelsCarrossel({ reels, startIndex, ownerName, t }: Props) {
               aria-hidden={escondido || undefined}
             >
               <div role="group" aria-roledescription={t.reel} aria-label={`${t.posicao.replace('{n}', String(index + 1)).replace('{total}', String(total))}: ${reel.titulo}.`} className="cf-card__moldura" data-centro={isCenter}>
-                <img src={`/reels/${reel.id}.webp`} alt="" loading={dist <= 1 ? 'eager' : 'lazy'} decoding="async" draggable={false} className="cf-card__img" />
+                <img src={`/reels/${reel.id}.webp`} alt="" width={360} height={640} loading={dist <= 1 ? 'eager' : 'lazy'} decoding="async" draggable={false} className="cf-card__img" />
                 {isCenter && movimentoOk && jaVisto ? (
                   <video
                     ref={prepararVideo}
