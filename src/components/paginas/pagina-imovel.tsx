@@ -66,7 +66,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
             {lado.length > 0 && (
               <div className="galeria__lado">
                 {lado.map((n) => (
-                  <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 18vw, 80vw" lang={lang} />
+                  <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 18vw, 46vw" lang={lang} />
                 ))}
               </div>
             )}
@@ -109,7 +109,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
               {i.fotos.length > 5 && (
                 <div className="galeria-toda">
                   {i.fotos.slice(5).map((n) => (
-                    <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 30vw, 100vw" lang={lang} />
+                    <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 30vw, (min-width: 700px) 50vw, 86vw" lang={lang} />
                   ))}
                 </div>
               )}
