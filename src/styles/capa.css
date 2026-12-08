@@ -98,3 +98,32 @@
 /* 08/12 (Fábio: «as letras da homepage não estão certas»): em tamanho de cartaz o navegador escolhia a ótica 96 da Bodoni
    e os traços finos desapareciam. Ótica fixa a 24: as letras ficam inteiras e mantêm o contraste. */
 .capa__nome, .palavra { font-variation-settings: "opsz" 24; }
+
+/* 08/12 (Fábio, iPhone: «especialista em proprietários» por cima das mãos, «Alves» por cima da cabeça, botão mal posto):
+   o hero do telemóvel passa a três andares que não se tocam. Em cima o nome e, logo por baixo, a frase; ao meio o André,
+   com a cabeça abaixo da frase; em baixo o botão e o link, abaixo das mãos. A foto é medida: na imagem do recorte a
+   cabeça começa a 38,6 % da altura e as mãos acabam a 75 %, e o tamanho e a posição saem daí para cada altura de ecrã. */
+@media (max-width: 899px) {
+  .hero.capa {
+    --nome-f: min(27vw, calc(var(--H) * 0.12));
+    --nome-topo: calc(var(--nav-total) + 22px);
+    --nome-fim: calc(var(--nome-topo) + var(--nome-f) * 1.72);
+    --cabeca: calc(var(--nome-fim) + 60px);
+    --base: calc(150px + var(--sa-b));
+    --S: min(calc(var(--H) * 1.08), calc((var(--H) - var(--base) - var(--cabeca)) / 0.364));
+  }
+  .capa__nome { top: var(--nome-topo); font-size: var(--nome-f); }
+  .capa__foto {
+    top: calc(var(--cabeca) - var(--S) * 0.386); bottom: auto;
+    width: var(--S); height: var(--S); left: calc(50% - var(--S) * 0.462);
+  }
+  .capa__base {
+    top: calc(var(--nome-fim) + 10px); bottom: calc(22px + var(--sa-b));
+    justify-content: space-between; pointer-events: none;
+  }
+  .capa__base > * { pointer-events: auto; }
+  .capa__lema { align-self: flex-end; text-align: right; }
+  .capa__frase { font-size: clamp(1.15rem, 5.2vw, 1.4rem); line-height: 1.1; }
+  .capa__risco { margin: 8px 0 0 auto; width: 44px; }
+  .hero.capa::after { height: 30%; }
+}
