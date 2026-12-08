@@ -430,8 +430,10 @@
 .casa__seta:focus-visible { outline: 3px solid var(--azul-2); outline-offset: 2px; }
 .casa__conta {
   position: absolute; z-index: 2; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
   background: rgba(7, 26, 69, 0.62); color: #fff; font: 600 0.76rem/1 var(--f-texto), sans-serif; font-variant-numeric: tabular-nums;
 }
+.casa__conta svg { width: 14px; height: 14px; }
 .casa__corpo { display: grid; gap: 8px; padding: 16px 2px 0; }
 .casa__local { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
 .casa__local svg { width: 15px; height: 15px; color: var(--azul); flex: none; }
