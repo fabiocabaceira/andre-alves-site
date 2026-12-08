@@ -404,3 +404,14 @@ html.sem-movimento :is(.menu, .menu__links a, .menu__base) { transition: none !i
 /* 08/12 (loop, tick 8): a pílula fixa fica sempre à vista (regra da casa), mas o browser deixa de pôr o foco do teclado,
    as âncoras e o «procurar na página» por baixo dela: a margem de scroll em baixo é a altura da pílula. */
 html { scroll-padding-bottom: calc(96px + var(--sa-b)); }
+
+/* 08/12 (loop, tick 9): com o telemóvel deitado o menu tinha 283 px a mais do que o ecrã e não fazia scroll («Sobre mim»,
+   «English» e os botões inalcançáveis). Passa a fazer scroll e, em ecrãs baixos, os links vão para duas colunas. */
+.menu { overflow-y: auto; overscroll-behavior: contain; }
+@media (max-height: 520px) {
+  .menu__links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 6px; }
+  .menu__links li + li { border-top: 0; }
+  .menu__links li:nth-child(n+3) { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+  .menu__links a { padding: 9px 0; font-size: 1.5rem; }
+  .menu__base { margin-top: 16px; grid-template-columns: 1fr 1fr; }
+}
