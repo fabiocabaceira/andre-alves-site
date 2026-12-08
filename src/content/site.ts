@@ -113,14 +113,21 @@ export const testemunhos = [
   { nome: 'Patrícia Dos Santos', texto: 'Disponibilizei o meu apartamento para visitas durante apenas 1 tarde.', fonte: 'IG C505E_BsNCJ' },
 ];
 
-/** Reels: capas da grelha do IG (360 px). Os .mp4 entram quando o André os mandar. */
+/**
+ * Reels (07/12/2026): os vídeos de casas mais vistos no Instagram dele, por ordem de visualizações. Onde o André mandou
+ * o original (grupo do WhatsApp, 04/12, 1080p) usa-se o original; os outros vêm do IG em 1080p. O «Assalto» (T3 na
+ * Nazaré) e o T1 de Casais de Chão foram os dois que ele destacou. Codificação: scratchpad reels.sh (720p, 30 s).
+ * 08/12: o principal (o primeiro) passa a ser o da passadeira em Turquel; o da Nazaré troca de lugar com ele.
+ */
 export const reels = [
-  { id: 'Dbl5l_5C3LQ', capa: 'reel-vendido-turquel', pt: 'Vendido em 24 horas, em Turquel', en: 'Sold in 24 hours, Turquel' },
-  { id: 'DWuODCWgvLm', capa: 'reel-comprador-ideal', pt: 'Primeiro, o comprador certo', en: 'First, the right buyer' },
-  { id: 'DVuNQlgAv4z', capa: 'reel-remax-pessoas', pt: 'A diferença está nas pessoas', en: 'People make the difference' },
-  { id: 'DayF-K_iE1s', capa: 'reel-moradia-vendida', pt: 'Este vídeo já não é necessário', en: 'This video is no longer needed' },
-  { id: 'DdkFnizNXva', capa: 'reel-visibilidade', pt: 'A visibilidade faz diferença', en: 'Visibility makes the difference' },
-  { id: 'DaI8RfOCqf4', capa: 'reel-sinais', pt: 'Atento a todos os sinais', en: 'Watching every signal' },
+  { id: 'turquel-t3', origem: 'original (IG De310SpCxbD, 34,1 mil)', pt: 'Apartamento T3 no centro de Turquel', en: '3-bed flat in central Turquel' },
+  { id: 'calvaria', origem: 'IG Cvw0GiuNqFn, 126 mil', pt: 'Moradia em Calvaria de Baixo', en: 'House in Calvaria de Baixo' },
+  { id: 'vestiaria', origem: 'original (IG DX-OJUpCQok, 49,5 mil)', pt: 'Moradias novas na Vestiaria, Alcobaça', en: 'New houses in Vestiaria, Alcobaça' },
+  { id: 'salir-do-porto', origem: 'IG DN1b9glxO2z, 69 mil', pt: 'Moradia T3 com piscina, Salir do Porto', en: '3-bed house with pool, Salir do Porto' },
+  { id: 'porto-de-mos-t3', origem: 'original (IG DXMcIDvAldE, 41,8 mil)', pt: 'Moradia T3 em Porto de Mós', en: '3-bed house in Porto de Mós' },
+  { id: 'pedra-redonda', origem: 'IG DRDWLO_go8U, 62,4 mil', pt: 'Moradia T2 renovada, Benedita', en: 'Renovated 2-bed house, Benedita' },
+  { id: 'nazare-t3', origem: 'original (IG DcjLgu2C8XI, 105 mil)', pt: 'O «assalto» ao T3 na Nazaré', en: 'The "heist" of a Nazaré flat' },
+  { id: 'casais-de-chao', origem: 'original, escolha do André', pt: 'T1 em Casais de Chão, Porto de Mós', en: '1-bed home in Casais de Chão' },
 ];
 
 export type Zona = {
