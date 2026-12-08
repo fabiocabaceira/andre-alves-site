@@ -949,7 +949,7 @@ html.sem-movimento .selo__anel { animation: none; }
    toca com o dedo tem pelo menos 44 px de altura. Links de texto crescem para dentro do padding, sem mexer no desenho. */
 html body :is(.nav__nome span, .casa__tipo, .paragem__etiqueta, .paragem__n small, .passos-v__n, .form-passos__nome,
   .carimbo:not(.carimbo--grande), .leque__zona, .leque__projeto, .numero__quando, .numeros--claro small, .sobre-topo__foto figcaption,
-  .rodape__base, .premio__nomes span) { font-size: max(0.75rem, 12px); }
+  .rodape__base, .premio__nomes span, .cartao__tipo, .cartao__nfotos, .casa__conta) { font-size: max(0.75rem, 12px); }
 html body .numero__valor small { font-size: max(0.5em, 12px); }
 html body a.link, html body .rodape__base a, html body .rodape__contactos a { padding-block: 12px; }
 html body .rodape__base a, html body .rodape__contactos a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
