@@ -6,14 +6,14 @@ type Props = {
   tituloEm?: string;
   lead?: string;
   acoes?: React.ReactNode;
-  foto?: { nome: string; alt: string; recorte?: boolean };
+  foto?: { nome: string; alt: string; recorte?: boolean; soComputador?: boolean };
   claro?: boolean;
 };
 
 /** Topo das páginas internas: banda azul-noite com o título em Bodoni, como o «quem sou» da home. */
 export function Topo({ migalhas, titulo, tituloEm, lead, acoes, foto }: Props) {
   return (
-    <header className={`topo${foto ? ' topo--foto' : ''}`}>
+    <header className={`topo${foto ? (foto.soComputador ? ' topo--foto-pc' : ' topo--foto') : ''}`}>
       <div className="contentor topo__grelha">
         <div className="topo__texto">
           <nav className="topo__migalhas" aria-label="Migalhas">

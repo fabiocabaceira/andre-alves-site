@@ -509,3 +509,13 @@
 .sobre-topo .sobre-topo__foto img, .sobre-topo .sobre-topo__foto::before {
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent); mask-image: linear-gradient(to bottom, #000 84%, transparent);
 }
+
+/* 08/12 (Fábio: o topo dos Simuladores tinha a metade direita vazia): foto do André a pensar, só no computador.
+   No telemóvel não aparece, para a calculadora ficar logo a seguir ao título. */
+.topo--foto-pc .topo__foto { display: none; }
+@media (min-width: 900px) {
+  .topo.topo--foto-pc { padding-bottom: 0; }
+  .topo.topo--foto-pc .topo__grelha { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+  .topo.topo--foto-pc .topo__texto { padding-bottom: 80px; }
+  .topo.topo--foto-pc .topo__foto { display: block; width: 100%; max-width: 380px; justify-self: end; }
+}
