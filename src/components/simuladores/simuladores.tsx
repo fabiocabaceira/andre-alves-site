@@ -3,16 +3,37 @@ import { useEffect, useMemo, useState } from 'react';
 import { CALC } from '@/lib/calculadoras-nucleo';
 import { IconeWhatsApp } from '@/components/icones';
 import { waHref } from '@/lib/origem';
+import type { Lang } from '@/content/i18n';
 
 /**
  * Os três simuladores do kit realtor-landing (references/calculators.md), com as regras de UX de lá:
- * inputs de texto em formato pt-PT, recálculo em tempo real sem botão, botões segmentados com aria-pressed,
+ * inputs de texto no formato da língua, recálculo em tempo real sem botão, botões segmentados com aria-pressed,
  * painel de resultado aria-live que nunca salta, aviso legal antes do CTA e CTA de WhatsApp com os valores
- * que a própria pessoa escreveu (chega uma conversa já qualificada).
+ * que a própria pessoa escreveu (chega uma conversa já qualificada). As contas são as mesmas nas duas línguas.
  */
 
-const n = (s: string) => CALC.parseNumPT(s) as number;
-const eur = (v: number) => CALC.money(v) as string;
+/** Ler e escrever números na língua da página: em inglês a vírgula separa milhares e o ponto é decimal. */
+function formatos(lang: Lang) {
+  if (lang === 'pt') {
+    return {
+      n: (s: string) => CALC.parseNumPT(s) as number,
+      eur: (v: number) => CALC.money(v) as string,
+      pc: (v: number) => CALC.pc(v) as string,
+      inteiro: (v: number) => new Intl.NumberFormat('pt-PT').format(Math.round(v)),
+    };
+  }
+  const eurEN = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pcEN = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return {
+    n: (s: string) => {
+      const limpo = String(s).replace(/[\s€%]/g, '').replace(/,/g, '');
+      return limpo === '' || limpo === '-' ? NaN : Number(limpo);
+    },
+    eur: (v: number) => (isFinite(v) ? eurEN.format(v) : '—'),
+    pc: (v: number) => (isFinite(v) ? `${pcEN.format(v)}%` : '—'),
+    inteiro: (v: number) => new Intl.NumberFormat('en-GB').format(Math.round(v)),
+  };
+}
 
 function Campo({ rotulo, valor, muda, sufixo, ajuda }: { rotulo: string; valor: string; muda: (v: string) => void; sufixo?: string; ajuda?: string }) {
   return (
@@ -63,64 +84,91 @@ function Resultado({ principal, rotulo, linhas, aviso, cta, mensagem, onde }: { 
   );
 }
 
+const sufixoAnos = (lang: Lang) => (lang === 'pt' ? 'anos' : 'years');
+const minimoZero = (lang: Lang) => (lang === 'pt' ? 'Mínimo 0 %: conta como 0 %.' : 'Minimum 0%: counted as 0%.');
+
 /* ---------------- crédito habitação ---------------- */
-export function SimCredito() {
-  const [valor, setValor] = useState('200 000');
-  const [entrada, setEntrada] = useState('20 000');
+export function SimCredito({ lang = 'pt' }: { lang?: Lang }) {
+  const f = formatos(lang);
+  const { n, eur } = f;
+  const pt = lang === 'pt';
+  const [valor, setValor] = useState(pt ? '200 000' : '200,000');
+  const [entrada, setEntrada] = useState(pt ? '20 000' : '20,000');
   const [anos, setAnos] = useState('30');
   const [tipo, setTipo] = useState<'var' | 'fix'>('var');
-  const [euribor, setEuribor] = useState('2,31');
-  const [spread, setSpread] = useState('1,2');
-  const [fixa, setFixa] = useState('3,3');
+  const [euribor, setEuribor] = useState(pt ? '2,31' : '2.31');
+  const [spread, setSpread] = useState(pt ? '1,2' : '1.2');
+  const [fixa, setFixa] = useState(pt ? '3,3' : '3.3');
 
   // ?valor= vem da ficha do imóvel
   useEffect(() => {
     const v = new URLSearchParams(location.search).get('valor');
     if (v && +v > 0) {
-      const fmt = (x: number) => new Intl.NumberFormat('pt-PT').format(Math.round(x));
-      setValor(fmt(+v));
-      setEntrada(fmt(+v * 0.1));
+      setValor(f.inteiro(+v));
+      setEntrada(f.inteiro(+v * 0.1));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const r = useMemo(
     () => CALC.simularCredito({ valor: n(valor), entrada: n(entrada), anos: Math.min(40, Math.max(5, n(anos) || 30)), tipo, euribor: Math.max(0, n(euribor) || 0), spread: Math.max(0, n(spread) || 0), taxaFixa: Math.max(0, n(fixa) || 0) }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [valor, entrada, anos, tipo, euribor, spread, fixa],
   );
-  const msg = `Olá André, simulei o crédito no seu site: imóvel ${eur(n(valor))}, entrada ${eur(n(entrada))}, ${n(anos)} anos. Prestação estimada ${eur(r.prestacao)}. Pode ajudar-me?`;
+  const ltv = isFinite(r.ltv) ? Math.round(r.ltv) : 0;
+  const ajudaEntrada = pt
+    ? isFinite(r.ltv) && r.ltv > 90
+      ? `Financiamento de ${ltv} % do valor. Na habitação própria os bancos financiam no máximo 90 %: a entrada tem de ser de pelo menos ${eur(n(valor) * 0.1)}.`
+      : `Financiamento de ${ltv} % do valor.`
+    : isFinite(r.ltv) && r.ltv > 90
+      ? `Loan of ${ltv}% of the price. For a main home, banks lend at most 90%: the deposit must be at least ${eur(n(valor) * 0.1)}.`
+      : `Loan of ${ltv}% of the price.`;
+  const msg = pt
+    ? `Olá André, simulei o crédito no seu site: imóvel ${eur(n(valor))}, entrada ${eur(n(entrada))}, ${n(anos)} anos. Prestação estimada ${eur(r.prestacao)}. Pode ajudar-me?`
+    : `Hello André, I used the mortgage calculator on your website: price ${eur(n(valor))}, deposit ${eur(n(entrada))}, ${n(anos)} years. Estimated monthly payment ${eur(r.prestacao)}. Can you help me?`;
   return (
     <div className="sim">
       <div className="sim-form">
-        <Campo rotulo="Valor do imóvel" valor={valor} muda={setValor} sufixo="€" />
-        <Campo rotulo="Entrada" valor={entrada} muda={setEntrada} sufixo="€" ajuda={
-            isFinite(r.ltv) && r.ltv > 90
-              ? `Financiamento de ${Math.round(r.ltv)} % do valor. Na habitação própria os bancos financiam no máximo 90 %: a entrada tem de ser de pelo menos ${eur(n(valor) * 0.1)}.`
-              : `Financiamento de ${isFinite(r.ltv) ? Math.round(r.ltv) : 0} % do valor.`
-          } />
-        <Campo rotulo="Prazo" valor={anos} muda={setAnos} sufixo="anos" ajuda="Entre 5 e 40 anos." />
-        <Segmentos rotulo="Taxa" opcoes={[['var', 'Variável'], ['fix', 'Fixa']]} valor={tipo} muda={setTipo} />
+        <Campo rotulo={pt ? 'Valor do imóvel' : 'Property price'} valor={valor} muda={setValor} sufixo="€" />
+        <Campo rotulo={pt ? 'Entrada' : 'Deposit'} valor={entrada} muda={setEntrada} sufixo="€" ajuda={ajudaEntrada} />
+        <Campo rotulo={pt ? 'Prazo' : 'Term'} valor={anos} muda={setAnos} sufixo={sufixoAnos(lang)} ajuda={pt ? 'Entre 5 e 40 anos.' : 'Between 5 and 40 years.'} />
+        <Segmentos rotulo={pt ? 'Taxa' : 'Rate'} opcoes={[['var', pt ? 'Variável' : 'Variable'], ['fix', pt ? 'Fixa' : 'Fixed']]} valor={tipo} muda={setTipo} />
         {tipo === 'var' ? (
           <div className="sim-form__par">
-            <Campo rotulo="Euribor" valor={euribor} muda={setEuribor} sufixo="%" ajuda={n(euribor) < 0 ? 'Mínimo 0 %: conta como 0 %.' : undefined} />
-            <Campo rotulo="Spread" valor={spread} muda={setSpread} sufixo="%" ajuda={n(spread) < 0 ? 'Mínimo 0 %: conta como 0 %.' : undefined} />
+            <Campo rotulo="Euribor" valor={euribor} muda={setEuribor} sufixo="%" ajuda={n(euribor) < 0 ? minimoZero(lang) : undefined} />
+            <Campo rotulo="Spread" valor={spread} muda={setSpread} sufixo="%" ajuda={n(spread) < 0 ? minimoZero(lang) : undefined} />
           </div>
         ) : (
-          <Campo rotulo="Taxa fixa proposta" valor={fixa} muda={setFixa} sufixo="%" ajuda={n(fixa) < 0 ? 'Mínimo 0 %: conta como 0 %.' : undefined} />
+          <Campo rotulo={pt ? 'Taxa fixa proposta' : 'Fixed rate offered'} valor={fixa} muda={setFixa} sufixo="%" ajuda={n(fixa) < 0 ? minimoZero(lang) : undefined} />
         )}
       </div>
       <Resultado
         onde="credito"
-        rotulo="Prestação mensal estimada"
+        rotulo={pt ? 'Prestação mensal estimada' : 'Estimated monthly payment'}
         principal={eur(r.prestacao)}
-        linhas={[
-          ['Montante financiado', eur(r.financiado)],
-          ['TAN', CALC.pc(r.tan)],
-          ['Imposto do selo do crédito', eur(r.selo)],
-          ['Dinheiro no início (entrada e selo)', eur(r.dinheiroInicio)],
-          ['MTIC (total a pagar ao banco)', eur(r.mtic)],
-        ]}
-        aviso="Simulação indicativa, sem valor contratual. Não inclui comissões do banco, avaliação, seguros de vida e multirriscos, nem o IMT e o selo da compra: esses estão no simulador de IMT."
-        cta="Quero ajuda com o crédito"
+        linhas={
+          pt
+            ? [
+                ['Montante financiado', eur(r.financiado)],
+                ['TAN', f.pc(r.tan)],
+                ['Imposto do selo do crédito', eur(r.selo)],
+                ['Dinheiro no início (entrada e selo)', eur(r.dinheiroInicio)],
+                ['MTIC (total a pagar ao banco)', eur(r.mtic)],
+              ]
+            : [
+                ['Loan amount', eur(r.financiado)],
+                ['Interest rate (TAN)', f.pc(r.tan)],
+                ['Stamp duty on the loan', eur(r.selo)],
+                ['Cash needed upfront (deposit and stamp duty)', eur(r.dinheiroInicio)],
+                ['Total repaid to the bank (MTIC)', eur(r.mtic)],
+              ]
+        }
+        aviso={
+          pt
+            ? 'Simulação indicativa, sem valor contratual. Não inclui comissões do banco, avaliação, seguros de vida e multirriscos, nem o IMT e o selo da compra: esses estão no simulador de IMT.'
+            : 'An estimate only, not a loan offer. It leaves out bank fees, the valuation, life and home insurance, and the IMT and stamp duty on the purchase: those are in the IMT calculator.'
+        }
+        cta={pt ? 'Quero ajuda com o crédito' : 'I want help with the mortgage'}
         mensagem={msg}
       />
     </div>
@@ -129,9 +177,11 @@ export function SimCredito() {
 
 /* ---------------- IMT ---------------- */
 type TipoIMT = 'hpp' | 'sec' | 'terreno' | 'outros' | 'rustico';
-export function SimIMT() {
+export function SimIMT({ lang = 'pt' }: { lang?: Lang }) {
+  const { n, eur } = formatos(lang);
+  const pt = lang === 'pt';
   const [tipo, setTipo] = useState<TipoIMT>('hpp');
-  const [valor, setValor] = useState('200 000');
+  const [valor, setValor] = useState(pt ? '200 000' : '200,000');
   const [compradores, setCompradores] = useState<'1' | '2'>('1');
   const [idade1, setIdade1] = useState('40');
   const [primeira1, setPrimeira1] = useState<'s' | 'n'>('n');
@@ -142,45 +192,63 @@ export function SimIMT() {
   const naoResidente = habitacao && residencia === 'fora';
   const r = useMemo(
     () => CALC.simularIMT({ tipo, valor: n(valor), compradores: +compradores, idade1: n(idade1), primeira1: primeira1 === 's', idade2: n(idade2), primeira2: primeira2 === 's', naoResidente }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [tipo, valor, compradores, idade1, primeira1, idade2, primeira2, naoResidente],
   );
-  const notas: Record<string, string> = {
-    'jovem-total': 'Com o IMT Jovem, até 35 anos e primeira habitação própria.',
-    'jovem-quota': 'IMT Jovem aplicado à quota de quem tem direito.',
-    'acima-do-teto': 'O valor passa o teto do IMT Jovem: paga a tabela normal.',
-    'sem-beneficio': 'Sem IMT Jovem: só até 35 anos e na primeira habitação própria.',
-    'nao-residente': 'Residência fiscal fora de Portugal: taxa única de 7,5 %, sem IMT Jovem. Há exceções, por exemplo para arrendar: fale comigo.',
-    normal: '',
-  };
-  const msg = `Olá André, simulei o IMT no seu site: imóvel ${eur(n(valor))}, total de impostos ${eur(r.total)}. Pode ajudar-me com a compra?`;
+  const notas: Record<string, string> = pt
+    ? {
+        'jovem-total': 'Com o IMT Jovem, até 35 anos e primeira habitação própria.',
+        'jovem-quota': 'IMT Jovem aplicado à quota de quem tem direito.',
+        'acima-do-teto': 'O valor passa o teto do IMT Jovem: paga a tabela normal.',
+        'sem-beneficio': 'Sem IMT Jovem: só até 35 anos e na primeira habitação própria.',
+        'nao-residente': 'Residência fiscal fora de Portugal: taxa única de 7,5 %, sem IMT Jovem. Há exceções, por exemplo para arrendar: fale comigo.',
+        normal: '',
+      }
+    : {
+        'jovem-total': 'With IMT Jovem: buyers up to 35 years old, first main home.',
+        'jovem-quota': 'IMT Jovem applied to the share of the buyer who qualifies.',
+        'acima-do-teto': 'The price is above the IMT Jovem ceiling: the normal table applies.',
+        'sem-beneficio': 'No IMT Jovem: it is only for buyers up to 35 years old, on a first main home.',
+        'nao-residente': 'Tax residence outside Portugal: a flat 7.5% rate, without IMT Jovem. There are exceptions, for example to rent the home out: talk to me.',
+        normal: '',
+      };
+  const simNao: [string, string][] = pt ? [['s', 'Sim'], ['n', 'Não']] : [['s', 'Yes'], ['n', 'No']];
+  const msg = pt
+    ? `Olá André, simulei o IMT no seu site: imóvel ${eur(n(valor))}, total de impostos ${eur(r.total)}. Pode ajudar-me com a compra?`
+    : `Hello André, I used the IMT calculator on your website: price ${eur(n(valor))}, total taxes ${eur(r.total)}. Can you help me with the purchase?`;
   return (
     <div className="sim">
       <div className="sim-form">
         <label className="campo sim-campo">
-          <span>Tipo de imóvel</span>
+          <span>{pt ? 'Tipo de imóvel' : 'Type of property'}</span>
           <select value={tipo} onChange={(e) => setTipo(e.target.value as TipoIMT)}>
-            <option value="hpp">Habitação própria e permanente</option>
-            <option value="sec">Habitação secundária ou para arrendar</option>
-            <option value="terreno">Terreno para construção</option>
-            <option value="rustico">Prédio rústico</option>
-            <option value="outros">Outros prédios urbanos</option>
+            <option value="hpp">{pt ? 'Habitação própria e permanente' : 'Main home (permanent residence)'}</option>
+            <option value="sec">{pt ? 'Habitação secundária ou para arrendar' : 'Second home or to rent out'}</option>
+            <option value="terreno">{pt ? 'Terreno para construção' : 'Building land'}</option>
+            <option value="rustico">{pt ? 'Prédio rústico' : 'Rural land'}</option>
+            <option value="outros">{pt ? 'Outros prédios urbanos' : 'Other urban property'}</option>
           </select>
         </label>
-        <Campo rotulo="Valor da compra" valor={valor} muda={setValor} sufixo="€" />
+        <Campo rotulo={pt ? 'Valor da compra' : 'Purchase price'} valor={valor} muda={setValor} sufixo="€" />
         {habitacao && (
-          <Segmentos rotulo="Residência fiscal" opcoes={[['pt', 'Em Portugal'], ['fora', 'Fora de Portugal']]} valor={residencia} muda={setResidencia} />
+          <Segmentos
+            rotulo={pt ? 'Residência fiscal' : 'Tax residence'}
+            opcoes={[['pt', pt ? 'Em Portugal' : 'In Portugal'], ['fora', pt ? 'Fora de Portugal' : 'Outside Portugal']]}
+            valor={residencia}
+            muda={setResidencia}
+          />
         )}
         {tipo === 'hpp' && !naoResidente && (
           <>
-            <Segmentos rotulo="Compradores" opcoes={[['1', 'Um'], ['2', 'Dois']]} valor={compradores} muda={setCompradores} />
+            <Segmentos rotulo={pt ? 'Compradores' : 'Buyers'} opcoes={[['1', pt ? 'Um' : 'One'], ['2', pt ? 'Dois' : 'Two']]} valor={compradores} muda={setCompradores} />
             <div className="sim-form__par">
-              <Campo rotulo={compradores === '2' ? 'Idade do 1.º' : 'Idade'} valor={idade1} muda={setIdade1} sufixo="anos" />
-              <Segmentos rotulo="Primeira casa?" opcoes={[['s', 'Sim'], ['n', 'Não']]} valor={primeira1} muda={setPrimeira1} />
+              <Campo rotulo={compradores === '2' ? (pt ? 'Idade do 1.º' : 'Age of buyer 1') : pt ? 'Idade' : 'Age'} valor={idade1} muda={setIdade1} sufixo={sufixoAnos(lang)} />
+              <Segmentos rotulo={pt ? 'Primeira casa?' : 'First home?'} opcoes={simNao as [('s' | 'n'), string][]} valor={primeira1} muda={setPrimeira1} />
             </div>
             {compradores === '2' && (
               <div className="sim-form__par">
-                <Campo rotulo="Idade do 2.º" valor={idade2} muda={setIdade2} sufixo="anos" />
-                <Segmentos rotulo="Primeira casa?" opcoes={[['s', 'Sim'], ['n', 'Não']]} valor={primeira2} muda={setPrimeira2} />
+                <Campo rotulo={pt ? 'Idade do 2.º' : 'Age of buyer 2'} valor={idade2} muda={setIdade2} sufixo={sufixoAnos(lang)} />
+                <Segmentos rotulo={pt ? 'Primeira casa?' : 'First home?'} opcoes={simNao as [('s' | 'n'), string][]} valor={primeira2} muda={setPrimeira2} />
               </div>
             )}
           </>
@@ -188,16 +256,20 @@ export function SimIMT() {
       </div>
       <Resultado
         onde="imt"
-        rotulo="Impostos na compra"
+        rotulo={pt ? 'Impostos na compra' : 'Taxes on the purchase'}
         principal={eur(r.total)}
         linhas={[
           ['IMT', eur(r.imt)],
-          ['Imposto do selo (0,8 %)', eur(r.selo)],
-          ['Poupança com o IMT Jovem', eur(r.poupanca), !(r.poupanca > 0.5)],
-          ['Nota', notas[r.estado] || '', !notas[r.estado]],
+          [pt ? 'Imposto do selo (0,8 %)' : 'Stamp duty (0.8%)', eur(r.selo)],
+          [pt ? 'Poupança com o IMT Jovem' : 'Saving with IMT Jovem', eur(r.poupanca), !(r.poupanca > 0.5)],
+          [pt ? 'Nota' : 'Note', notas[r.estado] || '', !notas[r.estado]],
         ]}
-        aviso={`Escalões de ${CALC.IMT_ANO} do IMT do Continente. Simulação indicativa, sem valor oficial.`}
-        cta="Quero ajuda com a compra"
+        aviso={
+          pt
+            ? `Escalões de ${CALC.IMT_ANO} do IMT do Continente. Simulação indicativa, sem valor oficial.`
+            : `${CALC.IMT_ANO} IMT brackets for mainland Portugal. An estimate only, with no official value.`
+        }
+        cta={pt ? 'Quero ajuda com a compra' : 'I want help with the purchase'}
         mensagem={msg}
       />
     </div>
@@ -205,58 +277,91 @@ export function SimIMT() {
 }
 
 /* ---------------- mais-valias ---------------- */
-export function SimMaisValias() {
-  const [compra, setCompra] = useState('120 000');
-  const [venda, setVenda] = useState('200 000');
-  const [coef, setCoef] = useState('1,00');
-  const [despesas, setDespesas] = useState('5 000');
+export function SimMaisValias({ lang = 'pt' }: { lang?: Lang }) {
+  const { n, eur } = formatos(lang);
+  const pt = lang === 'pt';
+  const [compra, setCompra] = useState(pt ? '120 000' : '120,000');
+  const [venda, setVenda] = useState(pt ? '200 000' : '200,000');
+  const [coef, setCoef] = useState(pt ? '1,00' : '1.00');
+  const [despesas, setDespesas] = useState(pt ? '5 000' : '5,000');
   const [reinveste, setReinveste] = useState<'s' | 'n'>('n');
   const [amortizacao, setAmortizacao] = useState('0');
   const [reinvestimento, setReinvestimento] = useState('0');
   const [taxa, setTaxa] = useState('32');
   const r = useMemo(
-    () => CALC.simularMaisValias({ compra: n(compra), venda: n(venda), coef: n(coef) || 1, despesas: n(despesas), reinveste: reinveste === 's', amortizacao: n(amortizacao), reinvestimento: n(reinvestimento), taxaIRS: n(taxa) }),
+    () => CALC.simularMaisValias({ compra: n(compra), venda: n(venda), coef: n(coef) || 1, despesas: n(despesas), reinveste: reinveste === 's', amortizacao: n(amortizacao), reinvestimento: n(reinvestimento), taxaIRS: Number(taxa) }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [compra, venda, coef, despesas, reinveste, amortizacao, reinvestimento, taxa],
   );
-  const msg = `Olá André, simulei as mais-valias no seu site: compra ${eur(n(compra))}, venda ${eur(n(venda))}. Imposto estimado ${eur(r.imposto)}. Podemos falar sobre a venda?`;
+  const msg = pt
+    ? `Olá André, simulei as mais-valias no seu site: compra ${eur(n(compra))}, venda ${eur(n(venda))}. Imposto estimado ${eur(r.imposto)}. Podemos falar sobre a venda?`
+    : `Hello André, I used the capital gains calculator on your website: bought for ${eur(n(compra))}, selling for ${eur(n(venda))}. Estimated tax ${eur(r.imposto)}. Can we talk about the sale?`;
   return (
     <div className="sim">
       <div className="sim-form">
         <div className="sim-form__par">
-          <Campo rotulo="Valor de compra" valor={compra} muda={setCompra} sufixo="€" />
-          <Campo rotulo="Valor de venda" valor={venda} muda={setVenda} sufixo="€" />
+          <Campo rotulo={pt ? 'Valor de compra' : 'Purchase price'} valor={compra} muda={setCompra} sufixo="€" />
+          <Campo rotulo={pt ? 'Valor de venda' : 'Sale price'} valor={venda} muda={setVenda} sufixo="€" />
         </div>
         <div className="sim-form__par">
-          <Campo rotulo="Coeficiente do ano da compra" valor={coef} muda={setCoef} ajuda="Portaria anual das Finanças. Na dúvida, 1,00." />
-          <Campo rotulo="Obras e despesas" valor={despesas} muda={setDespesas} sufixo="€" ajuda="Dos últimos 12 anos, com fatura." />
+          <Campo
+            rotulo={pt ? 'Coeficiente do ano da compra' : 'Inflation coefficient for the purchase year'}
+            valor={coef}
+            muda={setCoef}
+            ajuda={pt ? 'Portaria anual das Finanças. Na dúvida, 1,00.' : 'Set each year by the Portuguese Tax Authority. If unsure, 1.00.'}
+          />
+          <Campo
+            rotulo={pt ? 'Obras e despesas' : 'Works and expenses'}
+            valor={despesas}
+            muda={setDespesas}
+            sufixo="€"
+            ajuda={pt ? 'Dos últimos 12 anos, com fatura.' : 'From the last 12 years, with invoices.'}
+          />
         </div>
-        <Segmentos rotulo="Vai reinvestir noutra casa própria?" opcoes={[['s', 'Sim'], ['n', 'Não']]} valor={reinveste} muda={setReinveste} />
+        <Segmentos
+          rotulo={pt ? 'Vai reinvestir noutra casa própria?' : 'Will you reinvest in another main home?'}
+          opcoes={pt ? [['s', 'Sim'], ['n', 'Não']] : [['s', 'Yes'], ['n', 'No']]}
+          valor={reinveste}
+          muda={setReinveste}
+        />
         {reinveste === 's' && (
           <div className="sim-form__par">
-            <Campo rotulo="Crédito a amortizar na venda" valor={amortizacao} muda={setAmortizacao} sufixo="€" />
-            <Campo rotulo="Valor a reinvestir" valor={reinvestimento} muda={setReinvestimento} sufixo="€" />
+            <Campo rotulo={pt ? 'Crédito a amortizar na venda' : 'Mortgage paid off at the sale'} valor={amortizacao} muda={setAmortizacao} sufixo="€" />
+            <Campo rotulo={pt ? 'Valor a reinvestir' : 'Amount to reinvest'} valor={reinvestimento} muda={setReinvestimento} sufixo="€" />
           </div>
         )}
         <label className="campo sim-campo">
-          <span>A sua taxa marginal de IRS</span>
+          <span>{pt ? 'A sua taxa marginal de IRS' : 'Your top income tax (IRS) rate'}</span>
           <select value={taxa} onChange={(e) => setTaxa(e.target.value)}>
             {(CALC.ESCALOES_IRS as number[]).map((t) => (
-              <option key={t} value={String(t)}>{String(t).replace('.', ',')} %</option>
+              <option key={t} value={String(t)}>{pt ? `${String(t).replace('.', ',')} %` : `${t}%`}</option>
             ))}
           </select>
         </label>
       </div>
       <Resultado
         onde="mais-valias"
-        rotulo={r.semMaisValia ? 'Sem mais-valia a pagar' : 'Imposto estimado'}
+        rotulo={r.semMaisValia ? (pt ? 'Sem mais-valia a pagar' : 'No capital gains tax to pay') : pt ? 'Imposto estimado' : 'Estimated tax'}
         principal={eur(r.imposto)}
-        linhas={[
-          ['Mais-valia bruta', eur(r.bruta)],
-          ['Isento por reinvestimento', eur(r.isentoValor), !(r.isentoValor > 0.5)],
-          ['Valor tributável (50 %)', eur(r.tributavel)],
-        ]}
-        aviso="Estimativa, não é aconselhamento fiscal. Confirme o coeficiente do ano da compra e fale com o seu contabilista."
-        cta="Falar comigo sobre a venda"
+        linhas={
+          pt
+            ? [
+                ['Mais-valia bruta', eur(r.bruta)],
+                ['Isento por reinvestimento', eur(r.isentoValor), !(r.isentoValor > 0.5)],
+                ['Valor tributável (50 %)', eur(r.tributavel)],
+              ]
+            : [
+                ['Gross capital gain', eur(r.bruta)],
+                ['Exempt through reinvestment', eur(r.isentoValor), !(r.isentoValor > 0.5)],
+                ['Taxable amount (50%)', eur(r.tributavel)],
+              ]
+        }
+        aviso={
+          pt
+            ? 'Estimativa, não é aconselhamento fiscal. Confirme o coeficiente do ano da compra e fale com o seu contabilista.'
+            : 'An estimate, not tax advice. It assumes Portuguese tax residence. Confirm the coefficient for your purchase year and talk to your accountant.'
+        }
+        cta={pt ? 'Falar comigo sobre a venda' : 'Talk to me about the sale'}
         mensagem={msg}
       />
     </div>

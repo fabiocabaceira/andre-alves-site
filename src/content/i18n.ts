@@ -1,6 +1,10 @@
 /** Textos do site em PT e EN. Regra da casa: frases curtas, nenhum traço a fazer de pontuação. */
 export type Lang = 'pt' | 'en';
 
+/** Os três simuladores: o slug português e o inglês de cada um. */
+export type SlugSimulador = 'credito-habitacao' | 'imt' | 'mais-valias';
+export const SLUG_EN: Record<SlugSimulador, string> = { 'credito-habitacao': 'mortgage', imt: 'imt', 'mais-valias': 'capital-gains' };
+
 export const rotas = {
   pt: {
     home: '/',
@@ -9,6 +13,7 @@ export const rotas = {
     vender: '/vender/',
     sobre: '/sobre/',
     simuladores: '/simuladores/',
+    simulador: (s: SlugSimulador) => `/simuladores/${s}/`,
     privacidade: '/privacidade/',
     zona: (s: string) => `/zonas/${s}/`,
   },
@@ -18,7 +23,8 @@ export const rotas = {
     imovel: (s: string) => `/en/properties/${s}/`,
     vender: '/en/sell/',
     sobre: '/en/about/',
-    simuladores: '/simuladores/',
+    simuladores: '/en/calculators/',
+    simulador: (s: SlugSimulador) => `/en/calculators/${SLUG_EN[s]}/`,
     privacidade: '/en/privacy/',
     zona: (s: string) => `/zonas/${s}/`,
   },

@@ -138,7 +138,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
                     <span>{lang === 'pt' ? '/mês' : '/month'}</span>
                   </p>
                   <p className="pequeno">{t.prestacaoNota}</p>
-                  <a className="link" href={`/simuladores/credito-habitacao/?valor=${i.preco}`}>{t.simular}</a>
+                  <a className="link" href={`${r.simulador('credito-habitacao')}?valor=${i.preco}`}>{t.simular}</a>
                 </div>
               )}
             </aside>
