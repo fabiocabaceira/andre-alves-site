@@ -3,6 +3,7 @@ import { IconeInstagram, IconeTikTok, IconeWhatsApp } from './icones';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { agencia, pessoa } from '@/content/site';
 import { waHref } from '@/lib/origem';
+import { InterruptorMovimento } from './interruptor-movimento';
 
 /**
  * Rodapé v3 (29/11/2026, «mais pequeno e só com o que importa»): quem é, contactos escritos, redes, e uma linha legal
@@ -38,6 +39,7 @@ export function Rodape({ lang }: { lang: Lang }) {
             {agencia.nome} · {agencia.empresa} · {t.rodape.ami} {agencia.ami} · © {ano}
           </span>
           <a href={r.privacidade}>{t.rodape.privacidade}</a>
+          <InterruptorMovimento lang={lang} />
           {/* TODO(André): ligar à página da entidade no livro de reclamações, quando houver o endereço dela. */}
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">{t.rodape.livro}</a>
           <a href={`https://imogrow.pt/?utm_source=andrealves&utm_medium=assinatura&utm_campaign=site-feito-pela-imogrow`} target="_blank" rel="noopener">
