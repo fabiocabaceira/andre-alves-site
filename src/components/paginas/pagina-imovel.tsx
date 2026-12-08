@@ -2,7 +2,7 @@ import { Moldura } from '@/components/moldura';
 import { FaixaCta } from './faixa-cta';
 import { CartaoMontra, FotoImovel, euros } from '@/components/imoveis/cartao-montra';
 import { IconeTelefone, IconeWhatsApp } from '@/components/icones';
-import { JsonLd, jsonLdMigalhas } from '@/lib/seo';
+import { JsonLd, jsonLdImovel, jsonLdMigalhas, nomeCurtoImovel } from '@/lib/seo';
 import { CALC } from '@/lib/calculadoras-nucleo';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { imoveis, type Imovel } from '@/content/imoveis';
@@ -48,22 +48,23 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
   const lado = i.fotos.slice(1, 5);
   return (
     <Moldura lang={lang} atual={r.imoveis} alternativa={lang === 'pt' ? rotas.en.imovel(i.slug) : rotas.pt.imovel(i.slug)} visita={vendido ? undefined : { texto: d.wa.visita(titulo, i.ref) }}>
-      <JsonLd dados={jsonLdMigalhas([{ nome: d.nav.inicio, caminho: r.home }, { nome: d.nav.imoveis, caminho: r.imoveis }, { nome: titulo, caminho: r.imovel(i.slug) }])} />
+      <JsonLd dados={jsonLdMigalhas([{ nome: d.nav.inicio, caminho: r.home }, { nome: d.nav.imoveis, caminho: r.imoveis }, { nome: nomeCurtoImovel(i, lang), caminho: r.imovel(i.slug) }])} />
+      <JsonLd dados={jsonLdImovel(i, lang, r.imovel(i.slug))} />
       <article className="ficha">
         <div className="contentor">
-          <nav className="ficha__migalhas" aria-label="Migalhas">
-            <a href={r.home}>{d.nav.inicio}</a> / <a href={r.imoveis}>{d.nav.imoveis}</a> / <span aria-current="page">{i.ref}</span>
+          <nav className="ficha__migalhas" aria-label={lang === 'pt' ? 'Migalhas' : 'Breadcrumb'}>
+            <a href={r.home}>{d.nav.inicio}</a> / <a href={r.imoveis}>{d.nav.imoveis}</a> / <span aria-current="page">{nomeCurtoImovel(i, lang)}</span>
           </nav>
 
           <div className="galeria" aria-label={lang === 'pt' ? `Fotografias, ${i.fotos.length}` : `Photos, ${i.fotos.length}`}>
             <div className="galeria__principal">
-              <FotoImovel imovel={i} sizes="(min-width: 1000px) 62vw, 100vw" prioridade />
+              <FotoImovel imovel={i} sizes="(min-width: 1000px) 62vw, 100vw" prioridade lang={lang} />
               {vendido && <span className="carimbo carimbo--grande">{d.imoveis.vendido}</span>}
             </div>
             {lado.length > 0 && (
               <div className="galeria__lado">
                 {lado.map((n) => (
-                  <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 18vw, 80vw" />
+                  <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 18vw, 80vw" lang={lang} />
                 ))}
               </div>
             )}
@@ -106,7 +107,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
               {i.fotos.length > 5 && (
                 <div className="galeria-toda">
                   {i.fotos.slice(5).map((n) => (
-                    <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 30vw, 100vw" />
+                    <FotoImovel key={n} imovel={i} n={n} sizes="(min-width: 1000px) 30vw, 100vw" lang={lang} />
                   ))}
                 </div>
               )}

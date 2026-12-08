@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL, NOINDEX, pessoa, agencia, zonas, fotos } from '@/content/site';
+import { fotoImovel, type Imovel } from '@/content/imoveis';
 
 /** Versão dos cartões de partilha: o WhatsApp guarda o cartão pelo nome do ficheiro. Mudou o cartão, sobe a versão. */
 export const OG_VERSAO = 'v1';
@@ -86,4 +87,57 @@ export function jsonLdMigalhas(itens: { nome: string; caminho: string }[]) {
 
 export function JsonLd({ dados }: { dados: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados).replace(/</g, '\\u003c') }} />;
+}
+
+const MARCA = ' · André Alves RE/MAX';
+
+/** Título da ficha: o do anúncio, cortado por palavra, e o concelho só se o título (já cortado) não o disser. Até 70 caracteres. */
+export function tituloImovel(i: Imovel, lang: 'pt' | 'en') {
+  const inteiro = i.titulo[lang];
+  if (inteiro.length + MARCA.length <= 70 && inteiro.includes(i.concelho)) return `${inteiro}${MARCA}`;
+  const max = 70 - MARCA.length - i.concelho.length - 2;
+  let titulo = '';
+  for (const p of inteiro.split(' ')) {
+    if ((titulo ? titulo.length + 1 : 0) + p.length > max) break;
+    titulo = titulo ? `${titulo} ${p}` : p;
+  }
+  titulo = titulo.replace(/[\s,;:.]+(com|e|de|do|da|em|para|with|and|of|in|for)?$/i, '').replace(/[\s,;:.]+$/, '');
+  return `${titulo}${titulo.includes(i.concelho) ? '' : `, ${i.concelho}`}${MARCA}`;
+}
+
+/** Nome curto do imóvel para as migalhas: «Moradia T3 · Alcobaça». */
+export const nomeCurtoImovel = (i: Imovel, lang: 'pt' | 'en') => `${i.tipoNome[lang]}${i.tipologia ? ` ${i.tipologia}` : ''} · ${i.concelho}`;
+
+/** RealEstateListing com a oferta (preço em euros, ou vendido), quartos, casas de banho e área. Só o que está na ficha. */
+export function jsonLdImovel(i: Imovel, lang: 'pt' | 'en', caminho: string) {
+  const url = SITE_URL + caminho;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateListing',
+    '@id': `${url}#anuncio`,
+    url,
+    name: i.titulo[lang],
+    inLanguage: lang === 'pt' ? 'pt-PT' : 'en',
+    image: i.fotos.slice(0, 5).map((n) => SITE_URL + fotoImovel(i, n, 1280)),
+    ...(i.publicado ? { datePosted: i.publicado } : {}),
+    offers: {
+      '@type': 'Offer',
+      ...(i.preco ? { price: i.preco, priceCurrency: 'EUR' } : {}),
+      availability: i.estado === 'vendido' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+      seller: { '@id': `${SITE_URL}/#agente` },
+    },
+    about: {
+      '@type': i.tipo === 'apartamento' ? 'Apartment' : i.tipo === 'moradia' ? 'SingleFamilyResidence' : 'Place',
+      name: i.titulo[lang],
+      address: { '@type': 'PostalAddress', addressLocality: i.local, addressRegion: i.concelho, addressCountry: 'PT' },
+      geo: { '@type': 'GeoCoordinates', latitude: i.lat, longitude: i.lon },
+      ...(i.tipo === 'apartamento' || i.tipo === 'moradia'
+        ? {
+            ...(i.quartos ? { numberOfBedrooms: i.quartos } : {}),
+            ...(i.wc ? { numberOfBathroomsTotal: i.wc } : {}),
+            ...(i.area ? { floorSize: { '@type': 'QuantitativeValue', value: i.area, unitCode: 'MTK' } } : {}),
+          }
+        : {}),
+    },
+  };
 }
