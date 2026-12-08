@@ -1061,3 +1061,10 @@ html body .nav__lingua { display: inline-flex; align-items: center; justify-cont
   .prova .premio__nomes span { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); }
 }
 @media (max-width: 899px) { .prova .premio, .prova .premio--golden, .prova .premio--proximo { width: 178px; } }
+
+/* 08/12 (porta funcional, 2.ª volta): o resto dos alvos de toque nos 44 px. O título do cartão cresce no padding (é inline, o desenho não mexe). */
+html body .sim-seg__grupo button, html body .form-av .chip span { min-height: 44px; }
+html body .casa__link { padding-block: 7px; }
+html body :is(.topo__migalhas, .ficha__migalhas, .carteira__migalhas) a { padding: 14px 8px; margin: -14px -8px; }
+html body a.link { padding-block: 13px; }
+html body .lista-zonas a { display: inline-block; padding: 11px 3px; margin: -11px -3px; }
