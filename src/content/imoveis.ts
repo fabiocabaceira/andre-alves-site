@@ -45,6 +45,12 @@ export type Imovel = {
   publicado: string | null;
 };
 
+/** Os lugares da carteira, para devolver a maiúscula que a tradução automática do remax.pt lhes tira («the centre of alcobaça»). */
+const LUGARES = [...new Set(dados.imoveis.flatMap((b) => [b.local, b.concelho]).flatMap((l) => l.split(/, | e /)).filter((l) => l.length > 3))];
+const comLugares = (t: string) =>
+  LUGARES.reduce((acc, l) => acc.replace(new RegExp(`(?<![\\p{L}])${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'giu'), l), t);
+const tituloEn = (b: Bruto) => (b.tituloEn ? comLugares(b.tituloEn) : `${b.tipoEn}${b.tipologia ? ` ${b.tipologia}` : ''} in ${b.local}`);
+
 const tipoDe = (t: string): Tipo => (t === 'Moradia' ? 'moradia' : t === 'Apartamento' ? 'apartamento' : t === 'Terreno' ? 'terreno' : 'outro');
 
 const adaptar = (b: Bruto): Imovel => ({
@@ -57,7 +63,7 @@ const adaptar = (b: Bruto): Imovel => ({
   zona: b.zona,
   local: b.local === b.concelho || b.local.startsWith(b.concelho) ? b.concelho : `${b.local}, ${b.concelho}`,
   concelho: b.concelho,
-  titulo: { pt: b.titulo, en: b.tituloEn || b.titulo },
+  titulo: { pt: b.titulo, en: tituloEn(b) },
   preco: b.preco || null,
   quartos: b.quartos ?? undefined,
   wc: b.wc ?? undefined,
