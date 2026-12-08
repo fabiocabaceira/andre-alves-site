@@ -420,3 +420,13 @@ html { scroll-padding-bottom: calc(96px + var(--sa-b)); }
    botão do hero; o rótulo do nome no passo 3 do formulário). A margem de scroll no topo é a altura da barra. */
 html { scroll-padding-top: calc(var(--nav-total, 80px) + 8px); }
 html body .premios { scroll-margin-top: 0; }
+
+/* 08/12 (loop, tick 18): interruptor «Reduzir movimento» na linha legal do rodapé, com o aspeto dos links de lá. Ligado
+   mostra-se em negrito. */
+.rodape__base .interruptor-movimento {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+  color: var(--branco-2, rgba(255, 255, 255, 0.72)); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+.rodape__base .interruptor-movimento:hover { color: #fff; }
+.rodape__base .interruptor-movimento[aria-pressed="true"] { color: #fff; font-weight: 600; }
+html.sem-movimento::view-transition-group(*) { animation: none; }
