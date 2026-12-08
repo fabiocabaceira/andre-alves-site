@@ -50,7 +50,8 @@ export const fotos = {
   // andre-estudio ainda traz a frase da arte no topo: não usar até chegar o original da sessão
   // v6 (30/11): o topo do Sobre deixou o recorte das letras RE/MAX. Foto real dele com o troféu na gala Golden & Silver
   // Club RE/MAX 2026, Casino Estoril (IG Ddn6diYiHCV, 23/09/2026), inteira, a fundir-se no azul da secção.
-  sobre: { foto: 'golden-club-2026', alt: 'André Alves com o troféu Golden Club na gala Golden & Silver Club RE/MAX 2026, no Estoril' },
+  sobre: { foto: 'sobre-recorte', alt: 'André Alves, consultor RE/MAX, de braços cruzados e a sorrir, de fato claro' },
+  chaves: { foto: 'sobre-chaves', alt: 'André Alves a estender as chaves de uma casa' },
   montra: { foto: 'andre-montra', alt: 'André Alves à montra da agência' },
   trofeu: { foto: 'andre-trofeu', alt: 'André Alves com um troféu da RE/MAX Portugal' },
   goldenClub: { foto: 'golden-club-2026', alt: 'André Alves na gala Golden Club RE/MAX 2026' },

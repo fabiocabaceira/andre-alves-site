@@ -1,0 +1,4 @@
+
+/* 08/12 (Fábio: «as letras da homepage não estão certas»): em tamanho de cartaz o navegador escolhia a ótica 96 da Bodoni
+   e os traços finos desapareciam. Ótica fixa a 24: as letras ficam inteiras e mantêm o contraste. */
+.capa__nome, .palavra { font-variation-settings: "opsz" 24; }

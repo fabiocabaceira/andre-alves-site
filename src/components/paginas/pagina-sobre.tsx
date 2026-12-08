@@ -45,7 +45,10 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
         </div>
         <figure className="sobre-topo__foto">
           <Foto nome={fotos.sobre.foto} alt={fotos.sobre.alt} sizes="(min-width: 900px) min(680px, 50vw), 100vw" prioridade />
-          <figcaption>{lang === 'pt' ? 'Gala Golden & Silver Club RE/MAX 2026, Estoril' : 'RE/MAX Golden & Silver Club 2026 gala, Estoril'}</figcaption>
+          <figcaption className="sobre-topo__selo">
+            <b>3</b>
+            <span>{lang === 'pt' ? 'anos seguidos no Golden Club RE/MAX' : 'years in a row in the RE/MAX Golden Club'}</span>
+          </figcaption>
         </figure>
       </header>
 
@@ -71,7 +74,8 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
               </ul>
             </div>
             <figure className="provas__foto">
-              <Foto nome={fotos.trofeu.foto} alt={fotos.trofeu.alt} sizes="(min-width: 900px) 300px, 92vw" />
+              <Foto nome={fotos.goldenClub.foto} alt={fotos.goldenClub.alt} sizes="(min-width: 900px) 300px, 92vw" />
+              <figcaption>{lang === 'pt' ? 'Gala Golden & Silver Club RE/MAX 2026, Estoril' : 'RE/MAX Golden & Silver Club 2026 gala, Estoril'}</figcaption>
             </figure>
           </div>
         </div>
@@ -95,7 +99,7 @@ export function PaginaSobre({ lang }: { lang: Lang }) {
           </figure>
         </div>
       </section>
-      <FaixaCta lang={lang} onde="sobre" />
+      <FaixaCta lang={lang} onde="sobre" foto={fotos.chaves} />
     </Moldura>
   );
 }
