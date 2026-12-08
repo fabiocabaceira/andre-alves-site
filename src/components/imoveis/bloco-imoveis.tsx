@@ -46,7 +46,7 @@ export function BlocoImoveis({ lang }: { lang: Lang }) {
             {leque.map(({ i, foto, projeto }, n) => (
               <li key={i.slug} className="leque__cartao" style={{ '--pos': [0, -1, 1][n], '--abs': n ? 1 : 0, zIndex: 3 - n } as React.CSSProperties}>
                 <a href={r.imoveis} data-cta={`home-leque-${n + 1}`}>
-                  <FotoImovel imovel={i} n={foto} sizes="(min-width: 900px) 260px, 40vw" />
+                  <FotoImovel imovel={i} n={foto} sizes="(min-width: 900px) 260px, 40vw" lang={lang} />
                   <span className="leque__zona">{nomeZona(i.zona)}</span>
                   {projeto && <span className="leque__projeto">{lang === 'pt' ? 'Imagem do projeto' : 'Project render'}</span>}
                 </a>

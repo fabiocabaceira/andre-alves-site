@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { FotoImovel, euros } from './cartao-montra';
+import { FotoImovel, altImovel, contagem, euros } from './cartao-montra';
 import { fotoImovel, type Imovel } from '@/content/imoveis';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { tp } from '@/content/paginas';
 import { zonas } from '@/content/site';
-import { IconeArea, IconeBanho, IconeLocal, IconeQuarto, IconeSeta } from '@/components/icones';
+import { IconeArea, IconeBanho, IconeLocal, IconeQuarto, IconeSeta, IconeFotos } from '@/components/icones';
 
 /**
  * Carteira v6 (30/11/2026), no molde da página de imóveis do Tomás Marques: entra-se e vêem-se logo as casas.
@@ -35,9 +35,9 @@ export function Carteira({ imoveis, lang }: { imoveis: Imovel[]; lang: Lang }) {
   };
   const disponiveis = imoveis.filter((i) => i.estado === 'disponivel');
   const contar = (f: Filtro) =>
-    f === 'todos' ? imoveis.length : f === 'vendidos' ? imoveis.length - disponiveis.length : disponiveis.filter((i) => i.tipo === f).length;
+    f === 'todos' ? disponiveis.length : f === 'vendidos' ? imoveis.length - disponiveis.length : disponiveis.filter((i) => i.tipo === f).length;
   const passa = (i: Imovel) =>
-    filtro === 'todos' ? true : filtro === 'vendidos' ? i.estado === 'vendido' : i.estado === 'disponivel' && i.tipo === filtro;
+    filtro === 'todos' ? i.estado === 'disponivel' : filtro === 'vendidos' ? i.estado === 'vendido' : i.estado === 'disponivel' && i.tipo === filtro;
   const lista = imoveis.filter((i) => passa(i) && (!zona || i.zona === zona));
   const opcoes: [Filtro, string][] = (
     [
@@ -107,14 +107,14 @@ function CartaoCasa({ imovel: i, lang, prioridade }: { imovel: Imovel; lang: Lan
       <div className="casa__foto">
         <div className="casa__clip">
           <div className="casa__fita" style={{ transform: `translateX(-${idx * 100}%)` }}>
-            <FotoImovel imovel={i} sizes={SIZES} prioridade={prioridade} />
+            <FotoImovel imovel={i} sizes={SIZES} prioridade={prioridade} lang={lang} />
             {i.fotos.slice(1, total).map((f) => (
               <img
                 key={f}
                 src={fotoImovel(i, f, 640)}
                 srcSet={`${fotoImovel(i, f, 640)} 640w, ${fotoImovel(i, f, 1280)} 1280w`}
                 sizes={SIZES}
-                alt=""
+                alt={altImovel(i, lang, f)}
                 loading="lazy"
                 decoding="async"
                 width={1280}
@@ -133,8 +133,8 @@ function CartaoCasa({ imovel: i, lang, prioridade }: { imovel: Imovel; lang: Lan
             <button type="button" className="casa__seta casa__seta--d" aria-label={lang === 'pt' ? 'Fotografia seguinte' : 'Next photo'} onClick={() => setIdx((v) => (v + 1) % total)}>
               <Chevron lado="d" />
             </button>
-            <span className="casa__conta" aria-hidden="true">
-              {idx + 1}/{total}
+            <span className="casa__conta" aria-label={lang === 'pt' ? `${i.fotos.length} fotografias` : `${i.fotos.length} photos`}>
+              <IconeFotos /> {i.fotos.length}
             </span>
           </>
         )}
@@ -152,13 +152,13 @@ function CartaoCasa({ imovel: i, lang, prioridade }: { imovel: Imovel; lang: Lan
           {!!i.quartos && (
             <span title={lang === 'pt' ? 'Quartos' : 'Bedrooms'}>
               <IconeQuarto /> {i.quartos}
-              <span className="so-leitor"> {lang === 'pt' ? 'quartos' : 'bedrooms'}</span>
+              <span className="so-leitor"> {lang === 'pt' ? contagem(i.quartos, 'quarto', 'quartos') : contagem(i.quartos, 'bedroom', 'bedrooms')}</span>
             </span>
           )}
           {!!i.wc && (
             <span title={lang === 'pt' ? 'Casas de banho' : 'Bathrooms'}>
               <IconeBanho /> {i.wc}
-              <span className="so-leitor"> {lang === 'pt' ? 'casas de banho' : 'bathrooms'}</span>
+              <span className="so-leitor"> {lang === 'pt' ? contagem(i.wc, 'casa de banho', 'casas de banho') : contagem(i.wc, 'bathroom', 'bathrooms')}</span>
             </span>
           )}
           {!!area && (

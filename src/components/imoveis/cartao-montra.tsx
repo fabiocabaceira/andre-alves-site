@@ -5,8 +5,19 @@ import { IconeArea, IconeBanho, IconeFotos, IconeLocal, IconeQuarto, IconeSeta }
 export const euros = (v: number, lang: Lang) =>
   new Intl.NumberFormat(lang === 'pt' ? 'pt-PT' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
 
+/** Alt de uma foto de imóvel: título e localidade (sem repetir o que o título já diz) e o número da foto. */
+export function altImovel(i: Imovel, lang: Lang, n: number) {
+  const titulo = i.titulo[lang];
+  const local = i.local.includes(i.concelho) ? i.local : `${i.local}, ${i.concelho}`;
+  const sitio = titulo.includes(i.local) ? (titulo.includes(i.concelho) ? '' : i.concelho) : local;
+  return `${titulo}${sitio ? `, ${sitio}` : ''}, ${lang === 'pt' ? 'fotografia' : 'photo'} ${n + 1}`;
+}
+
+/** «1 quarto», «2 quartos». */
+export const contagem = (v: number, um: string, varios: string) => (v === 1 ? um : varios);
+
 /** Foto de um imóvel (real, do anúncio dele no remax.pt). A capa leva AVIF; as outras só WebP. */
-export function FotoImovel({ imovel: i, n: nPedido, sizes, prioridade, className }: { imovel: Imovel; n?: number; sizes: string; prioridade?: boolean; className?: string }) {
+export function FotoImovel({ imovel: i, n: nPedido, sizes, prioridade, className, lang = 'pt' }: { imovel: Imovel; n?: number; sizes: string; prioridade?: boolean; className?: string; lang?: Lang }) {
   const n = nPedido ?? i.fotos[0]; // sem número, a capa (que pode ter sido escolhida à mão)
   const p = i.proporcoes[n] || 1.5;
   const set = (ext: 'webp' | 'avif') => `${fotoImovel(i, n, 640, ext)} 640w, ${fotoImovel(i, n, 1280, ext)} 1280w`;
@@ -16,7 +27,7 @@ export function FotoImovel({ imovel: i, n: nPedido, sizes, prioridade, className
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img
         src={fotoImovel(i, n, 640)}
-        alt={`${i.titulo.pt}, fotografia ${n + 1}`}
+        alt={altImovel(i, lang, n)}
         width={1280}
         height={Math.round(1280 / p)}
         loading={prioridade ? 'eager' : 'lazy'}
@@ -44,7 +55,7 @@ export function CartaoMontra({ imovel: i, lang, nivel = 'h3' }: { imovel: Imovel
     <li className="cartao" data-estado={i.estado}>
       <a href={rotas[lang].imovel(i.slug)}>
         <span className="cartao__img">
-          <FotoImovel imovel={i} sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" />
+          <FotoImovel imovel={i} sizes="(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw" lang={lang} />
           <span className="cartao__tipo">{tipo}</span>
           {i.fotos.length > 1 && (
             <span className="cartao__nfotos">
@@ -62,13 +73,13 @@ export function CartaoMontra({ imovel: i, lang, nivel = 'h3' }: { imovel: Imovel
             {!!i.quartos && (
               <span title={lang === 'pt' ? 'Quartos' : 'Bedrooms'}>
                 <IconeQuarto /> {i.quartos}
-                <span className="so-leitor"> {lang === 'pt' ? 'quartos' : 'bedrooms'}</span>
+                <span className="so-leitor"> {lang === 'pt' ? contagem(i.quartos, 'quarto', 'quartos') : contagem(i.quartos, 'bedroom', 'bedrooms')}</span>
               </span>
             )}
             {!!i.wc && (
               <span title={lang === 'pt' ? 'Casas de banho' : 'Bathrooms'}>
                 <IconeBanho /> {i.wc}
-                <span className="so-leitor"> {lang === 'pt' ? 'casas de banho' : 'bathrooms'}</span>
+                <span className="so-leitor"> {lang === 'pt' ? contagem(i.wc, 'casa de banho', 'casas de banho') : contagem(i.wc, 'bathroom', 'bathrooms')}</span>
               </span>
             )}
             {!!area && (
