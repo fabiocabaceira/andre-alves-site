@@ -16,8 +16,9 @@ type Props = {
 export function Moldura({ lang, children, abrir, atual, alternativa, visita }: Props) {
   return (
     <>
+      <a className="saltar" href="#conteudo">{lang === 'pt' ? 'Saltar para o conteúdo' : 'Skip to content'}</a>
       <SiteNav lang={lang} abrir={abrir} atual={atual} alternativa={alternativa} />
-      <main id="conteudo">{children}</main>
+      <main id="conteudo" tabIndex={-1}>{children}</main>
       <Rodape lang={lang} />
       <Fixo lang={lang} visita={visita} />
     </>

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IconeWhatsApp, IconeTelefone } from './icones';
 import { dicionarios, rotas, type Lang } from '@/content/i18n';
 import { pessoa } from '@/content/site';
@@ -20,6 +20,8 @@ type Props = {
 export function Fixo({ lang, visita }: Props) {
   const t = dicionarios[lang];
   const [esconder, setEsconder] = useState(true);
+  const [tapa, setTapa] = useState(false);
+  const pilula = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // [data-esconde-fixo-pc]: só no computador (02/12, a pílula tapava o «Gold» no topo da escada dos prémios)
@@ -47,8 +49,48 @@ export function Fixo({ lang, visita }: Props) {
     return () => io.disconnect();
   }, []);
 
+  // 08/12 (QA): a pílula tapava links soltos («A minha história», «Abrir o simulador»). Sai da frente quando tem por baixo
+  // um link ou botão pequeno. Cartões inteiros (altos) não contam, senão nunca se via na lista de imóveis.
+  // A posição vertical vem de offsetTop (ignora o transform de esconder), para não piscar.
+  useEffect(() => {
+    const el = pilula.current;
+    if (!el) return;
+    let raf = 0;
+    const medir = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const topo = el.offsetTop;
+      const fundo = topo + el.offsetHeight;
+      let achou = false;
+      for (const y of [topo - 6, (topo + fundo) / 2, fundo + 2]) {
+        for (const x of [r.left + 6, r.left + r.width / 2, r.right - 6]) {
+          for (const sob of document.elementsFromPoint(x, y)) {
+            if (el.contains(sob)) continue;
+            const alvo = sob.closest('a, button, select, input, textarea, summary');
+            if (alvo && alvo.getBoundingClientRect().height <= 80) achou = true;
+            break;
+          }
+          if (achou) break;
+        }
+        if (achou) break;
+      }
+      setTapa(achou);
+    };
+    const pedir = () => {
+      if (!raf) raf = requestAnimationFrame(medir);
+    };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    pedir();
+    return () => {
+      removeEventListener('scroll', pedir);
+      removeEventListener('resize', pedir);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <aside className="fixo" data-escondido={esconder} aria-label={lang === 'pt' ? 'Contacto' : 'Contact'}>
+    <aside ref={pilula} className="fixo" data-escondido={esconder || tapa} aria-label={lang === 'pt' ? 'Contacto' : 'Contact'}>
       {visita ? (
         <>
           <a className="fixo__wa" href={`tel:${pessoa.telefoneE164}`} data-cta="fixo-ligar" aria-label={`${t.fixo.ligar} ${pessoa.telefone}`}>
