@@ -6,6 +6,7 @@ export const metadata = meta({
   titulo: 'Simulador de mais-valias na venda de casa · André Alves RE/MAX',
   descricao: 'Estime o imposto sobre as mais-valias quando vende a sua casa, com reinvestimento em habitação própria.',
   caminho: '/simuladores/mais-valias/',
+  alternativo: { pt: '/simuladores/mais-valias/', en: '/en/calculators/capital-gains/' },
   og: 'sim-mais-valias',
 });
 

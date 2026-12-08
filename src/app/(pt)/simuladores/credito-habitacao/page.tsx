@@ -6,6 +6,7 @@ export const metadata = meta({
   titulo: 'Simulador de crédito habitação · André Alves RE/MAX',
   descricao: 'Calcule a prestação mensal, o MTIC e o dinheiro que precisa no início para comprar casa.',
   caminho: '/simuladores/credito-habitacao/',
+  alternativo: { pt: '/simuladores/credito-habitacao/', en: '/en/calculators/mortgage/' },
   og: 'sim-credito',
 });
 

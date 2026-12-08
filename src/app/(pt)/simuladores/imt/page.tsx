@@ -6,6 +6,7 @@ export const metadata = meta({
   titulo: 'Simulador de IMT e imposto do selo · André Alves RE/MAX',
   descricao: 'Quanto paga de IMT e imposto do selo na compra de casa, com o IMT Jovem até aos 35 anos.',
   caminho: '/simuladores/imt/',
+  alternativo: { pt: '/simuladores/imt/', en: '/en/calculators/imt/' },
   og: 'sim-imt',
 });
 
