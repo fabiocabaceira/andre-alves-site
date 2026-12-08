@@ -556,3 +556,7 @@
   .topo.topo--foto-pc .topo__texto { padding-bottom: 80px; }
   .topo.topo--foto-pc .topo__foto { display: block; width: 100%; max-width: 380px; justify-self: end; }
 }
+
+/* 08/12 (loop, tick 5): entre 900 e 1100 px os chips e a zona não cabiam numa linha e a página abanava de lado (139 px a 900).
+   Passam a dar a volta; a zona continua encostada à direita. */
+@media (min-width: 760px) { .carteira__pilulas { flex-wrap: wrap; row-gap: 10px; } }
