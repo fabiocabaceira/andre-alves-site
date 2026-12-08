@@ -824,3 +824,17 @@ html.sem-movimento .selo__anel { animation: none; }
   .prova .premio__nomes b { display: inline; }
   .prova .premio__nomes span { display: inline; margin-left: 6px; }
 }
+
+/* 08/12 (passagem no telemóvel, igual à clara): piso de legibilidade e de toque em todo o site. Letra nunca abaixo de 12 px; tudo o que se
+   toca com o dedo tem pelo menos 44 px de altura. Links de texto crescem para dentro do padding, sem mexer no desenho. */
+html body :is(.nav__nome span, .casa__tipo, .paragem__etiqueta, .paragem__n small, .passos-v__n, .form-passos__nome,
+  .carimbo:not(.carimbo--grande), .leque__zona, .leque__projeto, .numero__quando, .numeros--claro small, .sobre-topo__foto figcaption,
+  .rodape__base, .premio__nomes span, .cartao__tipo, .cartao__nfotos, .casa__conta) { font-size: max(0.75rem, 12px); }
+html body .numero__valor small { font-size: max(0.5em, 12px); }
+html body a.link, html body .rodape__base a, html body .rodape__contactos a { padding-block: 12px; }
+html body .rodape__base a, html body .rodape__contactos a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+html body .rodape__redes a { width: 44px; height: 44px; }
+html body .rodape__quem { min-height: 44px; }
+html body .pilula { min-height: 44px; }
+html body .casa__seta { width: 44px; height: 44px; }
+html body .nav__lingua { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
