@@ -14,6 +14,25 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
   const nav = useRef<HTMLElement>(null);
   const marca = useRef<HTMLAnchorElement>(null);
   const [aberto, setAberto] = useState(false);
+  const botaoMenu = useRef<HTMLButtonElement>(null);
+  const botaoFechar = useRef<HTMLButtonElement>(null);
+  const jaAbriu = useRef(false);
+
+  // 08/12 (loop, tick 17): com o menu aberto o foco vai para o fechar e o resto da página fica inerte (o Tab não foge
+  // para trás da cortina); ao fechar, o foco volta ao botão que o abriu.
+  useEffect(() => {
+    const resto = [document.querySelector('.saltar'), nav.current, document.getElementById('conteudo'), document.querySelector('.rodape'), document.querySelector('.fixo')].filter(
+      (e): e is HTMLElement => e instanceof HTMLElement,
+    );
+    if (aberto) {
+      jaAbriu.current = true;
+      resto.forEach((e) => e.setAttribute('inert', ''));
+      const r = requestAnimationFrame(() => botaoFechar.current?.focus());
+      return () => cancelAnimationFrame(r);
+    }
+    resto.forEach((e) => e.removeAttribute('inert'));
+    if (jaAbriu.current) botaoMenu.current?.focus();
+  }, [aberto]);
 
   // na home (abrir) a barra começa transparente sobre o hero claro e ganha papel quando se desce
   const [topo, setTopo] = useState(abrir);
@@ -67,7 +86,7 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
             <a href={`${r.vender}#avaliar`} className="btn nav__cta" data-cta="nav-avaliar">
               {t.nav.avaliarCurto}
             </a>
-            <button className="nav__menu" type="button" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(true)}>
+            <button ref={botaoMenu} className="nav__menu" type="button" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(true)}>
               <span />
               <b className="so-leitor">{t.nav.menu}</b>
             </button>
@@ -80,7 +99,7 @@ export function SiteNav({ lang, abrir = false, atual, alternativa }: Props) {
           <a href={r.home} className="nav__marca" aria-label={pessoa.nome}>
             <Marca />
           </a>
-          <button className="menu__fechar" type="button" onClick={() => setAberto(false)} aria-label={t.nav.fechar}>
+          <button ref={botaoFechar} className="menu__fechar" type="button" onClick={() => setAberto(false)} aria-label={t.nav.fechar}>
             ×
           </button>
         </div>
