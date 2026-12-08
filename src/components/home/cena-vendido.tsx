@@ -97,7 +97,7 @@ export function CenaVendido({ lang, ancora = '#avaliar' }: { lang: Lang; ancora?
           {t.t2} <em>{t.t3}</em>
         </h2>
 
-        <div className="palavra" data-mg data-ini="0.98" data-fim="0.5" aria-hidden="true">
+        <div className="palavra" data-mg data-ini="0.98" data-fim="0.5" aria-hidden="true" data-nosnippet>
           <span className="palavra__linha">
             <span className="palavra__prefixo">{letras(prefixo, 0)}</span>
             <span className="palavra__troca">

@@ -10,6 +10,13 @@ type Bruto = (typeof dados.imoveis)[number];
 
 export type Tipo = 'moradia' | 'apartamento' | 'terreno' | 'outro';
 
+/** As aspas do remax.pt vêm misturadas (abrem retas e fecham curvas). Alternam-se abrir e fechar no texto todo, porque a citação pode atravessar parágrafos. */
+function aspas(pars: string[], lang: 'pt' | 'en') {
+  const [abre, fecha] = lang === 'pt' ? ['«', '»'] : ['“', '”'];
+  let aberta = false;
+  return pars.map((p) => p.replace(/["“”]/g, () => ((aberta = !aberta) ? abre : fecha)));
+}
+
 export type Imovel = {
   slug: string;
   ref: string;
@@ -61,7 +68,7 @@ const adaptar = (b: Bruto): Imovel => ({
   garagem: b.garagem ?? undefined,
   lat: b.lat,
   lon: b.lon,
-  descricao: { pt: b.descricao, en: b.descricaoEn },
+  descricao: { pt: aspas(b.descricao, 'pt'), en: aspas(b.descricaoEn, 'en') },
   // a capa escolhida à mão (fotos-escolhidas.ts) passa para a frente; o resto mantém a ordem do anúncio
   fotos: CAPAS[b.slug] !== undefined ? [CAPAS[b.slug], ...b.fotos.filter((f) => f !== CAPAS[b.slug])] : b.fotos,
   proporcoes: b.proporcoes,
