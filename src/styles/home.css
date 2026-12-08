@@ -850,3 +850,12 @@ html body .lista-zonas:has(a) { list-style: none; padding: 0; margin-top: 10px; 
 html body .lista-zonas:has(a) li + li { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
 html body .lista-zonas a { display: block; padding: 10px 0; margin: 0; min-height: 44px; box-sizing: border-box; }
 html body .ficha__descricao > p.pequeno:last-child a.link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+
+/* 08/12 (loop, tick 7): no telemóvel as cartas de trás do leque só mostravam ~30 % da largura e as etiquetas («Porto de
+   Mós», «Benedita», «Imagem do projeto») entravam por baixo da carta da frente, cortadas a meio. O leque abre mais (46 %)
+   e as etiquetas das cartas de trás quebram linha dentro da parte que se vê. */
+@media (max-width: 899px) {
+  .leque__cartao { --dx: calc(var(--pos) * 46%); }
+  .leque__cartao:not(:first-child) .leque__zona { max-width: 40%; white-space: normal; line-height: 1.2; }
+  .leque__cartao:not(:first-child) .leque__projeto { max-width: 40%; white-space: normal; line-height: 1.2; border-radius: 10px; }
+}
