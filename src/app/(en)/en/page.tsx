@@ -3,7 +3,7 @@ import { meta } from '@/lib/seo';
 
 export const metadata = meta({
   titulo: 'André Alves · RE/MAX consultant in Alcobaça, Benedita and Porto de Mós, Portugal',
-  descricao: 'André Alves, award-winning RE/MAX consultant in Portugal’s Leiria region: Alcobaça, Benedita, Turquel, Porto de Mós, Batalha, Nazaré and Leiria.',
+  descricao: 'André Alves, Consultor RE/MAX: award-winning homeowner specialist in Portugal’s Leiria region. Alcobaça, Benedita, Turquel, Porto de Mós, Batalha and Nazaré.',
   caminho: '/en/',
   og: 'home-en',
   lang: 'en',
