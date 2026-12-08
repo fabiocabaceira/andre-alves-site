@@ -370,3 +370,8 @@ html.js:not(.rolou) .nav[data-home="true"] { background: transparent; box-shadow
 }
 .carimbo--grande { font-size: 1rem; padding: 12px 18px 11px; left: 22px; top: 22px; }
 [hidden] { display: none !important; }
+
+/* 08/12 (QA): saltar para o conteúdo. Fora do ecrã até receber o foco do teclado. */
+.saltar { position: fixed; left: 12px; top: 12px; z-index: 1000; padding: 12px 18px; border-radius: 999px; background: var(--azul); color: #fff; font-weight: 600; transform: translateY(-160%); transition: transform 0.2s; }
+.saltar:focus-visible { transform: none; }
+#conteudo:focus { outline: none; }
