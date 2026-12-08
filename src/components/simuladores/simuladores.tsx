@@ -84,7 +84,7 @@ export function SimCredito() {
   }, []);
 
   const r = useMemo(
-    () => CALC.simularCredito({ valor: n(valor), entrada: n(entrada), anos: Math.min(40, Math.max(5, n(anos) || 30)), tipo, euribor: n(euribor), spread: n(spread), taxaFixa: n(fixa) }),
+    () => CALC.simularCredito({ valor: n(valor), entrada: n(entrada), anos: Math.min(40, Math.max(5, n(anos) || 30)), tipo, euribor: Math.max(0, n(euribor) || 0), spread: Math.max(0, n(spread) || 0), taxaFixa: Math.max(0, n(fixa) || 0) }),
     [valor, entrada, anos, tipo, euribor, spread, fixa],
   );
   const msg = `Olá André, simulei o crédito no seu site: imóvel ${eur(n(valor))}, entrada ${eur(n(entrada))}, ${n(anos)} anos. Prestação estimada ${eur(r.prestacao)}. Pode ajudar-me?`;
@@ -92,16 +92,20 @@ export function SimCredito() {
     <div className="sim">
       <div className="sim-form">
         <Campo rotulo="Valor do imóvel" valor={valor} muda={setValor} sufixo="€" />
-        <Campo rotulo="Entrada" valor={entrada} muda={setEntrada} sufixo="€" ajuda={`Financiamento de ${isFinite(r.ltv) ? Math.round(r.ltv) : 0} % do valor.`} />
+        <Campo rotulo="Entrada" valor={entrada} muda={setEntrada} sufixo="€" ajuda={
+            isFinite(r.ltv) && r.ltv > 90
+              ? `Financiamento de ${Math.round(r.ltv)} % do valor. Na habitação própria os bancos financiam no máximo 90 %: a entrada tem de ser de pelo menos ${eur(n(valor) * 0.1)}.`
+              : `Financiamento de ${isFinite(r.ltv) ? Math.round(r.ltv) : 0} % do valor.`
+          } />
         <Campo rotulo="Prazo" valor={anos} muda={setAnos} sufixo="anos" ajuda="Entre 5 e 40 anos." />
         <Segmentos rotulo="Taxa" opcoes={[['var', 'Variável'], ['fix', 'Fixa']]} valor={tipo} muda={setTipo} />
         {tipo === 'var' ? (
           <div className="sim-form__par">
-            <Campo rotulo="Euribor" valor={euribor} muda={setEuribor} sufixo="%" />
-            <Campo rotulo="Spread" valor={spread} muda={setSpread} sufixo="%" />
+            <Campo rotulo="Euribor" valor={euribor} muda={setEuribor} sufixo="%" ajuda={n(euribor) < 0 ? 'Mínimo 0 %: conta como 0 %.' : undefined} />
+            <Campo rotulo="Spread" valor={spread} muda={setSpread} sufixo="%" ajuda={n(spread) < 0 ? 'Mínimo 0 %: conta como 0 %.' : undefined} />
           </div>
         ) : (
-          <Campo rotulo="Taxa fixa proposta" valor={fixa} muda={setFixa} sufixo="%" />
+          <Campo rotulo="Taxa fixa proposta" valor={fixa} muda={setFixa} sufixo="%" ajuda={n(fixa) < 0 ? 'Mínimo 0 %: conta como 0 %.' : undefined} />
         )}
       </div>
       <Resultado
@@ -133,15 +137,19 @@ export function SimIMT() {
   const [primeira1, setPrimeira1] = useState<'s' | 'n'>('n');
   const [idade2, setIdade2] = useState('40');
   const [primeira2, setPrimeira2] = useState<'s' | 'n'>('n');
+  const [residencia, setResidencia] = useState<'pt' | 'fora'>('pt');
+  const habitacao = tipo === 'hpp' || tipo === 'sec';
+  const naoResidente = habitacao && residencia === 'fora';
   const r = useMemo(
-    () => CALC.simularIMT({ tipo, valor: n(valor), compradores: +compradores, idade1: n(idade1), primeira1: primeira1 === 's', idade2: n(idade2), primeira2: primeira2 === 's' }),
-    [tipo, valor, compradores, idade1, primeira1, idade2, primeira2],
+    () => CALC.simularIMT({ tipo, valor: n(valor), compradores: +compradores, idade1: n(idade1), primeira1: primeira1 === 's', idade2: n(idade2), primeira2: primeira2 === 's', naoResidente }),
+    [tipo, valor, compradores, idade1, primeira1, idade2, primeira2, naoResidente],
   );
   const notas: Record<string, string> = {
     'jovem-total': 'Com o IMT Jovem, até 35 anos e primeira habitação própria.',
     'jovem-quota': 'IMT Jovem aplicado à quota de quem tem direito.',
     'acima-do-teto': 'O valor passa o teto do IMT Jovem: paga a tabela normal.',
     'sem-beneficio': 'Sem IMT Jovem: só até 35 anos e na primeira habitação própria.',
+    'nao-residente': 'Residência fiscal fora de Portugal: taxa única de 7,5 %, sem IMT Jovem. Há exceções, por exemplo para arrendar: fale comigo.',
     normal: '',
   };
   const msg = `Olá André, simulei o IMT no seu site: imóvel ${eur(n(valor))}, total de impostos ${eur(r.total)}. Pode ajudar-me com a compra?`;
@@ -159,7 +167,10 @@ export function SimIMT() {
           </select>
         </label>
         <Campo rotulo="Valor da compra" valor={valor} muda={setValor} sufixo="€" />
-        {tipo === 'hpp' && (
+        {habitacao && (
+          <Segmentos rotulo="Residência fiscal" opcoes={[['pt', 'Em Portugal'], ['fora', 'Fora de Portugal']]} valor={residencia} muda={setResidencia} />
+        )}
+        {tipo === 'hpp' && !naoResidente && (
           <>
             <Segmentos rotulo="Compradores" opcoes={[['1', 'Um'], ['2', 'Dois']]} valor={compradores} muda={setCompradores} />
             <div className="sim-form__par">
@@ -185,7 +196,7 @@ export function SimIMT() {
           ['Poupança com o IMT Jovem', eur(r.poupanca), !(r.poupanca > 0.5)],
           ['Nota', notas[r.estado] || '', !notas[r.estado]],
         ]}
-        aviso="Escalões do IMT do Continente de 2025, atualizados todos os anos pelo Orçamento do Estado: confirmar que continuam em vigor. Simulação indicativa, sem valor oficial."
+        aviso={`Escalões de ${CALC.IMT_ANO} do IMT do Continente. Simulação indicativa, sem valor oficial.`}
         cta="Quero ajuda com a compra"
         mensagem={msg}
       />

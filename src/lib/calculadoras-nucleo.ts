@@ -3,7 +3,10 @@
    (~/.claude/agentmaybach/kit/core/calculadoras/imobiliario.js, validado em
    skills/realtor-landing/references/calculators.md). Não mexer nos números:
    prestação 1 618,57 € e MTIC 593 753,02 € (450k, 90k, 30 anos, 2,31 + 1,2),
-   IMT HPP 200 000 € = 3 747,08 €. Teste: npm run testar. */
+   IMT HPP 200 000 € = 3 542,04 € (escalões de 2026). Teste: npm run testar.
+   As tabelas do IMT vivem em src/content/imt-2026.json: no ano seguinte, troca-se o ficheiro. */
+import IMT from '../content/imt-2026.json' with { type: 'json' };
+
 const fabrica = function () {
   'use strict';
 
@@ -141,40 +144,28 @@ const fabrica = function () {
   }
 
   /* =========================================================
-     2. IMT + IMPOSTO DO SELO (Continente, 2025)
+     2. IMT + IMPOSTO DO SELO (Continente, ano de IMT.ano)
 
      Cada escalão tem taxa marginal e parcela a abater:
          IMT = valor x taxa - parcela
      Os dois últimos escalões são de taxa única, sem parcela.
-     Aferido: HPP 200 000 EUR -> 3 747,08 EUR.
+     Aferido: HPP 200 000 EUR -> 3 542,04 EUR (2026).
      ========================================================= */
 
-  /* [limiteSuperior, taxaMarginal, parcelaAAbater] */
+  /* [limiteSuperior, taxaMarginal, parcelaAAbater]; no JSON o último limite é null (sem teto) */
+  var semTeto = function (tab) { return tab.map(function (l) { return [l[0] === null ? Infinity : l[0], l[1], l[2]]; }); };
   var ESCALOES = {
     /* HPP = habitação própria e permanente */
-    hpp: [
-      [104261,    0,       0],
-      [142618,    0.02,    2085.22],
-      [194458,    0.05,    6363.76],
-      [324058,    0.07,   10252.92],
-      [648022,    0.08,   13493.50],
-      [1128287,   0.06,       0],
-      [Infinity,  0.075,      0]
-    ],
+    hpp: semTeto(IMT.escaloes.hpp),
     /* sec = habitação secundária ou para arrendamento */
-    sec: [
-      [104261,    0.01,       0],
-      [142618,    0.02,    1042.61],
-      [194458,    0.05,    5321.15],
-      [324058,    0.07,    9210.31],
-      [621501,    0.08,   12450.89],
-      [1128287,   0.06,       0],
-      [Infinity,  0.075,      0]
-    ]
+    sec: semTeto(IMT.escaloes.sec)
   };
 
   /* Tipos sem escalões: taxa única sobre todo o valor. */
-  var PLANA = { terreno: 0.065, outros: 0.065, rustico: 0.05 };
+  var PLANA = IMT.plana;
+
+  /* Não residentes (DL 97/2026): taxa única sobre prédios urbanos para habitação, sem isenções nem IMT Jovem. */
+  var NAO_RESIDENTE = IMT.naoResidente.taxa;
 
   /* Imposto do Selo da compra: 0,8 % sobre o valor de aquisição.
      Fonte: TGIS, verba 1.1 (aquisição onerosa de imóveis). */
@@ -182,7 +173,7 @@ const fabrica = function () {
 
   /* IMT Jovem: isenção até ao primeiro limite, e entre os dois limites
      paga-se apenas sobre o excedente. Acima do segundo, não há benefício. */
-  var JOVEM_ISENTO = 316772, JOVEM_TETO = 633453, JOVEM_IDADE = 35;
+  var JOVEM_ISENTO = IMT.jovem.isento, JOVEM_TETO = IMT.jovem.teto, JOVEM_IDADE = IMT.jovem.idade;
 
   /* IMT bruto, sem qualquer benefício. Percorre a tabela de baixo para cima e
      usa o primeiro escalão cujo limite superior ainda comporta o valor. */
@@ -215,18 +206,19 @@ const fabrica = function () {
      próprias, diferentes das do Continente; a página mostra "tabelas próprias,
      fale comigo" em vez de um número errado.
 
-     VALIDAÇÃO: hpp 200000, 1 comprador não elegível -> imt 3747.08 */
+     VALIDAÇÃO: hpp 200000, 1 comprador não elegível -> imt 3542.04 (2026) */
   function simularIMT(o) {
     var tipo = o.tipo || 'hpp';
     var valor = o.valor || 0;
     var n = o.compradores || 1;
+    var naoResidente = !!o.naoResidente && (tipo === 'hpp' || tipo === 'sec');
 
-    var imtCheio = imtDe(tipo, valor);
+    var imtCheio = naoResidente ? valor * NAO_RESIDENTE : imtDe(tipo, valor);
     var selo = valor * SELO_COMPRA;
-    var imt = imtCheio, poupanca = 0, quota = 0, estado = 'normal';
+    var imt = imtCheio, poupanca = 0, quota = 0, estado = naoResidente ? 'nao-residente' : 'normal';
     var elegiveis = 0;
 
-    if (tipo === 'hpp') {
+    if (tipo === 'hpp' && !naoResidente) {
       /* quem tem direito ao benefício: até 35 anos e primeira habitação própria */
       if ((o.idade1 || 0) <= JOVEM_IDADE && o.primeira1) elegiveis++;
       if (n === 2 && (o.idade2 || 0) <= JOVEM_IDADE && o.primeira2) elegiveis++;
@@ -260,8 +252,8 @@ const fabrica = function () {
       quota: quota,
       elegiveis: elegiveis,
       compradores: n,
-      taxaEtiqueta: PLANA[tipo] !== undefined ? PLANA[tipo] : taxaMarginal(tipo, valor),
-      taxaUnica: PLANA[tipo] !== undefined,
+      taxaEtiqueta: naoResidente ? NAO_RESIDENTE : PLANA[tipo] !== undefined ? PLANA[tipo] : taxaMarginal(tipo, valor),
+      taxaUnica: naoResidente || PLANA[tipo] !== undefined,
       estado: estado                                 /* para escolher a nota de texto */
     };
   }
@@ -344,6 +336,7 @@ const fabrica = function () {
 
   /* Escalões de IRS oferecidos na lista do original (valor em %). O 32 é o
      pré-seleccionado. São opções de interface, não uma tabela de cálculo. */
+  // TODO: taxas de 2024. A Lei 55-A/2025 baixou-as e o OE 2026 tirou mais 0,3 pontos do 2.º ao 5.º escalão; confirmar a tabela de 2026 no art. 68.º do CIRS antes de trocar.
   var ESCALOES_IRS = [13, 16.5, 22, 25, 32, 35.5, 43.5, 45, 48];
 
   /* =========================================================
@@ -367,6 +360,7 @@ const fabrica = function () {
     PLANA: PLANA,
     SELO_COMPRA: SELO_COMPRA,
     JOVEM_ISENTO: JOVEM_ISENTO,
+    IMT_ANO: IMT.ano,
     JOVEM_TETO: JOVEM_TETO,
     JOVEM_IDADE: JOVEM_IDADE,
     imtDe: imtDe,
