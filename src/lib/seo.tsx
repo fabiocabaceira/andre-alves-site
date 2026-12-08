@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL, NOINDEX, pessoa, agencia, zonas, fotos } from '@/content/site';
-import { fotoImovel, type Imovel } from '@/content/imoveis';
+import { fotoImovel, imoveis, type Imovel } from '@/content/imoveis';
 
 /** Versão dos cartões de partilha: o WhatsApp guarda o cartão pelo nome do ficheiro. Mudou o cartão, sobe a versão. */
 export const OG_VERSAO = 'v1';
@@ -32,7 +32,7 @@ export function meta({ titulo, descricao, caminho, og, lang = 'pt', alternativo 
       url,
       title: titulo,
       description: descricao,
-      siteName: `${pessoa.nome} · ${pessoa.cargo}`,
+      siteName: `${pessoa.nome}, ${pessoa.cargo}`,
       locale: lang === 'pt' ? 'pt_PT' : 'en_GB',
       images: [imagem],
     },
@@ -58,6 +58,7 @@ export function jsonLdAgente() {
         name: `${pessoa.nome} · ${pessoa.cargo}`,
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/fotos/${fotos.recorte.foto}-640.png`,
+        logo: `${SITE_URL}/icon-512.png`,
         telephone: pessoa.telefoneE164,
         email: pessoa.email,
         areaServed: zonas.map((z) => ({ '@type': 'City', name: z.nome })),
@@ -91,18 +92,51 @@ export function JsonLd({ dados }: { dados: object }) {
 
 const MARCA = ' · André Alves RE/MAX';
 
-/** Título da ficha: o do anúncio, cortado por palavra, e o concelho só se o título (já cortado) não o disser. Até 70 caracteres. */
-export function tituloImovel(i: Imovel, lang: 'pt' | 'en') {
-  const inteiro = i.titulo[lang];
-  if (inteiro.length + MARCA.length <= 70 && inteiro.includes(i.concelho)) return `${inteiro}${MARCA}`;
-  const max = 70 - MARCA.length - i.concelho.length - 2;
-  let titulo = '';
-  for (const p of inteiro.split(' ')) {
-    if ((titulo ? titulo.length + 1 : 0) + p.length > max) break;
-    titulo = titulo ? `${titulo} ${p}` : p;
+/** O título do anúncio cortado para caber: primeiro por segmentos (entre vírgulas), só depois por palavra. */
+function cortar(titulo: string, max: number) {
+  if (titulo.length <= max) return titulo;
+  let porSegmentos = '';
+  for (const seg of titulo.split(', ')) {
+    const junto = porSegmentos ? `${porSegmentos}, ${seg}` : seg;
+    if (junto.length > max) break;
+    porSegmentos = junto;
   }
-  titulo = titulo.replace(/[\s,;:.]+(com|e|de|do|da|em|para|with|and|of|in|for)?$/i, '').replace(/[\s,;:.]+$/, '');
-  return `${titulo}${titulo.includes(i.concelho) ? '' : `, ${i.concelho}`}${MARCA}`;
+  if (porSegmentos) return porSegmentos;
+  let porPalavras = '';
+  for (const p of titulo.split(' ')) {
+    if ((porPalavras ? porPalavras.length + 1 : 0) + p.length > max) break;
+    porPalavras = porPalavras ? `${porPalavras} ${p}` : p;
+  }
+  return porPalavras.replace(/[\s,;:.]+(com|e|de|do|da|em|para|no|na|with|and|of|in|for|the)?$/i, '').replace(/[\s,;:.]+$/, '');
+}
+
+/** Título da ficha sem a marca: o do anúncio (cortado) e o concelho só se o título não disser já o sítio. */
+function tituloBase(i: Imovel, lang: 'pt' | 'en') {
+  const lugar = i.local.split(', ')[0];
+  const diz = (t: string) => t.includes(i.concelho) || t.includes(lugar);
+  const inteiro = i.titulo[lang];
+  if (inteiro.length + MARCA.length <= 70 && diz(inteiro)) return inteiro;
+  const titulo = cortar(inteiro, 70 - MARCA.length - i.concelho.length - 2);
+  return diz(titulo) ? titulo : `${titulo}, ${i.concelho}`;
+}
+
+/** Anúncios com o mesmo título (frações iguais) ficam com «Moradia T1 em Serro Ventoso, Porto de Mós, ref. 63». */
+const repetidos = (['pt', 'en'] as const).reduce(
+  (acc, lang) => {
+    const vistos = new Map<string, number>();
+    for (const i of imoveis) vistos.set(tituloBase(i, lang), (vistos.get(tituloBase(i, lang)) || 0) + 1);
+    acc[lang] = new Set([...vistos].filter(([, n]) => n > 1).map(([t]) => t));
+    return acc;
+  },
+  {} as Record<'pt' | 'en', Set<string>>,
+);
+
+/** Título da ficha: único em todo o site e com a marca no fim. Até 70 caracteres. */
+export function tituloImovel(i: Imovel, lang: 'pt' | 'en') {
+  const base = tituloBase(i, lang);
+  if (!repetidos[lang].has(base)) return `${base}${MARCA}`;
+  const tipo = `${i.tipoNome[lang]}${i.tipologia ? ` ${i.tipologia}` : ''}`;
+  return `${tipo} ${lang === 'pt' ? 'em' : 'in'} ${i.local}, ref. ${i.ref.split('-').pop()}${MARCA}`;
 }
 
 /** Nome curto do imóvel para as migalhas: «Moradia T3 · Alcobaça». */
