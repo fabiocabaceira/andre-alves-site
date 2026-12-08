@@ -65,8 +65,9 @@ export function QuemSou({ lang }: { lang: Lang }) {
             <li key={n.pt} className="numero">
               <span className="numero__quando">{n.quando[lang]}</span>
               <strong className="numero__valor">
+                {n.formato === 'euro' && lang === 'en' && <small>€</small>}
                 <Contador valor={n.valor} formato="int" lang={lang} />
-                {n.formato === 'euro' && <small> €</small>}
+                {n.formato === 'euro' && lang === 'pt' && <small> €</small>}
               </strong>
               <span className="numero__rotulo">{lang === 'pt' ? n.pt : n.en}</span>
             </li>
