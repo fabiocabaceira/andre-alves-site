@@ -233,7 +233,7 @@ const en: Dict = {
   form: {
     titulo: 'What is your home worth?',
     sub: 'Three quick questions and I will get back to you.',
-    anel: 'RESPIRO IMOBILIÁRIO · ANDRÉ ALVES · RE/MAX · ',
+    anel: 'REAL ESTATE · ANDRÉ ALVES · RE/MAX · LEIRIA · ',
     passos: ['The property', 'Timing', 'Contact'],
     tipo: 'What are you selling?',
     tipos: ['Flat', 'House', 'Plot', 'Other'],
@@ -277,7 +277,7 @@ const en: Dict = {
     verTodos: (n: number) => `See all ${n} properties`,
     procura: 'Tell me what you need',
     fonte: (d: string) => `Listings read from remax.pt on ${d}.`,
-    linhaHome: 'Today\'s listings, with photos, prices and the map, are on the properties page. Can\'t find what you need? Tell me and I will search for you.',
+    linhaHome: 'Today’s listings, with photos, prices and the map, are on the properties page. Can’t find what you need? Tell me and I will search for you.',
     tipos: (m: number, a: number, o: number) => [m && `${m} ${m === 1 ? 'house' : 'houses'}`, a && `${a} ${a === 1 ? 'flat' : 'flats'}`, o && `${o} ${o === 1 ? 'plot or other' : 'plots and others'}`].filter(Boolean).join(' · '),
     mapaRotulo: 'Born in Turquel',
     mapaTitulo: 'Where I sell.',

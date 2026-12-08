@@ -38,6 +38,7 @@ export function Rodape({ lang }: { lang: Lang }) {
             {agencia.nome} · {agencia.empresa} · {t.rodape.ami} {agencia.ami} · © {ano}
           </span>
           <a href={r.privacidade}>{t.rodape.privacidade}</a>
+          {/* TODO(André): ligar à página da entidade no livro de reclamações, quando houver o endereço dela. */}
           <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">{t.rodape.livro}</a>
           <a href={`https://imogrow.pt/?utm_source=andrealves&utm_medium=assinatura&utm_campaign=site-feito-pela-imogrow`} target="_blank" rel="noopener">
             {t.rodape.feito}

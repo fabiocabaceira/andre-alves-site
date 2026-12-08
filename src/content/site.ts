@@ -21,6 +21,7 @@ export const pessoa = {
   email: 'af.alves@remax.pt',
   instagram: 'https://www.instagram.com/andre_alves_remax/',
   instagramUser: '@andre_alves_remax',
+  // TODO(André): o TikTok é @andr.alves.remax e o Instagram é andre_alves_remax. Confirmar qual é o TikTok real.
   tiktok: 'https://www.tiktok.com/@andr.alves.remax',
   remax: 'https://remax.pt/pt/agente/andre-alves/123532000',
   // Facebook: o remax.pt tem um link mas não o abrimos (pede sessão). Entra quando ele confirmar.
@@ -142,8 +143,8 @@ export type Zona = {
 };
 
 export const zonas: Zona[] = [
-  { slug: 'turquel', nome: 'Turquel', lat: 39.4672, lon: -8.9878, locais: ['centro de Turquel'], principal: true },
-  { slug: 'benedita', nome: 'Benedita', lat: 39.4236, lon: -8.9681, locais: ['Pedra Redonda', 'centro da Benedita'], principal: true },
+  { slug: 'turquel', nome: 'Turquel', lat: 39.4672, lon: -8.9878, locais: ['Centro de Turquel'], principal: true },
+  { slug: 'benedita', nome: 'Benedita', lat: 39.4236, lon: -8.9681, locais: ['Pedra Redonda', 'Centro da Benedita'], principal: true },
   { slug: 'alcobaca', nome: 'Alcobaça', lat: 39.5521, lon: -8.9775, locais: ['Vestiaria', 'Évora de Alcobaça', 'Aljubarrota', 'Chiqueda', 'Montes'], principal: true },
   { slug: 'porto-de-mos', nome: 'Porto de Mós', lat: 39.6019, lon: -8.8183, locais: ['Serro Ventoso', 'Casais do Chão', 'Carqueijal', 'Corredoura', 'São Jorge', 'Tojal', 'Codaçal', 'Ribeira de Cima', 'Mira de Aire', 'Juncal', 'Calvaria de Cima'], principal: true },
   { slug: 'batalha', nome: 'Batalha', lat: 39.6603, lon: -8.8247, locais: ['Torre', 'Reguengo do Fetal', 'Jardoeira', 'Vale de Ourém', 'Mouratos', 'Calvaria de Baixo'] },

@@ -18,7 +18,7 @@ export function PaginaPrivacidade({ lang }: { lang: Lang }) {
   const pt = lang === 'pt';
   const blocos: [string, string][] = pt
     ? [
-        ['Quem trata os seus dados', `${pessoa.nome}, consultor imobiliário da ${agencia.nome} (${agencia.empresa}). Contacto: ${pessoa.email}.`],
+        ['Quem trata os seus dados', `${pessoa.nome}, consultor imobiliário da ${agencia.nome} (${agencia.empresa}, AMI ${agencia.ami}). Contacto: ${pessoa.email}.`],
         ['Que dados recolho', 'Só o que escreve no formulário de avaliação: o tipo e a zona do imóvel, o momento da venda, o seu nome, o seu telemóvel e a nota opcional.'],
         ['Para quê', 'Para responder ao seu pedido e marcar a avaliação ou a visita. Não envio publicidade sem o seu pedido.'],
         ['Por onde seguem', 'O pedido segue pelo WhatsApp, a partir do seu telemóvel, para o meu número, e uma cópia fica no meu registo de contactos para lhe responder. O WhatsApp é um serviço da Meta, com a política de privacidade dele.'],
@@ -27,7 +27,7 @@ export function PaginaPrivacidade({ lang }: { lang: Lang }) {
         ['Os seus direitos', `Pode pedir acesso, correção ou apagamento dos seus dados, ou opor-se ao tratamento, pelo email ${pessoa.email}. Pode também apresentar queixa à CNPD (cnpd.pt).`],
       ]
     : [
-        ['Who handles your data', `${pessoa.nome}, real estate consultant at ${agencia.nome} (${agencia.empresa}). Contact: ${pessoa.email}.`],
+        ['Who handles your data', `${pessoa.nome}, real estate consultant at ${agencia.nome} (${agencia.empresa}, AMI licence ${agencia.ami}). Contact: ${pessoa.email}.`],
         ['What I collect', 'Only what you type in the valuation form: the type and area of the property, your timing, your name, your phone number and the optional note.'],
         ['Why', 'To answer your request and book the valuation or viewing. I do not send advertising you did not ask for.'],
         ['How it travels', 'Your request goes through WhatsApp, from your phone, to my number, and a copy is kept in my contact records so I can reply. WhatsApp is a Meta service with its own privacy policy.'],
