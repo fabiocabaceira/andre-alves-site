@@ -74,17 +74,25 @@ export function Fixo({ lang, visita }: Props) {
         }
         if (achou) break;
       }
+      // 08/12 (loop, tick 8): o elemento com foco do teclado nunca fica por baixo da pílula
+      const foco = document.activeElement as HTMLElement | null;
+      if (!achou && foco && foco !== document.body && !el.contains(foco) && foco.matches(':focus-visible')) {
+        const q = foco.getBoundingClientRect();
+        achou = q.bottom > topo - 6 && q.top < fundo + 6 && q.right > r.left && q.left < r.right;
+      }
       setTapa(achou);
     };
     const pedir = () => {
       if (!raf) raf = requestAnimationFrame(medir);
     };
-    addEventListener('scroll', pedir, { passive: true });
+    document.addEventListener('scroll', pedir, { passive: true, capture: true });
     addEventListener('resize', pedir);
+    addEventListener('focusin', pedir);
     pedir();
     return () => {
-      removeEventListener('scroll', pedir);
+      document.removeEventListener('scroll', pedir, { capture: true });
       removeEventListener('resize', pedir);
+      removeEventListener('focusin', pedir);
       cancelAnimationFrame(raf);
     };
   }, []);
