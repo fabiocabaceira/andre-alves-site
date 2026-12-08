@@ -7,7 +7,7 @@ import { SITE_URL } from '@/content/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-touch-icon.png' },
   formatDetection: { telephone: false },
 };
 export const viewport: Viewport = { themeColor: '#071a45', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
