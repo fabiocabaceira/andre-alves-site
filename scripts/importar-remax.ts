@@ -11,7 +11,7 @@
  *  - Cada ficha pública abre por referência (remax.pt/pt/imoveis/x/<ref>) e traz o anúncio inteiro em
  *    base64 (listingEncoded). Lê-se só essa página; /api está proibido no robots.txt e não se toca.
  *  - Ritmo lento: 2 s entre pedidos. Só as referências dele (agentID 123532000).
- *  - Fotos: i.maxwork.pt/ds-l/<caminho> (a maior que o site serve) → public/imoveis/<ref>/<n>-<w>.webp
+ *  - Fotos: i.maxwork.pt/l-view/<caminho> (1200 px; a ds-l só tem 400 px) → public/imoveis/<ref>/<n>-<w>.webp
  *    e a capa também em avif.
  * Saída: research/remax/<ref>.json (bruto, fora do git) e src/content/imoveis.json (o que o site usa).
  */
@@ -203,7 +203,7 @@ for (const im of imoveis) {
         const tmp = join(BRUTO, 'fotos', im.ref);
         mkdirSync(tmp, { recursive: true });
         const orig = join(tmp, `${i}.jpg`);
-        if (!existsSync(orig)) { curl(`https://i.maxwork.pt/ds-l/${cam}`, orig); await esperar(400); }
+        if (!existsSync(orig)) { curl(`https://i.maxwork.pt/l-view/${cam}`, orig); await esperar(400); }
         for (const w of LARG) {
           await sharp(orig).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: w > 700 ? 68 : 62 }).toFile(join(pasta, `${i}-${w}.webp`));
         }
