@@ -1082,3 +1082,11 @@ html body .ficha__descricao > p.pequeno:last-child a.link { display: inline-flex
   .leque__cartao:not(:first-child) .leque__zona { max-width: 40%; white-space: normal; line-height: 1.2; }
   .leque__cartao:not(:first-child) .leque__projeto { max-width: 40%; white-space: normal; line-height: 1.2; border-radius: 10px; }
 }
+
+/* 08/12 (loop, tick 16): no computador as cartas de trás do leque mostram ~34 % da largura e as etiquetas também ficavam
+   cortadas pela carta da frente. Quebram linha dentro de 30 %, como no telemóvel (tick 7). */
+@media (min-width: 900px) {
+  .leque__cartao:not(:first-child) .leque__zona { max-width: 30%; white-space: normal; line-height: 1.2; }
+  .leque__cartao:not(:first-child) .leque__projeto { max-width: 30%; white-space: normal; line-height: 1.2; border-radius: 10px; }
+}
+.leque__cartao:not(:first-child) .leque__projeto { letter-spacing: 0.02em; padding: 4px 7px; }
