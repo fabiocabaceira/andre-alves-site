@@ -4,6 +4,7 @@ import { FaixaCta } from './faixa-cta';
 import { JsonLd, jsonLdMigalhas } from '@/lib/seo';
 import { rotas, type Lang, type SlugSimulador } from '@/content/i18n';
 import { tp } from '@/content/paginas';
+import { fotos } from '@/content/site';
 
 /** Moldura comum às páginas dos simuladores, em PT e em EN (as tabelas e as regras são as portuguesas). */
 export function PaginaSimulador({ slug, titulo, lead, lang = 'pt', children }: { slug?: SlugSimulador; titulo: string; lead: string; lang?: Lang; children: React.ReactNode }) {
@@ -15,7 +16,7 @@ export function PaginaSimulador({ slug, titulo, lead, lang = 'pt', children }: {
   return (
     <Moldura lang={lang} atual={r.simuladores} alternativa={slug ? outra.simulador(slug) : outra.simuladores}>
       <JsonLd dados={jsonLdMigalhas(migalhas.map((m) => ({ nome: m.nome, caminho: m.href || aqui })))} />
-      <Topo migalhas={migalhas} titulo={slug ? titulo : t.titulo} tituloEm={slug ? undefined : t.tituloEm} lead={lead} />
+      <Topo migalhas={migalhas} titulo={slug ? titulo : t.titulo} tituloEm={slug ? undefined : t.tituloEm} lead={lead} foto={{ nome: fotos.pensar.foto, alt: fotos.pensar.alt, soComputador: true }} />
       <section className="pagina-bloco pagina-bloco--nevoa">
         <div className="contentor">{children}</div>
       </section>

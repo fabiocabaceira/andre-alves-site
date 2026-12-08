@@ -54,6 +54,7 @@ export const fotos = {
   sobre: { foto: 'sobre-recorte', alt: 'André Alves, consultor RE/MAX, de braços cruzados e a sorrir, de fato claro' },
   chaves: { foto: 'sobre-chaves', alt: 'André Alves a estender as chaves de uma casa' },
   montra: { foto: 'andre-montra', alt: 'André Alves à montra da agência' },
+  pensar: { foto: 'sobre-retrato', alt: 'André Alves, de fato claro, sentado e com a mão no queixo, a sorrir' },
   trofeu: { foto: 'andre-trofeu', alt: 'André Alves com um troféu da RE/MAX Portugal' },
   goldenClub: { foto: 'golden-club-2026', alt: 'André Alves na gala Golden Club RE/MAX 2026' },
   // painel do outdoor de Turquel (IG DSpaNFXgpII) endireitado em perspetiva: research/ferramentas/endireitar-outdoor.py
