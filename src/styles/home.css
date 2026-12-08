@@ -208,7 +208,7 @@
 /* a escada dos prémios, com os símbolos verdadeiros */
 .premios { margin-top: clamp(80px, 9vw, 130px); }
 .premios__cabeca { display: grid; gap: 10px; margin-bottom: clamp(30px, 4vw, 60px); }
-@media (min-width: 900px) { .premios__cabeca { grid-template-columns: 1fr auto; align-items: end; gap: 40px; } .premios__cabeca .pequeno { max-width: 38ch; text-align: right; margin: 0; } }
+@media (min-width: 1200px) { .premios__cabeca { grid-template-columns: 1fr auto; align-items: end; gap: 40px; } .premios__cabeca .pequeno { max-width: 38ch; text-align: right; margin: 0; } }
 .premios__cabeca .pequeno { margin: 0; }
 .premios__escada { list-style: none; margin: 0; padding: 0; position: relative; }
 .premio__marcas { display: flex; align-items: flex-end; gap: 8px; height: 50px; }
@@ -224,7 +224,7 @@
 /* v7 (30/11): a escada no computador com metade da altura (Tomás: «ocupa o ecrã inteiro»). O mesmo esquema, degraus a
    subir por ano até ao Gold, mas o ano e os ícones na mesma linha, cada prémio numa linha curta (nome e patamar), subida
    de 14 px por degrau e a cabeça numa linha só. O Gold fica no topo do degrau mais alto, acima da pílula fixa. */
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .premios { margin-top: clamp(56px, 6vw, 90px); padding-bottom: 12px; }
   .premios__cabeca { margin-bottom: 22px; grid-template-columns: auto 1fr; align-items: baseline; gap: 32px; }
   .premios__cabeca .t2 { font-size: clamp(1.9rem, 1.2rem + 1.3vw, 2.7rem); white-space: nowrap; }
@@ -250,7 +250,7 @@
 }
 .premio__icone { display: none; }
 /* telemóvel v5 (29/11): tabela fina, um prémio por linha (ícone, nome, patamar), o ano à esquerda. Cabe num ecrã. */
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .premios { margin-top: 64px; padding-bottom: calc(var(--fixo-h) + var(--sa-b)); }
   .premios__cabeca { margin-bottom: 18px; }
   .premios__escada { border-top: 1px solid var(--linha); }
@@ -860,13 +860,13 @@ html.sem-movimento .selo__anel { animation: none; }
 .premio__marcas img, .premio__icone { filter: invert(1) hue-rotate(180deg) brightness(1.08); }
 .premio--golden .premio__ano { color: #ff6b75; }
 .premio--proximo .premio__ano { color: rgba(255, 255, 255, 0.8); }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .premios { margin-top: clamp(56px, 6vw, 90px); padding-bottom: clamp(40px, 4vw, 60px); }
   .premio::after { border-top-color: #a9c6ff; background: linear-gradient(180deg, rgba(140, 180, 255, 0.1), rgba(140, 180, 255, 0)); }
   .premio--golden::after { border-top-color: #ff6b75; background: linear-gradient(180deg, rgba(255, 107, 117, 0.2), rgba(255, 107, 117, 0)); }
   .premio--proximo::after { border-top-color: rgba(169, 198, 255, 0.55); }
 }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .premios { padding-bottom: 48px; }
 }
 /* a faixa dos prémios fecha o quem sou: sem papel por baixo dela */
@@ -913,13 +913,13 @@ html.sem-movimento .selo__anel { animation: none; }
 .prova .premio--proximo .premio__pilar { background: repeating-linear-gradient(90deg, rgba(169, 198, 255, 0.5) 0 6px, transparent 6px 11px); }
 .prova .premio--proximo { border-bottom: 0; }
 
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .prova .numeros { grid-template-columns: 1fr 1fr; }
   .prova .numero:first-child { grid-column: 1 / -1; }
   .prova .numero:nth-child(3) { border-left: 1px solid var(--linha); padding-left: 12px; }
   .prova .numero:nth-child(2) { padding-right: 10px; }
 }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .prova { display: grid; grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); grid-template-areas: "cabeca escada" "numeros escada";
     column-gap: clamp(40px, 5vw, 80px); row-gap: 0; align-items: end; }
   .prova .premios__cabeca { grid-area: cabeca; align-self: start; }
@@ -979,7 +979,7 @@ html body .nav__lingua { display: inline-flex; align-items: center; justify-cont
 
 /* 07/12 (Tomás: «a zona dos prémios está muito grande em comprimento de scroll»): no telemóvel cada ano fica numa linha
    apertada. A barra de progresso deixa de ter linha própria e passa a ser o próprio fio de baixo de cada ano. */
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .prova { padding-block: 24px 20px; }
   .prova .numeros { margin-top: 14px; }
   .prova .numero { padding: 9px 0; }
@@ -997,7 +997,7 @@ html body .nav__lingua { display: inline-flex; align-items: center; justify-cont
 /* 07/12 (Tomás: «dispõe os prémios para o lado, arrasta-se e vê-se tudo»): no telemóvel os anos passam a uma fila de
    cartões de vidro escuro que desliza na horizontal com encaixe. Cada cartão: ano em cima, prémios, e a barra da escada
    no fundo a crescer até ao Gold. Mesma letra e cores. O último cartão espreita para convidar a arrastar. */
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .prova .premios__escada {
     display: flex; gap: 10px; margin: 18px calc(-1 * var(--margem, 20px)) 0; padding: 2px var(--margem, 20px) 6px;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem, 20px);
@@ -1023,8 +1023,8 @@ html body .nav__lingua { display: inline-flex; align-items: center; justify-cont
   .premios__deslize span { color: #a9c6ff; font-size: 1rem; letter-spacing: 0; animation: deslize-seta 1.8s ease-in-out infinite; }
 }
 @keyframes deslize-seta { 50% { transform: translateX(5px); } }
-@media (min-width: 900px) { .premios__deslize { display: none; } }
-@media (max-width: 899px) {
+@media (min-width: 1200px) { .premios__deslize { display: none; } }
+@media (max-width: 1199px) {
   .prova .premio { flex-basis: min(62%, 236px); padding: 16px 14px 30px; gap: 12px; }
   .prova .premio__ano { font-size: 1.75rem; }
   /* o trilho da escada no fundo de cada cartão: a barra enche-o degrau a degrau até ao Gold */
@@ -1032,12 +1032,12 @@ html body .nav__lingua { display: inline-flex; align-items: center; justify-cont
   .prova .premio__pilar { left: 14px; bottom: 14px; z-index: 1; width: calc((var(--deg) + 1) / (var(--n) + 1) * (100% - 28px)); }
 }
 /* dentro da fila que desliza a linha de tempo do scroll mede a fila e não a página: a barra fica cheia, sem animação */
-@media (max-width: 899px) { .prova .premio__pilar { animation: none !important; transform: none; } }
+@media (max-width: 1199px) { .prova .premio__pilar { animation: none !important; transform: none; } }
 
 /* 07/12 (Tomás: «voltaste aos cards, são bem maus; quero arrastar para o lado mas de outra maneira»): sem cartões.
    Uma linha do tempo que desliza: cada ano assenta num degrau fino, e cada degrau fica um pouco mais alto que o
    anterior, a escada sobe literalmente até ao Gold. Um ponto marca o ano; por baixo, os prémios soltos, sem caixa. */
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .prova .premios__escada { gap: 0; align-items: flex-start; padding-top: 4px; padding-bottom: 4px; }
   .prova .premio, .prova .premio--golden, .prova .premio--proximo {
     flex: 0 0 auto; width: 158px; padding: 0 18px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none;
@@ -1060,7 +1060,7 @@ html body .nav__lingua { display: inline-flex; align-items: center; justify-cont
   .prova .premio__nomes b { font-size: 0.86rem; }
   .prova .premio__nomes span { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); }
 }
-@media (max-width: 899px) { .prova .premio, .prova .premio--golden, .prova .premio--proximo { width: 178px; } }
+@media (max-width: 1199px) { .prova .premio, .prova .premio--golden, .prova .premio--proximo { width: 178px; } }
 
 /* 08/12 (porta funcional, 2.ª volta): o resto dos alvos de toque nos 44 px. O título do cartão cresce no padding (é inline, o desenho não mexe). */
 html body .sim-seg__grupo button, html body .form-av .chip span { min-height: 44px; }
