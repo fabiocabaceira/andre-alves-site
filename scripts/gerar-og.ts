@@ -17,7 +17,17 @@ const versaoLida = /OG_VERSAO = '([^']+)'/.exec(readFileSync('src/lib/seo.tsx', 
 if (!versaoLida) throw new Error('OG_VERSAO não encontrado em src/lib/seo.tsx');
 const VERSAO = versaoLida[1];
 const zonas = [...readFileSync('src/content/site.ts', 'utf8').matchAll(/slug: '([a-z-]+)', nome: '([^']+)'/g)].map((m) => ({ slug: m[1], nome: m[2] }));
-const imoveis = [...readFileSync('src/content/imoveis.ts', 'utf8').matchAll(/slug: '([^']+)'[\s\S]*?local: '([^']+)'[\s\S]*?titulo: \{ pt: '([^']+)', en: '([^']+)' \}[\s\S]*?preco: (\d+|null)/g)].map((m) => ({ slug: m[1], local: m[2], pt: m[3], en: m[4], preco: m[5] === 'null' ? null : +m[5] }));
+// Os imóveis reais vêm do imoveis.json (o imoveis.ts só os adapta): ler o .ts deixava as fichas sem cartão.
+type Bruto = { slug: string; local: string; concelho: string; titulo: string; tituloEn: string; preco: number | null };
+const imoveis = (JSON.parse(readFileSync('src/content/imoveis.json', 'utf8')).imoveis as Bruto[]).map((b) => ({
+  slug: b.slug,
+  local: b.local === b.concelho || b.local.startsWith(b.concelho) ? b.concelho : `${b.local}, ${b.concelho}`,
+  pt: b.titulo,
+  en: b.tituloEn || b.titulo,
+  preco: b.preco || null,
+}));
+/** SO=imovel- gera só os cartões cujo nome começa assim (para não refazer os que já foram aprovados). */
+const SO = process.env.SO || '';
 const eur = (v: number): string => new Intl.NumberFormat('pt-PT').format(v) + ' €';
 
 const PROVA_PT = 'Consultor RE/MAX premiado · Golden Club 2024 a 2026';
@@ -74,11 +84,11 @@ const html = (c: Cartao): string => `
 </div>`;
 
 mkdirSync('public/og', { recursive: true });
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await page.goto(BASE + '/privacidade/', { waitUntil: 'networkidle' });
-  for (const c of cartoes) {
+  for (const c of cartoes.filter((c) => c.nome.startsWith(SO))) {
     await page.evaluate((h: string) => {
       document.documentElement.className = document.documentElement.className.replace(/\bjs\b/, '');
       document.body.innerHTML = h;
