@@ -48,7 +48,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
           <span
             className="quem__anel"
             aria-hidden="true"
-            style={{ '--recorte': `url(/fotos/${fotos.recorte.foto}-640.png)` } as React.CSSProperties}
+            style={{ '--recorte': `image-set(url(/fotos/${fotos.recorte.foto}-640.avif) type('image/avif'), url(/fotos/${fotos.recorte.foto}-640.webp) type('image/webp'))` } as React.CSSProperties}
           />
           <Foto nome={fotos.recorte.foto} alt={fotos.recorte.alt} sizes="(min-width: 900px) 520px, 92vw" />
         </figure>
