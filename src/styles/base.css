@@ -415,3 +415,8 @@ html { scroll-padding-bottom: calc(96px + var(--sa-b)); }
   .menu__links a { padding: 9px 0; font-size: 1.5rem; }
   .menu__base { margin-top: 16px; grid-template-columns: 1fr 1fr; }
 }
+
+/* 08/12 (loop, tick 11): a barra fixa tapava o que o leitor acabou de alcançar (o título de #avaliar 62 px escondido depois do
+   botão do hero; o rótulo do nome no passo 3 do formulário). A margem de scroll no topo é a altura da barra. */
+html { scroll-padding-top: calc(var(--nav-total, 80px) + 8px); }
+html body .premios { scroll-margin-top: 0; }
