@@ -400,3 +400,7 @@ html.sem-movimento::view-transition-old(root), html.sem-movimento::view-transiti
 .menu__base { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 0.2s ease, transform 0.2s ease; }
 .menu[data-aberto="true"] .menu__base { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.5s; }
 html.sem-movimento :is(.menu, .menu__links a, .menu__base) { transition: none !important; }
+
+/* 08/12 (loop, tick 8): a pílula fixa fica sempre à vista (regra da casa), mas o browser deixa de pôr o foco do teclado,
+   as âncoras e o «procurar na página» por baixo dela: a margem de scroll em baixo é a altura da pílula. */
+html { scroll-padding-bottom: calc(96px + var(--sa-b)); }
