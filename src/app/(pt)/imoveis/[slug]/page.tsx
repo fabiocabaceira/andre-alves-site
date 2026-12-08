@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { PaginaImovel } from '@/components/paginas/pagina-imovel';
-import { meta } from '@/lib/seo';
+import { meta, tituloImovel } from '@/lib/seo';
 import { imoveis, imovelPorSlug } from '@/content/imoveis';
 
 export const dynamicParams = false;
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const i = imovelPorSlug(slug);
   if (!i) return {};
   return meta({
-    titulo: `${i.titulo.pt}, ${i.local} · André Alves RE/MAX`,
+    titulo: tituloImovel(i, 'pt'),
     descricao: `${i.titulo.pt} em ${i.local}. Marque a visita com o consultor RE/MAX André Alves.`,
     caminho: `/imoveis/${i.slug}/`,
     og: `imovel-${i.slug}`,
