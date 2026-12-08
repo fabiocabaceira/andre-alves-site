@@ -540,3 +540,9 @@
 }
 /* no telemóvel o selo sobe para o lado direito do arco: em baixo ficava por trás da barra fixa de avaliar */
 @media (max-width: 899px) { .sobre-topo__foto figcaption.sobre-topo__selo { left: auto; right: -6px; top: 34%; bottom: auto; max-width: 170px; } }
+
+/* 08/12 (Fábio: «estou com um recorte estranho»): o André acabava cortado a direito na aresta do arco. O recorte e o
+   arco desvanecem nos últimos 16 % e ele assenta na secção seguinte sem linha. */
+.sobre-topo .sobre-topo__foto img, .sobre-topo .sobre-topo__foto::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent); mask-image: linear-gradient(to bottom, #000 84%, transparent);
+}
