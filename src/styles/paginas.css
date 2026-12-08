@@ -532,3 +532,28 @@
   .galeria-toda::-webkit-scrollbar { display: none; }
   .galeria-toda picture { scroll-snap-align: start; }
 }
+
+/* 08/12 (loop, tick 15): visor de fotos da ficha em ecrã inteiro. Cada foto da ficha abre-o (rato, dedo, teclado); lá dentro
+   desliza-se com o dedo, há setas onde há rato, o contador e o fechar. Fundo escuro nas duas versões: a foto manda. */
+.ampliavel { cursor: zoom-in; }
+.ampliavel:focus-visible { outline: 3px solid var(--azul-2, #6ea0ff); outline-offset: 2px; }
+.ampliar { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #05080f; color: #fff; overflow: hidden; }
+.ampliar::backdrop { background: rgba(5, 8, 15, 0.96); }
+.ampliar[open] { display: block; animation: ampliar-entra 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ampliar-entra { from { opacity: 0; } }
+.ampliar__fita { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.ampliar__fita::-webkit-scrollbar { display: none; }
+.ampliar__foto { flex: 0 0 100%; height: 100%; margin: 0; padding: calc(68px + env(safe-area-inset-top)) 0 calc(52px + env(safe-area-inset-bottom)); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; scroll-snap-align: start; scroll-snap-stop: always; }
+.ampliar__foto img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.ampliar__n { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0;
+  font: 600 0.85rem/1 var(--f-texto), sans-serif; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.85); font-variant-numeric: tabular-nums; }
+.ampliar__fechar, .ampliar__seta { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(10, 24, 52, 0.55); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.ampliar__fechar { top: calc(12px + env(safe-area-inset-top)); right: 12px; }
+.ampliar__seta { top: 50%; transform: translateY(-50%); display: none; }
+.ampliar__seta--esq { left: 16px; }
+.ampliar__seta--dir { right: 16px; }
+.ampliar__seta:disabled { opacity: 0.3; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .ampliar__seta { display: block; } }
+html.sem-movimento .ampliar[open] { animation: none; }

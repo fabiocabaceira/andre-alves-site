@@ -1,6 +1,7 @@
 import { Moldura } from '@/components/moldura';
 import { FaixaCta } from './faixa-cta';
 import { CartaoMontra, FotoImovel, euros } from '@/components/imoveis/cartao-montra';
+import { Ampliar } from '@/components/imoveis/ampliar';
 import { IconeTelefone, IconeWhatsApp } from '@/components/icones';
 import { JsonLd, jsonLdImovel, jsonLdMigalhas, nomeCurtoImovel } from '@/lib/seo';
 import { CALC } from '@/lib/calculadoras-nucleo';
@@ -51,6 +52,7 @@ export function PaginaImovel({ lang, imovel: i }: { lang: Lang; imovel: Imovel }
       <JsonLd dados={jsonLdMigalhas([{ nome: d.nav.inicio, caminho: r.home }, { nome: d.nav.imoveis, caminho: r.imoveis }, { nome: nomeCurtoImovel(i, lang), caminho: r.imovel(i.slug) }])} />
       <JsonLd dados={jsonLdImovel(i, lang, r.imovel(i.slug))} />
       <article className="ficha">
+        <Ampliar imovel={i} lang={lang} />
         <div className="contentor">
           <nav className="ficha__migalhas" aria-label={lang === 'pt' ? 'Migalhas' : 'Breadcrumb'}>
             <a href={r.home}>{d.nav.inicio}</a> / <a href={r.imoveis}>{d.nav.imoveis}</a> / <span aria-current="page">{nomeCurtoImovel(i, lang)}</span>
