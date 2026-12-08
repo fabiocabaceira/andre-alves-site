@@ -173,5 +173,32 @@
     ],
     "proporcao": 1,
     "alfa": true
+  },
+  "sobre-retrato": {
+    "larguras": [
+      480,
+      720,
+      1080
+    ],
+    "proporcao": 0.8,
+    "alfa": false
+  },
+  "sobre-chaves": {
+    "larguras": [
+      480,
+      720,
+      1080
+    ],
+    "proporcao": 0.8,
+    "alfa": false
+  },
+  "sobre-recorte": {
+    "larguras": [
+      460,
+      690,
+      920
+    ],
+    "proporcao": 0.6765,
+    "alfa": true
   }
 }

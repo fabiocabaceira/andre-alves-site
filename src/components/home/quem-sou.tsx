@@ -93,6 +93,7 @@ export function QuemSou({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
+        <p className="premios__deslize" aria-hidden="true">{lang === 'pt' ? 'Deslize para ver todos' : 'Swipe to see them all'}<span>→</span></p>
       </div>
     </section>
   );
