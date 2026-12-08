@@ -379,3 +379,37 @@ html.js:not(.rolou) .nav[data-home="true"] { background: transparent; box-shadow
 /* 08/12 (porta funcional): migalhas e links legais com alvo de toque de 44 px, sem mudar o desenho. */
 .topo__migalhas a, .ficha__migalhas a, .carteira__migalhas a { display: inline-block; padding: 13px 6px; margin: -13px -6px; }
 .rodape__base a { min-width: 44px; justify-content: center; }
+
+/* 08/12 (Fábio: «o menu devia ser igual ao da ProSeal e do Detalhes de Sal»): a cortina da ProSeal. O menu desce de cima
+   num recorte que se abre (clip-path) e ganha opacidade; os links, separados por um fio, entram um a um de baixo para
+   cima; os botões chegam no fim. Fechar sobe a cortina um pouco mais depressa. Com «Reduzir movimento» no rodapé, abre
+   e fecha sem animação. */
+.menu {
+  transform: none; opacity: 0; clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.48s;
+}
+.menu[data-aberto="true"] {
+  opacity: 1; clip-path: inset(0); visibility: visible;
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.menu__links { gap: 0; margin-top: 22px; }
+.menu__links li + li { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.menu__links a {
+  padding: 18px 0; font-size: clamp(1.9rem, 8.4vw, 2.4rem); font-weight: 400; letter-spacing: -0.01em;
+  opacity: 0; transform: translate3d(0, 14px, 0);
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+.menu__links a[aria-current] { color: #a9c6ff; }
+.menu[data-aberto="true"] .menu__links a {
+  opacity: 1; transform: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+.menu[data-aberto="true"] .menu__links li:nth-child(1) a { transition-delay: 0.16s, 0.16s, 0s; }
+.menu[data-aberto="true"] .menu__links li:nth-child(2) a { transition-delay: 0.23s, 0.23s, 0s; }
+.menu[data-aberto="true"] .menu__links li:nth-child(3) a { transition-delay: 0.3s, 0.3s, 0s; }
+.menu[data-aberto="true"] .menu__links li:nth-child(4) a { transition-delay: 0.37s, 0.37s, 0s; }
+.menu[data-aberto="true"] .menu__links li:nth-child(5) a { transition-delay: 0.44s, 0.44s, 0s; }
+.menu[data-aberto="true"] .menu__links li:nth-child(6) a { transition-delay: 0.51s, 0.51s, 0s; }
+.menu__base { opacity: 0; transform: translate3d(0, 10px, 0); transition: opacity 0.2s ease, transform 0.2s ease; }
+.menu[data-aberto="true"] .menu__base { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.5s; }
+html.sem-movimento :is(.menu, .menu__links a, .menu__base) { transition: none !important; }
